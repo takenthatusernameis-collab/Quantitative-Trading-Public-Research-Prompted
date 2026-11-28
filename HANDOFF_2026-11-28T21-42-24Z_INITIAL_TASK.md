@@ -1,48 +1,43 @@
-# INITIAL TASK — Handoff for Next Agent Session
+# Agentic Work Session Handoff
 
-**Timestamp (UTC): 2026-11-28T21:42:24Z**
-**Repository:** Quantitative-Trading-Public-Research-Prompted
-**Branch/HEAD:** main — 5d7c783d8a897501998923fae1030f280e9b16c7 (== origin/main)
-**Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Working Tree:** clean. No `.verify_snapshot/`. `experiments/`, `data/`, `ledger/` match HEAD.
+**Timestamp**: 2026-11-28T22:46:57Z
+**Session**: Initial task message for next agentic work session
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Session Summary
+## Project Context
+Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043).** Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
 
-- Responded to user request: *"Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"*.
-- Verified live state before writing: HEAD == origin/main == 5d7c783d8a897501998923fae1030f280e9b16c7; no interrupted verification run pending.
+## Quick Start Commands
+```bash
+# Fast convention-robustness check + template validation (~seconds, offline)
+SEED=42 bash scripts/check.sh
 
-## CLEAR INITIAL TASK
+# Quick full verification (~8 min)
+SEED=42 python3 run_all_verification.py
 
-**Await explicit user instructions; do not modify canonical artifacts unprompted.**
+# Extended verification (~21 min)
+SEED=42 python3 run_all_verification.py --extended
 
-The next agentic work session must:
+# Full verification (~15 min)
+SEED=42 python3 run_all_verification.py --full
+```
 
-1. Confirm canonical state: `git log -1 --format="%H"`, `git status --short experiments/ data/ ledger/`, confirm HEAD == origin/main, confirm no `.verify_snapshot/`.
-2. Run `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` to confirm goldens match the pinned baseline (`ledger/golden_baseline.json`).
-3. Read `ledger/RESEARCH_LEDGER.md` for surviving validated strategies and open items (research phase closed, E001–E043).
-4. Optionally run `SEED=42 bash scripts/check.sh` (or `make check`) to confirm goldens + data coverage + JSON guards are green — only if the user directs it.
-5. If this session itself hands off, create its own timestamped durable handoff following the established pattern (`HANDOFF_YYYY-MM-DDTHH-MM-SSZ_INITIAL_TASK.md` at repo root).
+## Key Files & Directories
+- `experiments/` - Canonical research artifacts (JSON golden files)
+- `src/` - Core scripts (batch_run.py, validate.py, portfolio_opt.py, etc.)
+- `ledger/RESEARCH_LEDGER.md` - Documented surviving validated strategies
+- `data/` - Cached parquet data (gitignored except pinned vintages)
+- `scripts/` - Verification and utility scripts
+- `tests/` - Test suite (including test_portfolio_opt.py)
 
-Do **not** re-run the full verification suite, modify `experiments/`, or change baselines without explicit direction. Do **not** invent new tasks, create additional handoffs unprompted, or re-open closed items (E049/E050 optimizer determinism + exact KKT enumeration; E041/E042 ill-conditioned QP drift — all closed, artifacts reproduce 0 diffs).
+## Verification Suite Notes
+- `run_all_verification.py` backs up `experiments/*.json` before re-running and restores them afterward
+- Never leave a verification run half-finished (use `--restore-only` to recover)
+- `SEED=42` required for reproducibility
+- Golden baseline integrity enforced via `ledger/golden_baseline.json` (SHA-256 pinned)
 
-## First Steps (verify state)
+## Current State
+No active work in progress. Ready for next task assignment.
 
-- `git log -1 --format="%H"` and `git status --short experiments/ data/` — confirm HEAD == origin/main and canonical artifacts unmodified.
-- Confirm no `.verify_snapshot/` directory exists (no interrupted run left to recover).
-- Read `ledger/RESEARCH_LEDGER.md` for the surviving validated strategies and open items.
-- Quick check before any change: `SEED=42 bash scripts/check.sh` (or `make check`) to confirm goldens + data coverage + JSON guards are green.
-
-## Key Constraints (from AGENTS.md)
-
-- `experiments/*.json` are committed goldens — verification backs them up and restores them; never commit verification output or leave a run half-finished.
-- Golden baseline enforced by `scripts/check_golden_baseline.py` vs `ledger/golden_baseline.json`; data coverage by `scripts/check_data_coverage.py` vs `ledger/data_baseline.json`.
-- Optimizer: validate on problem constraints, not solver exit status (see `tests/test_portfolio_opt.py`, ledger E049/E050).
-- Always use `SEED=42`. Close-to-close is the v1.2.3 primary convention.
-- CI workflow cannot be created by automated agents. Use local `make check/verify/*`.
-- Never re-pin artifacts to silence drift unless following the re-pinning process; the committed golden is the authoritative record.
-
-## Handoff provenance
-
-Supersedes previous INITIAL_TASK handoff `HANDOFF_2026-11-28T10-35-46Z_INITIAL_TASK.md`. This file is the authoritative initial-task message for the next session.
-
-Handoff written by agent at 2026-11-28T21:42:24Z.
+---
+*This handoff was created automatically at session initialization.*
