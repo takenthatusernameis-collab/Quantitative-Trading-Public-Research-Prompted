@@ -1,16 +1,16 @@
 # INITIAL TASK — Handoff for Next Agent Session
 
-**Timestamp (UTC): 2026-11-28T17:17:22Z**
+**Timestamp (UTC): 2026-11-28T18-11-18Z**
 **Repository:** Quantitative-Trading-Public-Research-Prompted
-**Branch/HEAD:** main — 11962b9dbcb7e2af0688146189d1c70af0ad78be (2026-11-28 17:16:42 +0000)
+**Branch/HEAD:** main — 40a1ac40700290bddc610c4216c9a10ce7e51d41 (2026-11-28 17:17:36 +0000)
 **Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Working Tree:** clean aside from `src/__pycache__/cache_keys.cpython-312.pyc` (compiled artifact, gitignored). No `.verify_snapshot/` pending. Canonical `experiments/`, `data/`, `ledger/` match HEAD (origin/main == HEAD == `11962b9d`).
+**Working Tree:** clean aside from `src/__pycache__/cache_keys.cpython-312.pyc` (compiled artifact, gitignored). No `.verify_snapshot/` pending. Canonical `experiments/`, `data/`, `ledger/` match HEAD (origin/main == HEAD == `40a1ac40`).
 
 ## Session Summary
 
 - Responded to user request: *"Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"*
-- Wrote this durable initial-task handoff at repo root, superseding all prior INITIAL_TASK handoffs (most recent prior: `HANDOFF_2026-11-28T17-15-59Z_INITIAL_TASK.md`).
-- Verified repository state against live HEAD before writing: HEAD == origin/main == `11962b9dbcb7e2af0688146189d1c70af0ad78be`; no `.verify_snapshot/`; working tree clean except the gitignored `.pyc`.
+- Wrote this durable initial-task handoff at repo root, superseding all prior INITIAL_TASK handoffs (most recent prior: `HANDOFF_2026-11-28T17-11-00Z_INITIAL_TASK.md`).
+- Verified repository state against live HEAD before writing: HEAD == origin/main == `40a1ac40700290bddc610c4216c9a10ce7e51d41`; no `.verify_snapshot/`; working tree clean except the gitignored `.pyc`.
 
 ## CLEAR INITIAL TASK
 
@@ -44,6 +44,6 @@ Do **not** re-run verification, modify experiments, or change baselines without 
 
 ## Handoff provenance
 
-Supersedes all previous INITIAL_TASK handoffs (including `HANDOFF_2026-11-28T17-15-59Z_INITIAL_TASK.md`). This file is the authoritative initial-task message for the next session.
+Supersedes all previous INITIAL_TASK handoffs (including `HANDOFF_2026-11-28T17-11-00Z_INITIAL_TASK.md`). This file is the authoritative initial-task message for the next session.
 
-Handoff written by agent at 2026-11-28T17:17:22Z.
+Handoff written by agent at 2026-11-28T18-11-18Z.
