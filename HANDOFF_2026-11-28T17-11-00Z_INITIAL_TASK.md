@@ -1,16 +1,16 @@
 # INITIAL TASK — Handoff for Next Agent Session
 
-**Timestamp (UTC): 2026-11-28T17:11:00Z**
+**Timestamp (UTC): 2026-11-28T17:17:22Z**
 **Repository:** Quantitative-Trading-Public-Research-Prompted
-**Branch/HEAD:** main — e9a00d73e9ca16a4098f2eb9ae6fc955e49c795f (2026-11-28 17:10:52 +0000)
+**Branch/HEAD:** main — 11962b9dbcb7e2af0688146189d1c70af0ad78be (2026-11-28 17:16:42 +0000)
 **Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Working Tree:** clean aside from `src/__pycache__/cache_keys.cpython-312.pyc` (compiled artifact, gitignored). No interrupted verification snapshot pending. Canonical `experiments/`, `data/`, `ledger/` match HEAD.
+**Working Tree:** clean aside from `src/__pycache__/cache_keys.cpython-312.pyc` (compiled artifact, gitignored). No `.verify_snapshot/` pending. Canonical `experiments/`, `data/`, `ledger/` match HEAD (origin/main == HEAD == `11962b9d`).
 
 ## Session Summary
 
 - Responded to user request: *"Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"*
-- Wrote durable initial-task handoff `HANDOFF_2026-11-28T17-11-00Z_INITIAL_TASK.md` at repo root, superseding prior INITIAL_TASK handoffs (most recent prior: `HANDOFF_2026-11-27T10-46-45Z_INITIAL_TASK.md`).
-- Verified repository state against live HEAD before writing: HEAD == `e9a00d73e9ca16a4098f2eb9ae6fc955e49c795f`; no `.verify_snapshot/` directory; `git status --short experiments/ data/ ledger/` clean.
+- Wrote this durable initial-task handoff at repo root, superseding all prior INITIAL_TASK handoffs (most recent prior: `HANDOFF_2026-11-28T17-15-59Z_INITIAL_TASK.md`).
+- Verified repository state against live HEAD before writing: HEAD == origin/main == `11962b9dbcb7e2af0688146189d1c70af0ad78be`; no `.verify_snapshot/`; working tree clean except the gitignored `.pyc`.
 
 ## CLEAR INITIAL TASK
 
@@ -18,11 +18,11 @@
 
 The next agentic work session must:
 
-1. Confirm canonical state: `git log -1 --format="%H"`, `git status --short experiments/ data/ ledger/`, confirm HEAD == origin/main, confirm no `.verify_snapshot/`.
-2. Run `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` to confirm goldens match pinned baseline.
+1. Confirm canonical state: `git log -1 --format="%H"` and `git status --short experiments/ data/ ledger/`; confirm HEAD == origin/main; confirm no `.verify_snapshot/`.
+2. Run `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` to confirm goldens match the pinned baseline.
 3. Read `ledger/RESEARCH_LEDGER.md` for surviving validated strategies and open items (research phase closed, E001–E043).
 4. Optionally run `SEED=42 bash scripts/check.sh` (or `make check`) to confirm goldens + data coverage + JSON guards are green — only if the user directs it.
-5. If the session itself hands off, create its own timestamped durable handoff following the established pattern (`HANDOFF_YYYY-MM-DDTHH-MM-SSZ_INITIAL_TASK.md` at repo root).
+5. If the session itself hands off, create its own timestamped durable handoff following the established pattern (`HANDOFF_YYYY-MM-DDTHH-MM-SSZ_INITIAL_TASK.md` at repo root) and update the `handoff_CURRENT.md` / `handoff_LATEST.md` / `.kilo/handoff/LATEST_INITIAL_TASK.md` pointers.
 
 Do **not** re-run verification, modify experiments, or change baselines without explicit direction. Do **not** invent new tasks, create additional handoffs unprompted, or re-open closed items (E049/E050 optimizer determinism + exact KKT enumeration; E041/E042 ill-conditioned QP drift — all closed, artifacts reproduce 0 diffs).
 
@@ -44,6 +44,6 @@ Do **not** re-run verification, modify experiments, or change baselines without 
 
 ## Handoff provenance
 
-Supersedes previous INITIAL_TASK handoffs (most recent prior: `HANDOFF_2026-11-27T10-46-45Z_INITIAL_TASK.md`). This file is the authoritative initial-task message for the next session.
+Supersedes all previous INITIAL_TASK handoffs (including `HANDOFF_2026-11-28T17-15-59Z_INITIAL_TASK.md`). This file is the authoritative initial-task message for the next session.
 
-Handoff written by agent at 2026-11-28T17:11:00Z.
+Handoff written by agent at 2026-11-28T17:17:22Z.
