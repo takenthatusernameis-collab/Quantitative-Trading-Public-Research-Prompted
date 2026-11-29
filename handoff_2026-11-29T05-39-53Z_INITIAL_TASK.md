@@ -1,50 +1,24 @@
-# Agentic Work Session Handoff
+# Handoff — 2026-11-29T07:45:54Z
 
-**Timestamp**: 2026-11-29T07:39:03Z
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+## Initial Task for Next Agentic Work Session
 
-## Project Context
-Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043).** Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
+### Context
+Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`. Verification suite in place (`scripts/check.sh`, `run_all_verification.py`). Golden artifacts pinned via `ledger/golden_baseline.json`.
 
-## Quick Start Commands
-```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
-SEED=42 bash scripts/check.sh
-#   or
-make check
+### Objective
+Continue from the validated research state. First actions for the next session:
+1. Run `SEED=42 bash scripts/check.sh` to confirm baseline integrity.
+2. Read `ledger/RESEARCH_LEDGER.md` for current strategy inventory and next steps.
+3. Inspect `git status` and `git log --oneline -10` before any edits.
 
-# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
-SEED=42 python3 run_all_verification.py
-#   or
-make verify-quick
+### Constraints
+- Do not modify `experiments/*.json` golden artifacts without re-pinning (`scripts/check_golden_baseline.py --update`) and ledger entry.
+- Always use `SEED=42`.
+- Restore goldens after any verification run (`run_all_verification.py --restore-only` if interrupted).
 
-# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
-SEED=42 python3 run_all_verification.py --extended
-#   or
-make verify-extended
+### Status at handoff
+- Working tree: clean expected. No pending verification run.
+- No active blockers recorded.
 
-# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
-SEED=42 python3 run_all_verification.py --full
-#   or
-make verify-full
-```
-
-## Key Integrity Notes
-- `experiments/*.json` are canonical research artifacts
-- Verification suite overwrites them while re-running and restores afterwards
-- **Never leave a verification run half-finished** - use `--restore-only` to recover
-- Golden baseline is pinned in `ledger/golden_baseline.json` - never re-pin without ledger entry
-- Cache coverage is enforced: `scripts/check_data_coverage.py` validates all data inputs
-
-## Current State
-- Repository is clean and ready for next session
-- All verification commands available via `make` targets
-- Research phase complete; surviving strategies in ledger
-
-## Next Steps for New Session
-1. Run `SEED=42 bash scripts/check.sh` to verify environment
-2. Check `ledger/RESEARCH_LEDGER.md` for current strategy dispositions
-3. Use `make verify-quick` for fast validation or `make verify-extended` for full driver coverage
-
----
-*This handoff was created automatically at session initialization.*
+### Next action
+Await user directive; default to baseline integrity check + ledger review.
