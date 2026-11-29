@@ -1,16 +1,16 @@
 # INITIAL TASK — Handoff for Next Agent Session
 
-**Timestamp (UTC): 2026-11-29T00:51:50Z**
+**Timestamp (UTC): 2026-11-29T00:54:25Z**
 **Repository:** Quantitative-Trading-Public-Research-Prompted
-**Branch/HEAD:** main — 2b868a97b5a28c5eb638e132ba6076550b861c06 (== origin/main)
+**Branch/HEAD:** main — eadf55de18ac8f50b06eb591dd7d6073960a2084 (== origin/main)
 **Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 **Working Tree:** clean of tracked changes (only ignored `src/__pycache__/` bytecode differs). No `.verify_snapshot/` and no `.verify_reports/` — no interrupted verification run pending. `experiments/`, `data/`, `ledger/` match HEAD.
 
 ## Session Summary
 
 - Responded to user request: *"Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"*.
-- Verified live state before writing: HEAD == origin/main == `2b868a97b5a28c5eb638e132ba6076550b861c06`; canonical artifacts unmodified; no interrupted verification run pending.
-- Note: `numpy`/`pandas` were not importable in a prior session (`ModuleNotFoundError: No module named 'numpy'`). Confirm `python3 -c "import numpy, pandas"` before running any driver or the verification suite; run `python3 -m pip install -r requirements.txt` if missing.
+- Verified live state before writing: HEAD == origin/main == `eadf55de18ac8f50b06eb591dd7d6073960a2084`; canonical artifacts unmodified; no interrupted verification run pending.
+- **Environment blocker (material):** `python3 -c "import numpy, pandas"` fails with `ModuleNotFoundError: No module named 'numpy'` in this environment. No driver or the verification suite can run until dependencies are installed.
 
 ## CLEAR INITIAL TASK
 
@@ -19,7 +19,7 @@
 The next agentic work session must:
 
 1. Confirm canonical state: `git log -1 --format="%H"`, `git status --short experiments/ data/ ledger/ src/ scripts/ tests/`, confirm HEAD == origin/main, confirm no `.verify_snapshot/`.
-2. (Environment) Confirm `python3 -c "import numpy, pandas"`; install `python3 -m pip install -r requirements.txt` if missing.
+2. (Environment) Confirm `python3 -c "import numpy, pandas"`; if it fails, run `python3 -m pip install -r requirements.txt` before any driver or suite run.
 3. Run `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` to confirm goldens match the pinned baseline (`ledger/golden_baseline.json`).
 4. Read `ledger/RESEARCH_LEDGER.md` for surviving validated strategies and open items (research phase closed, E001–E043).
 5. Optionally run `SEED=42 bash scripts/check.sh` (or `make check`) to confirm goldens + data coverage + JSON guards are green — only if the user directs it.
@@ -31,7 +31,7 @@ Do **not** re-run the full verification suite, modify `experiments/`, change bas
 
 - `git log -1 --format="%H"` and `git status --short experiments/ data/` — confirm HEAD == origin/main and canonical artifacts unmodified.
 - Confirm no `.verify_snapshot/` directory exists (no interrupted run left to recover).
-- Confirm `python3 -c "import numpy, pandas"` imports cleanly.
+- Confirm `python3 -c "import numpy, pandas"` imports cleanly; install `requirements.txt` if missing.
 - Read `ledger/RESEARCH_LEDGER.md` for the surviving validated strategies and open items.
 - Quick check before any change: `SEED=42 bash scripts/check.sh` (or `make check`) to confirm goldens + data coverage + JSON guards are green.
 
@@ -46,6 +46,6 @@ Do **not** re-run the full verification suite, modify `experiments/`, change bas
 
 ## Handoff provenance
 
-Supersedes previous INITIAL_TASK handoff `HANDOFF_2026-11-29T00-50-55Z_INITIAL_TASK.md` (HEAD `2a986fe5`; one checkpoint commit ahead now). This file is the authoritative initial-task message for the next session.
+Supersedes previous INITIAL_TASK handoff `HANDOFF_2026-11-29T00-51-50Z_INITIAL_TASK.md` (HEAD `2b868a97`; the tree has since advanced to checkpoint `eadf55de`, still == origin/main). This file is the authoritative initial-task message for the next session.
 
-Handoff written by agent at 2026-11-29T00:51:50Z.
+Handoff written by agent at 2026-11-29T00:54:25Z.
