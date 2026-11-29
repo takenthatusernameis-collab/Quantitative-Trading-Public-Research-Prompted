@@ -1,64 +1,39 @@
-# Agent Handoff — 2026-11-29T16:15:34Z
+# Agent Handoff - 2026-11-29T16:17:39Z
 
 ## Session Context
 - **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
-- **Phase**: Research complete (E001–E043). Surviving validated strategies in `ledger/RESEARCH_LEDGER.md`
+- **Phase**: Research complete (E001–E043), surviving strategies in `ledger/RESEARCH_LEDGER.md`
 - **Working Directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-- **Git Status**: Clean (no uncommitted changes expected)
 
-## Key Commands for Next Session
+## Key Commands
 ```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
-SEED=42 bash scripts/check.sh
+# Quick checks
+SEED=42 bash scripts/check.sh          # Convention robustness (~seconds)
+SEED=42 python3 run_all_verification.py --skip-slow  # Skip slow steps
 
-# Quick full verification (~8 min)
-SEED=42 python3 run_all_verification.py
+# Verification tiers
+SEED=42 python3 run_all_verification.py              # Quick (~8 min)
+SEED=42 python3 run_all_verification.py --extended   # Extended (~21 min)
+SEED=42 python3 run_all_verification.py --full       # Full (~15 min, n_sim=50)
 
-# Extended verification (~21 min)
-SEED=42 python3 run_all_verification.py --extended
-
-# Full verification (~15 min, E042 n_sim=50 + 96-config sensitivity grid)
-SEED=42 python3 run_all_verification.py --full
-
-# Convention robustness only
-SEED=42 python3 verify_convention_robustness.py
-
-# Individual experiment drivers
-SEED=42 python3 src/batch_run.py --universe large_liquid
-SEED=42 python3 src/validate.py --universe large_liquid
-SEED=42 python3 experiments/run_e025.py    # cointegration stat-arb (REJECTED)
-SEED=42 python3 experiments/run_e041.py    # market-neutral portfolio (REJECTED)
-SEED=42 python3 experiments/run_e042.py --n-sim 50  # min-var confirmatory (PARTIAL)
+# Recovery
+SEED=42 python3 run_all_verification.py --restore-only
 ```
 
-## Critical Invariants (Must Preserve)
-1. **Golden artifacts**: `experiments/*.json` are canonical baselines — verification overwrites then restores them
-2. **Seed**: Always `SEED=42` for reproducibility
-3. **Data cache**: Parquet in `data/` (gitignored except pinned vintages 2026-10-12 / 2026-10-11)
-4. **E029 fundamentals**: Pinned in `data/fundamentals/` per `data/fundamentals_vintages.json`
-5. **Cache coverage**: Enforced by `scripts/check_data_coverage.py` — every download() call site must have a committed, SHA-256-pinned cache file
-6. **Optimizer determinism**: `src/portfolio_opt.py` validates on constraints, not solver exit status (ledger E049)
-7. **No commit of verification output**: Use `--restore-only` if interrupted
+## Critical Notes
+- **Golden files**: `experiments/*.json` are canonical artifacts — verification overwrites then restores them
+- **Never leave verification half-finished** — use `--restore-only` or `git checkout -- experiments/` if interrupted
+- **Seed**: Always `SEED=42` for reproducibility
+- **Data**: Cached in `data/` (gitignored except pinned vintages 2026-10-11/12)
+- **E029/E030**: Offline-reproducible since 2026-10-20 (pinned fundamentals/ETF panel)
+- **Optimizer**: Exact KKT active-set enumeration (E050 fix) makes E041/E042 bit-reproducible
 
-## Verification Suite Behavior
-- Backs up goldens to `.verify_snapshot/` with `ACTIVE.json` pid marker
-- Recovers at startup; refuses to start if another live run owns snapshot
-- `--restore-only` recovers goldens after interrupted run
-- `scripts/check_goldens_clean.py` fails on working-tree vs HEAD diff
-- `scripts/check_golden_baseline.py` compares against SHA-256 in `ledger/golden_baseline.json`
+## Last Known State
+- All 18 extended drivers reproduce with 0 differences (measured 2026-11-23T05:17Z)
+- `ledger/golden_baseline.json` pins authoritative SHA-256 fingerprints
+- `ledger/data_baseline.json` pins data cache SHA-256s
 
-## Recent Ledger Entries (Reference)
-- **E045**: E029 offline-reproducible (fundamentals pinned)
-- **E048**: E030 panel committed, golden re-pinned
-- **E049**: Optimizer determinism fix (SLSQP status-gating removed)
-- **E050**: Exact KKT active-set enumeration — E041/E042 now bit-reproducible (0 diffs)
-
-## Next Steps (If Resuming Verification)
-1. Run `SEED=42 python3 run_all_verification.py --restore-only` if previous run was interrupted
-2. Run `SEED=42 bash scripts/check.sh` to verify baseline integrity
-3. Run desired verification tier (`verify-quick`, `verify-extended`, `verify-full`)
-
-## Environment
-- Python 3, deps: `numpy`, `pandas`, `scipy`, `pyarrow`, `statsmodels`, `yfinance`
-- Optional: `cvxpy`/`cvxopt` (fallback to `scipy.optimize`)
-- No separate linter; use `python3 -m py_compile` on changed files
+## Next Steps (if continuing)
+1. Run `SEED=42 bash scripts/check.sh` to verify baseline integrity
+2. Choose verification tier based on time budget
+3. Check `ledger/RESEARCH_LEDGER.md` for surviving strategy documentation
