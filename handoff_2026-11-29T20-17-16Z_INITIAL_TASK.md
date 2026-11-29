@@ -1,43 +1,71 @@
-# Handoff Note — 2026-11-29T21:14:13Z
+# Agentic Work Session Handoff
 
-## Project State
-- **Repository**: Quantitative-Trading-Public-Research-Prompted
-- **Phase**: Research complete (E001–E043)
-- **Validated strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
-- **Current commit**: Check `git log --oneline -1`
+**Timestamp**: 2026-11-29T21:20:18Z
+**Session ID**: Initial handoff for next agentic session
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Verification Commands (SEED=42)
+## Project Context
+
+This is an independent reproducible quantitative-strategy research project on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. Research phase complete (E001–E043). Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
+
+## Quick Commands Reference
+
 ```bash
-# Fast convention check (~seconds)
+# Fast convention-robustness check + template validation (~seconds, offline)
+SEED=42 bash scripts/check.sh
+# or
 make check
 
-# Quick verification (~8 min, 8 drivers)
+# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
+SEED=42 python3 run_all_verification.py
+# or
 make verify-quick
 
-# Extended verification (~21 min, 26 drivers + structural match)
+# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
+SEED=42 python3 run_all_verification.py --extended
+# or
 make verify-extended
 
-# Full verification (~15 min, E042 n_sim=50 + 96-config grid)
+# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
+SEED=42 python3 run_all_verification.py --full
+# or
 make verify-full
 ```
 
-## Key Artifacts
-- **Golden baselines**: `experiments/*.json` (canonical, pinned in `ledger/golden_baseline.json`)
-- **Data vintages**: `data/vintages.json` (2026-10-12), `data/fundamentals_vintages.json` (E029)
-- **Coverage ledger**: `ledger/data_baseline.json` (enforced by `scripts/check_data_coverage.py`)
+## Key Integrity Notes
 
-## Critical Invariants
-1. **Never leave verification half-finished** — runs backup to `.verify_snapshot/` with `ACTIVE.json` marker; recover with `--restore-only`
-2. **Never commit verification output** — goldens must match `ledger/golden_baseline.json` SHA-256
-3. **Cache coverage is mandatory** — every `data.download()` call site must have a committed, SHA-pinned parquet
-4. **Optimizer determinism** — `src/portfolio_opt.py` validates on constraints, not solver exit status (tested in `tests/test_portfolio_opt.py`)
+- **Never leave verification half-finished**: The verification suite overwrites `experiments/*.json` and restores them afterwards. A run that is killed stays recoverable via `.verify_snapshot/`.
+- **Recovery**: `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
+- **Golden baseline**: Compare with `ledger/golden_baseline.json` SHA-256 fingerprints. Never re-pin as side effect of verification.
+- **Data cache**: Pinned vintages in `data/vintages.json` (2026-10-12) and `data/fundamentals_vintages.json` for E029. Cache coverage is enforced invariant.
 
-## Recent Context
-- E050 fix (commit `72dc947`): Exact KKT active-set enumeration for tangency solver → bit-reproducible E041/E042
-- E029/E030: Offline-reproducible since 2026-10-20 (pinned fundamentals + 16-ETF panel)
-- Last verified: 2026-11-23T05:17Z (numpy 2.5.4, scipy 1.18.1) — all 26 drivers 0-diff at numeric_tol=1e-4
+## Current State
 
-## Next Session Suggested Entry Points
-- Run `make verify-quick` to confirm baseline integrity
-- Check `ledger/RESEARCH_LEDGER.md` for surviving strategies and promotion status
-- Review any open falsification expectations in pre-registered experiment blocks
+- Research phase: **COMPLETE** (E001–E043)
+- Ledger: `ledger/RESEARCH_LEDGER.md` contains surviving validated strategies
+- Verification suite: Ready to run with `SEED=42`
+- No active verification run in progress (check `.verify_snapshot/ACTIVE.json` if uncertain)
+
+## Next Steps for New Session
+
+1. Run `SEED=42 bash scripts/check.sh` to verify environment integrity
+2. Choose verification tier based on time budget:
+   - `make check` — fast offline check
+   - `make verify-quick` — 8 min full driver re-execution
+   - `make verify-extended` — 21 min with all 26 drivers
+   - `make verify-full` — 15 min with full sensitivity grid
+3. Check `ledger/RESEARCH_LEDGER.md` for current dispositions and any open items
+
+## Important Files
+
+- `AGENTS.md` — Project commands & conventions (this file's source of truth)
+- `ledger/RESEARCH_LEDGER.md` — Experiment dispositions and evidence
+- `ledger/golden_baseline.json` — SHA-256 pinned artifact fingerprints
+- `ledger/data_baseline.json` — SHA-256 pinned data cache fingerprints
+- `scripts/check_goldens_clean.py` — Working tree vs HEAD artifact check
+- `scripts/check_golden_baseline.py` — Artifacts vs pinned baseline check
+- `scripts/check_data_coverage.py` — Data cache coverage enforcement
+
+---
+
+*This handoff was created automatically at session initialization.*
