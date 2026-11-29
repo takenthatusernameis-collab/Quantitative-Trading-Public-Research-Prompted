@@ -1,72 +1,60 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-11-29T11:04:34Z
+**Timestamp**: 2026-11-29T12:03:19Z
+**Session ID**: Initial handoff created by Kilo agent
 **Project**: Quantitative-Trading-Public-Research-Prompted
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Project Status
+## Project State Summary
 
-- **Research Phase**: Complete (Experiments E001–E043)
-- **Validated Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
-- **Canonical Artifacts**: `experiments/*.json` (golden baseline)
+This is an independent reproducible quantitative-strategy research project on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
 
-## Quick Verification Commands
+## Key Verification Commands
 
 ```bash
-# Fast convention-robustness check (~seconds, offline)
+# Fast convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
-# or
+#   or
 make check
 
-# Quick full verification (~8 min; 8 experiment drivers)
+# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
 SEED=42 python3 run_all_verification.py
-# or
+#   or
 make verify-quick
 
-# Extended verification (~21 min; 26 drivers + structural match)
+# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
 SEED=42 python3 run_all_verification.py --extended
-# or
+#   or
 make verify-extended
 
 # Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
 SEED=42 python3 run_all_verification.py --full
-# or
+#   or
 make verify-full
-
-# Convention robustness only (reads JSONs, no writes)
-SEED=42 python3 verify_convention_robustness.py
-# or
-make verify
 ```
 
 ## Critical Integrity Notes
 
-1. **Golden files** (`experiments/*.json`) are canonical research artifacts. Verification suite backs them up to `.verify_snapshot/` and restores after re-running. **Never leave a verification run half-finished**.
+1. **Golden artifacts**: `experiments/*.json` are canonical research artifacts. Verification suite overwrites them during re-run and restores afterward — **never leave a verification run half-finished**.
 
-2. **Baseline integrity checks** (run via `scripts/check.sh`):
-   - `check_goldens_clean.py`: Fails if tracked artifacts differ from HEAD or stale snapshot pending
-   - `check_golden_baseline.py`: Compares artifacts with SHA-256 fingerprints in `ledger/golden_baseline.json`
-   - `check_data_coverage.py`: Enforces cache coverage invariant (all data inputs pinned)
+2. **Recovery**: If interrupted, use `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
 
-3. **Recovery**: If interrupted, run `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
+3. **Baseline protection**: `scripts/check_golden_baseline.py` compares tracked artifacts with SHA-256 fingerprints in `ledger/golden_baseline.json`. Never re-pin as side effect of verification.
 
-4. **Reproducibility**: Always use `SEED=42`. Close-to-close is v1.2.3 primary convention.
+4. **Data cache**: Cached parquet in `data/` (gitignored except pinned 2026-10-12 and 2026-10-11 vintages). Cache coverage is enforced invariant — `scripts/check_data_coverage.py` validates all download call sites.
 
-## Key Files to Reference
+5. **Optimizer determinacy**: `src/portfolio_opt.py` validates solver answer on problem constraints, never on solver exit status. E050 fix (exact KKT active-set enumeration) made E041/E042 bit-reproducible.
 
-- `AGENTS.md` — Project commands & conventions (this file's source)
-- `ledger/RESEARCH_LEDGER.md` — Surviving validated strategies
-- `ledger/golden_baseline.json` — SHA-256 pinned artifact fingerprints
-- `ledger/data_baseline.json` — SHA-256 pinned data cache fingerprints
-- `data/vintages.json` — Pinned data vintage (2026-10-12)
-- `data/fundamentals_vintages.json` — E029 fundamentals snapshot
+## Current Status
+
+- Research phase: **COMPLETE** (E001–E043)
+- Verified strategies: Documented in `ledger/RESEARCH_LEDGER.md`
+- Golden baseline: Pinned in `ledger/golden_baseline.json`
+- Data baseline: Pinned in `ledger/data_baseline.json`
+- Fundamentals vintage: Pinned in `data/fundamentals_vintages.json` (E029 offline-reproducible)
 
 ## Next Session Guidance
 
-Start with `make check` to verify baseline integrity before any experimental work. The research phase is complete; remaining work would be:
-- Promoting surviving strategies to production
-- Running confirmatory experiments for sensitivity-grid configs that cleared gates
-- Documenting deployment-ready artifacts
-
----
-*Generated automatically for durable handoff between agentic sessions.*
+- Run `make check` first to verify environment integrity
+- Use `SEED=42` for all reproducibility
+- Check `ledger/RESEARCH_LEDGER.md` for current strategy dispositions
+- All experiments are pre-registered with falsification expectations — goalposts never moved post-hoc
