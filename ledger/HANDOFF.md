@@ -1,12 +1,12 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-11-29T20:13:17Z
+**Timestamp**: 2026-11-29T21:18:05Z
 **Session**: Initial task message for next agentic work session
-**Durable artifact**: `HANDOFF_2026-11-29T20-13-17Z_INITIAL_TASK.md` (repo root)
+**Durable artifact**: `handoff_2026-11-29T21-18-05Z_INITIAL_TASK.md` (repo root)
 
 ## Project State
 - Research phase complete (E001–E043); surviving validated strategies in `ledger/RESEARCH_LEDGER.md`.
-- HEAD == origin/main == `62b8929d42f4f00c8d9c4a84f85c5bf4896602d3`; `experiments/`, `data/`, `ledger/` clean; only `src/__pycache__/` bytecode modified.
+- HEAD == origin/main == `04534bba6754aaddb7307c3052dae9d6861bfe2d`; `experiments/`, `data/`, `ledger/` clean; only `src/__pycache__/` bytecode modified.
 - No `.verify_snapshot/` — no live or interrupted verification run.
 - **Env gap**: `numpy`/`pandas` not importable — run `pip install -r requirements.txt` first.
 
