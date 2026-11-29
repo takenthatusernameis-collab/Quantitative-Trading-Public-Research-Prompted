@@ -1,15 +1,15 @@
 # Agentic Work Session — Initial Task (durable handoff)
 
-**Timestamp (UTC):** 2026-11-29T15:16:32Z
+**Timestamp (UTC):** 2026-11-29T16:07:43Z
 **Project:** Quantitative-Trading-Public-Research-Prompted
 **Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Branch / HEAD:** `main` — `7d340886` (== `origin/main`, `0 0` ahead/behind)
+**Branch / HEAD:** `main` — `1a3089cc` (== `origin/main`, `0 0` ahead/behind)
 **Working tree:** clean for `experiments/`, `data/`, `ledger/` (only ignored `src/__pycache__/cache_keys.cpython-312.pyc` shows modified). No `.verify_snapshot/` (no live/interrupted verification run).
 
-> Re-verified live this session at `2026-11-29T15:16:32Z` against HEAD `7d340886`.
-> **This handoff supersedes the inaccurate `HANDOFF_2026-11-29T15-13-31Z_INITIAL_TASK.md`**, which
-> claimed the tree was "clean / await instructions." That was wrong: `scripts/check_golden_baseline.py`
-> **FAILS right now** (5 pinned artifacts differ). The real task below is the baseline recovery.
+> Re-verified live this session at `2026-11-29T16:07:43Z` against HEAD `1a3089cc`.
+> `git diff --stat 7d340886 HEAD -- experiments/ ledger/` is empty — HEAD advanced only via
+> checkpoint commits, nothing research-relevant changed. The baseline task below is unchanged
+> and still open.
 
 ## TL;DR — the one real task
 
@@ -129,11 +129,11 @@ SEED=42 bash scripts/check.sh                                # fast offline sani
 
 Created at the user's explicit request ("Leave a timestamped clear initial task message for the
 next agentic work session in a durable handoff"). This file is the timestamped record. Baseline
-state is **broken and unchanged** since the 14:08:38Z handoff (same 5 files, same pinned/actual
+state is **broken and unchanged** since the 15:16:32Z handoff (same 5 files, same pinned/actual
 SHAs, same recovery source `c5038332`, whose blobs were re-hashed and re-confirmed equal to the
-pinned values this session) and re-verified at the new HEAD `7d340886`. No golden/data baseline
+pinned values this session) and re-verified at the new HEAD `1a3089cc`. No golden/data baseline
 re-pinned, no verification suite run, no verification output committed, no new research performed,
 no commit made (recovery left uncommitted pending explicit direction). It leads with the broken
 baseline so the next session fixes real state instead of writing another handoff.
 
-*This handoff was created for the next agentic work session at 2026-11-29T15:16:32Z.*
+*This handoff was created for the next agentic work session at 2026-11-29T16:07:43Z.*
