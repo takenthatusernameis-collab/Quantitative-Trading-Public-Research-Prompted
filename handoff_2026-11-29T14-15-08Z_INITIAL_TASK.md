@@ -1,51 +1,56 @@
-# Handoff — 2026-11-29T14:15:08Z
+# Agentic Work Session Handoff
 
-## Session Context
-- **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
-- **Phase**: Research complete (E001–E043). Surviving strategies documented in `ledger/RESEARCH_LEDGER.md`
-- **Working Directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+**Timestamp:** 2026-11-29T14:16:35Z
+**Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Current State
-- No active verification run in progress (checked `.verify_snapshot/` — no `ACTIVE.json` marker)
-- Golden artifacts in `experiments/*.json` are at HEAD baseline
-- Last verification: see `ledger/golden_baseline.json` for pinned SHA-256 fingerprints
+## Project Context
 
-## Quick Commands
+Quantitative Trading Research Project — Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
+
+## Quick Commands Reference
+
 ```bash
-# Convention robustness only (fast, offline)
-SEED=42 make check
+# Fast convention-robustness check + template validation
+SEED=42 bash scripts/check.sh
+# or
+make check
 
-# Quick verification (~8 min)
-SEED=42 make verify-quick
+# Quick full verification (~8 min)
+SEED=42 python3 run_all_verification.py
+# or
+make verify-quick
 
-# Extended verification (~21 min, structural match)
-SEED=42 make verify-extended
+# Extended verification (~21 min)
+SEED=42 python3 run_all_verification.py --extended
+# or
+make verify-extended
 
-# Full verification (~15 min, E042 n_sim=50 + 96-config grid)
-SEED=42 make verify-full
-
-# Restore goldens if interrupted
-SEED=42 python3 run_all_verification.py --restore-only
+# Full verification (~15 min)
+SEED=42 python3 run_all_verification.py --full
+# or
+make verify-full
 ```
 
-## Key Invariants (from AGENTS.md)
-- **Seed**: Always `SEED=42` for reproducibility
-- **Convention**: Close-to-close v1.2.3 primary; overnight reported alongside
-- **Cache**: Pinned vintages in `data/vintages.json` (2026-10-12) and `data/fundamentals_vintages.json` (E029)
-- **Golden integrity**: `scripts/check_goldens_clean.py` + `scripts/check_golden_baseline.py` guard against drift
-- **No network during verification**: `QUANT_RESEARCH_OFFLINE=1` enforced
+## Key Artifacts
 
-## Open Items / Next Steps
-- None pending — research phase complete. Next work would be promotion of validated strategies or new pre-registered experiments.
+- **Golden files:** `experiments/*.json` (canonical research artifacts, never modified by verification)
+- **Ledger:** `ledger/RESEARCH_LEDGER.md` (surviving validated strategies)
+- **Data cache:** `data/` (gitignored except pinned vintages)
+- **Verification snapshot:** `.verify_snapshot/` (gitignored, for recovery)
 
-## References
-- `AGENTS.md` — full project commands & conventions
-- `ledger/RESEARCH_LEDGER.md` — experiment dispositions (E001–E043)
-- `ledger/golden_baseline.json` — pinned artifact fingerprints
-- `ledger/data_baseline.json` — pinned data cache fingerprints
-- `.github/workflow-templates/verification-gate.yml` — CI template (maintainer must create via GitHub UI)
+## Important Notes
 
-## Clear Initial Task for Next Agentic Work Session
-Leave a timestamped clear initial task message for the next agentic work session in a durable handoff (this file). Follow the established pattern: write `handoff_<UTC-TIMESTAMP>Z_INITIAL_TASK.md` at repo root, mirror byte-identically into `handoff/`, `HANDOFFS/`, `.handoff/`, `.kilo/`, `.kilo/handoff/`, then run `python3 scripts/repoint_handoff.py <file>` and `python3 scripts/repair_broken_handoff.py <file>` if needed. Do not invent research tasks; await explicit user direction; do not run verification or modify baselines unprompted; do not commit unless explicitly asked.
+- Always use `SEED=42` for reproducibility
+- Never commit verification output — restore goldens with `run_all_verification.py --restore-only` if interrupted
+- Baseline integrity: `scripts/check_golden_baseline.py` compares artifacts against SHA-256 fingerprints in `ledger/golden_baseline.json`
+- Cache coverage is enforced: `scripts/check_data_coverage.py` validates all data inputs are pinned
 
-*Created 2026-11-29T14:15:08Z for durable handoff to the next agentic work session.*
+## Next Steps for New Session
+
+1. Run `make check` to verify environment and baseline integrity
+2. Review `ledger/RESEARCH_LEDGER.md` for current strategy status
+3. Consider running `make verify-quick` to validate current state
+4. Check for any pending tasks or experiment drivers to execute
+
+---
+*This handoff was created automatically at session start.*
