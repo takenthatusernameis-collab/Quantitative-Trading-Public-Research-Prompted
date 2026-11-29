@@ -1,25 +1,25 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-11-29T19:13:16Z
+**Timestamp**: 2026-11-29T19:15:24Z
 **Session**: Initial task message for next agentic work session
-**Durable artifact**: `HANDOFF_2026-11-29T19-13-16Z_INITIAL_TASK.md` (canonical aliases repointed in place)
+**Durable artifact**: `HANDOFF_2026-11-29T19-15-24Z_INITIAL_TASK.md` (canonical aliases repointed in place)
 
 ## Project State
 - Research phase complete (E001–E043); history through E784 in `ledger/RESEARCH_LEDGER.md`.
-- **Golden baseline is CLEAN at HEAD `44fb6c5e`** — E777–E782 broken-baseline defect RESOLVED
-  (`check_golden_baseline.py` = ALL 107 MATCH; `check_goldens_clean.py` PASS; experiments diff empty).
-- `check_data_coverage.py` PASS (35 inputs); no snapshot/report dirs.
+- **Golden baseline is CLEAN at HEAD `cd521da7`** (`check_golden_baseline.py` = ALL 107 MATCH;
+  `check_goldens_clean.py` PASS; `check_data_coverage.py` PASS 35 inputs; experiments/ledger/data diff empty).
+- No `.verify_snapshot/` / `.verify_reports/` — no live or interrupted verification run.
 - **Env gap**: numpy/pandas not importable — run `pip install -r requirements.txt` first.
 
 ## Immediate Next Steps (real work, not another handoff refresh)
 1. `pip install -r requirements.txt`
 2. `SEED=42 python3 run_all_verification.py --extended` (expect 0 differences; do not re-pin)
 3. Confirm E041/E042 tangency-QP drift stays closed without re-pinning (E049/E050)
-4. *Propose* (do not execute) a handoff-file cleanup — tree is ~94.7% handoff artifacts
+4. *Propose* (do not execute) a handoff-file cleanup — tree is ~94.7% handoff artifacts (9,801 files)
 5. Only then: next untested candidate via `ledger/PRIORITIZATION.md` (v1.2.7)
 
 ## Do NOT
-- Do NOT manufacture another `HANDOFF_*`/`handoff_*` refresh as the deliverable (E652–E783 loop).
+- Do NOT manufacture another `HANDOFF_*`/`handoff_*` refresh as the deliverable (E652–E784 loop).
 - Do NOT run `repoint_handoff.py`, create mirror dirs, or add new alias names.
 - Do NOT re-pin baselines or commit verification output. Do NOT commit unless explicitly asked.
 
