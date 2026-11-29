@@ -1,13 +1,12 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-11-29T19:15:24Z
+**Timestamp**: 2026-11-29T19:17:34Z
 **Session**: Initial task message for next agentic work session
-**Durable artifact**: `HANDOFF_2026-11-29T19-15-24Z_INITIAL_TASK.md` (canonical aliases repointed in place)
+**Durable artifact**: `HANDOFF_2026-11-29T19-17-34Z_INITIAL_TASK.md` (canonical aliases repointed in place)
 
 ## Project State
 - Research phase complete (E001–E043); history through E784 in `ledger/RESEARCH_LEDGER.md`.
-- **Golden baseline is CLEAN at HEAD `cd521da7`** (`check_golden_baseline.py` = ALL 107 MATCH;
-  `check_goldens_clean.py` PASS; `check_data_coverage.py` PASS 35 inputs; experiments/ledger/data diff empty).
+- **Golden baseline is CLEAN at HEAD `291a2afa`** (`check_golden_baseline.py` = ALL 107 MATCH; `check_goldens_clean.py` PASS; `check_data_coverage.py` PASS 35 inputs; experiments/ledger/data diff empty). HEAD == `origin/main` (`0 0`), 1 commit ahead of prior handoff HEAD `cd521da7`.
 - No `.verify_snapshot/` / `.verify_reports/` — no live or interrupted verification run.
 - **Env gap**: numpy/pandas not importable — run `pip install -r requirements.txt` first.
 
