@@ -1,44 +1,53 @@
-# Agent Handoff — 2026-11-29T22:17:01Z
+# Agentic Work Session Handoff
 
-## Session Context
-- **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
-- **Phase**: Research complete (E001–E043). Surviving strategies in `ledger/RESEARCH_LEDGER.md`
-- **Working Directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+**Timestamp**: 2026-11-29T23:14:05Z
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Key Commands (from AGENTS.md)
+## Project Context
+Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043).** Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
+
+## Quick Start Commands
 ```bash
-# Fast convention check (~seconds)
+# Fast convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
-# or: make check
 
-# Quick verification (~8 min)
+# Quick full verification (~8 min)
 SEED=42 python3 run_all_verification.py
-# or: make verify-quick
 
 # Extended verification (~21 min)
 SEED=42 python3 run_all_verification.py --extended
-# or: make verify-extended
 
-# Full verification (~15 min, E042 n_sim=50 + 96-config grid)
+# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
 SEED=42 python3 run_all_verification.py --full
-# or: make verify-full
 
-# Restore goldens after interrupted run
-SEED=42 python3 run_all_verification.py --restore-only
+# Convention robustness only
+SEED=42 python3 verify_convention_robustness.py
 ```
 
-## Critical Integrity Notes
-- **Never leave verification half-finished**: `experiments/*.json` are backed up to `.verify_snapshot/` with `ACTIVE.json` marker. Run `--restore-only` if killed.
-- **Golden baseline pinned in `ledger/golden_baseline.json`** — do not re-pin without ledger entry (E050 precedent).
-- **Cache coverage enforced**: `scripts/check_data_coverage.py` validates all `data.download()` call sites against `ledger/data_baseline.json`.
-- **Optimizer determinism**: `src/portfolio_opt.py` validates on constraints, not solver exit status (ledger E049). E050 exact active-set enumeration made artifacts bit-reproducible.
+## Key Artifacts
+- **Golden files**: `experiments/*.json` (committed canonical artifacts)
+- **Ledger**: `ledger/RESEARCH_LEDGER.md` (surviving validated strategies)
+- **Data cache**: `data/` (gitignored except pinned vintages)
+- **Verification reports**: `.verify_reports/` (gitignored)
 
-## Current State
-- No active verification run (no `.verify_snapshot/ACTIVE.json`)
-- All experiment drivers committed; `experiments/*.json` are canonical goldens
-- Dependencies: `pip install -r requirements.txt` (numpy, pandas, scipy, pyarrow, statsmodels, yfinance)
+## Baseline Integrity Rules
+- `experiments/*.json` are canonical — verification overwrites and restores them
+- Never leave a verification run half-finished
+- Recovery: `SEED=42 python3 run_all_verification.py --restore-only`
+- `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` guard integrity
 
-## Next Steps (if resuming work)
-1. Run `SEED=42 bash scripts/check.sh` to verify environment integrity
-2. Check `ledger/RESEARCH_LEDGER.md` for surviving strategy dispositions
-3. Decide on next experiment or verification target
+## Reproducibility
+- **Seed**: Always use `SEED=42`
+- **Convention**: Close-to-close is v1.2.3 primary; overnight decomposition reported alongside
+- **Dependencies**: `pip install -r requirements.txt`
+
+## Next Steps for New Session
+1. Run `SEED=42 bash scripts/check.sh` to verify environment
+2. Check `ledger/RESEARCH_LEDGER.md` for current strategy status
+3. Use `make verify-quick` for fast validation
+4. Review any open issues in the ledger before new experiments
+
+## Notes
+- No CI workflow can be created by agents (maintainer must do via GitHub UI)
+- Template at `.github/workflow-templates/verification-gate.yml`
+- Lint: `python3 -m py_compile` on changed files
