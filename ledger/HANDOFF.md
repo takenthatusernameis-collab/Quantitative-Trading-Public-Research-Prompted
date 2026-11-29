@@ -1,14 +1,14 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-11-29T19:12:17Z
+**Timestamp**: 2026-11-29T19:13:16Z
 **Session**: Initial task message for next agentic work session
-**Durable artifact**: `HANDOFF_2026-11-29T19-12-17Z_INITIAL_TASK.md` (canonical aliases repointed in place)
+**Durable artifact**: `HANDOFF_2026-11-29T19-13-16Z_INITIAL_TASK.md` (canonical aliases repointed in place)
 
 ## Project State
-- Research phase complete (E001–E043); history through E783 in `ledger/RESEARCH_LEDGER.md`.
-- **Golden baseline is now CLEAN at HEAD `57d60e50`** — the E777–E782 broken-baseline defect is
-  RESOLVED (`check_golden_baseline.py` = ALL 107 MATCH; `c5038332..HEAD` experiments diff empty).
-- `check_goldens_clean.py` PASS; `check_data_coverage.py` PASS (35 inputs); no snapshot/report dirs.
+- Research phase complete (E001–E043); history through E784 in `ledger/RESEARCH_LEDGER.md`.
+- **Golden baseline is CLEAN at HEAD `44fb6c5e`** — E777–E782 broken-baseline defect RESOLVED
+  (`check_golden_baseline.py` = ALL 107 MATCH; `check_goldens_clean.py` PASS; experiments diff empty).
+- `check_data_coverage.py` PASS (35 inputs); no snapshot/report dirs.
 - **Env gap**: numpy/pandas not importable — run `pip install -r requirements.txt` first.
 
 ## Immediate Next Steps (real work, not another handoff refresh)
