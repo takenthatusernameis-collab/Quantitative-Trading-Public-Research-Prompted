@@ -1,48 +1,53 @@
-# Agentic Work Session Handoff
+# Handoff — 2026-11-29T12:10:13Z
 
-**Timestamp**: 2026-11-29T12:04:53Z
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-
-## Project Context
-Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043).** Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
-
-## Quick Start Commands
-```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
-SEED=42 bash scripts/check.sh
-#   or
-make check
-
-# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
-SEED=42 python3 run_all_verification.py
-#   or
-make verify-quick
-
-# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
-SEED=42 python3 run_all_verification.py --extended
-#   or
-make verify-extended
-
-# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
-SEED=42 python3 run_all_verification.py --full
-#   or
-make verify-full
-```
+## Session Context
+- **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
+- **Phase**: Research complete (E001–E043). Surviving strategies in `ledger/RESEARCH_LEDGER.md`
+- **Working Directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+- **Git Status**: Clean repo, verification suite functional
 
 ## Key Artifacts
-- **Golden files**: `experiments/*.json` (committed artifacts, never modified by verification)
-- **Ledger**: `ledger/RESEARCH_LEDGER.md` (surviving validated strategies)
-- **Data cache**: `data/` (gitignored except pinned vintages)
-- **Verification snapshot**: `.verify_snapshot/` (gitignored, for recovery)
+- **Golden files**: `experiments/*.json` (canonical baselines, git-tracked)
+- **Ledger**: `ledger/RESEARCH_LEDGER.md` (dispositions E001–E050)
+- **Data cache**: `data/` (gitignored except pinned vintages 2026-10-11, 2026-10-12)
+- **Fundamentals pin**: `data/fundamentals/` per `data/fundamentals_vintages.json` (E029 offline-reproducible)
 
-## Critical Rules
-1. **Never leave verification half-finished** - golden files are backed up and restored; interrupted runs must be recovered with `--restore-only`
-2. **Seed always 42** - walk-forward + placebo RNG
-3. **Convention**: Close-to-close is v1.2.3 primary; overnight decomposition reported alongside
-4. **Cache coverage enforced** - `scripts/check_data_coverage.py` validates all data inputs
-5. **Do not commit verification output** - restore goldens before committing
+## Verification Commands (SEED=42)
+```bash
+# Fast check (~seconds)
+make check
 
-## Next Steps for New Session
-- Run `SEED=42 bash scripts/check.sh` to verify environment integrity
-- Review `ledger/RESEARCH_LEDGER.md` for current strategy dispositions
-- Check `git status` for any uncommitted changes before starting work
+# Quick verify (~8 min, 8 drivers + batch + validate + E042 n_sim=2)
+make verify-quick
+
+# Extended verify (~21 min, +18 drivers, structural match)
+make verify-extended
+
+# Full verify (~15 min, E042 n_sim=50 + 96-config grid)
+make verify-full
+
+# Convention robustness only
+make verify
+```
+
+## Critical Integrity Notes
+1. **Never leave verification half-finished** — it overwrites `experiments/*.json` and restores after. Use `--restore-only` to recover if interrupted.
+2. **Golden baseline pinned** in `ledger/golden_baseline.json` (SHA-256). `check_golden_baseline.py` guards against committed replacements.
+3. **Data coverage invariant** — every `data.download()` call site must have a tracked, SHA-pinned cache file (`ledger/data_baseline.json`).
+4. **Optimizer determinism** (ledger E049/E050): `src/portfolio_opt.py` validates on constraints, not solver exit status. Exact KKT active-set enumeration (commit `72dc947`) makes E041/E042 bit-reproducible.
+5. **Do not re-pin to silence tolerance violations** — only re-pin for deliberate code changes recorded in ledger first.
+
+## Current State
+- No active verification run (no `.verify_snapshot/ACTIVE.json`)
+- All drivers reproduce (extended: 18/18 with 0 differences at 2026-11-23T05:17Z)
+- E029, E030, E041, E042 drift issues resolved via pinned data + exact solver
+
+## Next Steps (if continuing)
+- Run `make verify-quick` to confirm baseline integrity
+- Check `ledger/RESEARCH_LEDGER.md` for any pending confirmatory runs
+- Review sensitivity grids for configs that cleared gates (require dedicated pre-registered confirmatory + placebo before promotion)
+
+## Environment
+- Python 3, deps in `requirements.txt` (numpy, pandas, scipy, pyarrow, statsmodels, yfinance)
+- cvxpy/cvxopt optional (fallback to scipy.optimize)
+- Offline mode: `QUANT_RESEARCH_OFFLINE=1` (enforced by verification suite)
