@@ -1,71 +1,40 @@
-# Agentic Work Session Handoff
+# Agent Handoff — 2026-11-29T21:21:23Z
 
-**Timestamp**: 2026-11-29T21:20:18Z
-**Session ID**: Initial handoff for next agentic session
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+## Session Context
+- **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
+- **Phase**: Research complete (E001–E043). Surviving strategies in `ledger/RESEARCH_LEDGER.md`
+- **Working Directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+- **Git Status**: Clean (verify with `git status`)
 
-## Project Context
+## Key Artifacts
+- **Golden Baselines**: `experiments/*.json` (canonical, never modified by verification)
+- **Ledger**: `ledger/RESEARCH_LEDGER.md` (dispositions, gates, evidence)
+- **Data Vintages**: `data/vintages.json` (2026-10-12), `data/fundamentals_vintages.json` (E029)
+- **Verification Scripts**: `scripts/check.sh`, `run_all_verification.py`
 
-This is an independent reproducible quantitative-strategy research project on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. Research phase complete (E001–E043). Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
+## Verification Commands (SEED=42 always)
+| Command | Duration | Scope |
+|---------|----------|-------|
+| `make check` / `SEED=42 bash scripts/check.sh` | ~seconds | Convention robustness + template validation |
+| `make verify-quick` / `SEED=42 python3 run_all_verification.py` | ~8 min | 8 drivers + batch/validate + E042 n_sim=2 |
+| `make verify-extended` / `SEED=42 python3 run_all_verification.py --extended` | ~21 min | Quick + 18 more drivers, structural match |
+| `make verify-full` / `SEED=42 python3 run_all_verification.py --full` | ~15 min | E042 n_sim=50 + 96-config sensitivity grid |
 
-## Quick Commands Reference
+## Critical Invariants (MUST NOT VIOLATE)
+1. **Never leave verification half-finished** — `experiments/` gets overwritten mid-run; restore with `--restore-only` or `git checkout -- experiments/`
+2. **Never commit verification output** — goldens must be restored before commit
+3. **Never re-pin goldens to silence tolerance violations** — re-pin only for deliberate code changes recorded in ledger first (E050 precedent)
+4. **Cache coverage is enforced** — `scripts/check_data_coverage.py` validates every `data.download()` call site
 
-```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
-SEED=42 bash scripts/check.sh
-# or
-make check
+## Known State (as of 2026-11-23T05:17Z measurement)
+- All 18 extended drivers: **0 differences** (numeric_tol=1e-4)
+- E029: Offline-reproducible (fundamentals pinned in `data/fundamentals/`)
+- E030: Reproduces with 0 differences (16-ETF panel committed)
+- E041/E042: Bit-reproducible via E050 exact active-set enumeration (commit `72dc947`)
+- Optimizer: Validates on problem constraints, not solver exit status (`tests/test_portfolio_opt.py`)
 
-# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
-SEED=42 python3 run_all_verification.py
-# or
-make verify-quick
-
-# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
-SEED=42 python3 run_all_verification.py --extended
-# or
-make verify-extended
-
-# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
-SEED=42 python3 run_all_verification.py --full
-# or
-make verify-full
-```
-
-## Key Integrity Notes
-
-- **Never leave verification half-finished**: The verification suite overwrites `experiments/*.json` and restores them afterwards. A run that is killed stays recoverable via `.verify_snapshot/`.
-- **Recovery**: `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
-- **Golden baseline**: Compare with `ledger/golden_baseline.json` SHA-256 fingerprints. Never re-pin as side effect of verification.
-- **Data cache**: Pinned vintages in `data/vintages.json` (2026-10-12) and `data/fundamentals_vintages.json` for E029. Cache coverage is enforced invariant.
-
-## Current State
-
-- Research phase: **COMPLETE** (E001–E043)
-- Ledger: `ledger/RESEARCH_LEDGER.md` contains surviving validated strategies
-- Verification suite: Ready to run with `SEED=42`
-- No active verification run in progress (check `.verify_snapshot/ACTIVE.json` if uncertain)
-
-## Next Steps for New Session
-
-1. Run `SEED=42 bash scripts/check.sh` to verify environment integrity
-2. Choose verification tier based on time budget:
-   - `make check` — fast offline check
-   - `make verify-quick` — 8 min full driver re-execution
-   - `make verify-extended` — 21 min with all 26 drivers
-   - `make verify-full` — 15 min with full sensitivity grid
-3. Check `ledger/RESEARCH_LEDGER.md` for current dispositions and any open items
-
-## Important Files
-
-- `AGENTS.md` — Project commands & conventions (this file's source of truth)
-- `ledger/RESEARCH_LEDGER.md` — Experiment dispositions and evidence
-- `ledger/golden_baseline.json` — SHA-256 pinned artifact fingerprints
-- `ledger/data_baseline.json` — SHA-256 pinned data cache fingerprints
-- `scripts/check_goldens_clean.py` — Working tree vs HEAD artifact check
-- `scripts/check_golden_baseline.py` — Artifacts vs pinned baseline check
-- `scripts/check_data_coverage.py` — Data cache coverage enforcement
-
----
-
-*This handoff was created automatically at session initialization.*
+## Next Steps (if continuing)
+- Run `make check` to verify convention robustness
+- Run `make verify-quick` for fast regression
+- Check `ledger/RESEARCH_LEDGER.md` for surviving strategy documentation
+- No open experiments — research phase is complete
