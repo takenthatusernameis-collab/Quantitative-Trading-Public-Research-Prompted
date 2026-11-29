@@ -1,53 +1,33 @@
-# Handoff — 2026-11-29T12:10:13Z
+# Agentic Work Session Handoff
 
-## Session Context
-- **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
-- **Phase**: Research complete (E001–E043). Surviving strategies in `ledger/RESEARCH_LEDGER.md`
-- **Working Directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-- **Git Status**: Clean repo, verification suite functional
+**Timestamp**: 2026-11-29T12:10:41Z
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Key Artifacts
-- **Golden files**: `experiments/*.json` (canonical baselines, git-tracked)
-- **Ledger**: `ledger/RESEARCH_LEDGER.md` (dispositions E001–E050)
-- **Data cache**: `data/` (gitignored except pinned vintages 2026-10-11, 2026-10-12)
-- **Fundamentals pin**: `data/fundamentals/` per `data/fundamentals_vintages.json` (E029 offline-reproducible)
+## Project Context
+Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
 
-## Verification Commands (SEED=42)
+## Quick Commands
 ```bash
-# Fast check (~seconds)
-make check
+# Fast convention-robustness check + template validation
+SEED=42 bash scripts/check.sh
 
-# Quick verify (~8 min, 8 drivers + batch + validate + E042 n_sim=2)
-make verify-quick
+# Quick full verification (~8 min)
+SEED=42 python3 run_all_verification.py
 
-# Extended verify (~21 min, +18 drivers, structural match)
-make verify-extended
+# Extended verification (~21 min)
+SEED=42 python3 run_all_verification.py --extended
 
-# Full verify (~15 min, E042 n_sim=50 + 96-config grid)
-make verify-full
-
-# Convention robustness only
-make verify
+# Full verification (~15 min)
+SEED=42 python3 run_all_verification.py --full
 ```
 
-## Critical Integrity Notes
-1. **Never leave verification half-finished** — it overwrites `experiments/*.json` and restores after. Use `--restore-only` to recover if interrupted.
-2. **Golden baseline pinned** in `ledger/golden_baseline.json` (SHA-256). `check_golden_baseline.py` guards against committed replacements.
-3. **Data coverage invariant** — every `data.download()` call site must have a tracked, SHA-pinned cache file (`ledger/data_baseline.json`).
-4. **Optimizer determinism** (ledger E049/E050): `src/portfolio_opt.py` validates on constraints, not solver exit status. Exact KKT active-set enumeration (commit `72dc947`) makes E041/E042 bit-reproducible.
-5. **Do not re-pin to silence tolerance violations** — only re-pin for deliberate code changes recorded in ledger first.
+## Key Notes
+- Always use `SEED=42` for reproducibility
+- Golden files in `experiments/*.json` are canonical artifacts
+- Verification suite backs up goldens before re-running and restores them afterward
+- Never commit verification output; restore with `--restore-only` if interrupted
+- Cache coverage is enforced invariant (ledger E048)
+- Optimizer determinism fixed via E050 exact active-set enumeration (ledger E049/E050)
 
-## Current State
-- No active verification run (no `.verify_snapshot/ACTIVE.json`)
-- All drivers reproduce (extended: 18/18 with 0 differences at 2026-11-23T05:17Z)
-- E029, E030, E041, E042 drift issues resolved via pinned data + exact solver
-
-## Next Steps (if continuing)
-- Run `make verify-quick` to confirm baseline integrity
-- Check `ledger/RESEARCH_LEDGER.md` for any pending confirmatory runs
-- Review sensitivity grids for configs that cleared gates (require dedicated pre-registered confirmatory + placebo before promotion)
-
-## Environment
-- Python 3, deps in `requirements.txt` (numpy, pandas, scipy, pyarrow, statsmodels, yfinance)
-- cvxpy/cvxopt optional (fallback to scipy.optimize)
-- Offline mode: `QUANT_RESEARCH_OFFLINE=1` (enforced by verification suite)
+## Next Session Starting Point
+Ready to run verification suite or continue research from ledger/RESEARCH_LEDGER.md
