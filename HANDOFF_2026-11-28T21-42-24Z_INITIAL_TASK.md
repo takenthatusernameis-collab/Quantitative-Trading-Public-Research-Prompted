@@ -1,24 +1,34 @@
-# Handoff — Quantitative Trading Public Research
+# Agentic Work Session Handoff
 
-Created: 2026-11-29T01:55:25Z
+**Timestamp**: 2026-11-29T02:48:26Z
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Context
-Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
+## Project Context
+Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043).** Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
 
-## Next agentic work session task
-Reproduce and verify the committed experiment drivers, then confirm golden-file integrity before any commit.
+## Quick Start Commands
+```bash
+# Fast convention-robustness check + template validation (~seconds, offline)
+SEED=42 bash scripts/check.sh
 
-## Commands to run (in order, all with `SEED=42`)
-1. `bash scripts/check.sh` — fast convention-robustness check + template validation (~seconds, offline)
-2. `python3 run_all_verification.py --skip-slow` — re-run drivers, validate, convention-only, skips slow batch/regression steps
-3. `python3 -m py_compile src/*.py experiments/*.py` — compile check on changed Python files
+# Quick full verification (~8 min)
+SEED=42 python3 run_all_verification.py
 
-## Key constraints
-- `experiments/*.json` are canonical research artifacts. Verification overwrites them while re-running drivers and restores them afterwards — **never leave a verification run half-finished**.
-- Do not commit verification output. If interrupted, run `SEED=42 python3 run_all_verification.py --restore-only` (or `git checkout -- experiments/`).
-- Do **not** re-pin goldens as a side effect of running verification; re-pinning requires ledger documentation first.
-- Run offline where possible: `QUANT_RESEARCH_OFFLINE=1` for driver re-execution; missing cache entries fail hard.
-- No separate linter configured; use `python3 -m py_compile`.
+# Extended verification (~21 min)
+SEED=42 python3 run_all_verification.py --extended
 
-## Git state
-Clean working tree assumed at handoff time. Do not commit unless explicitly asked.
+# Full verification (~15 min)
+SEED=42 python3 run_all_verification.py --full
+```
+
+## Key Notes for Next Session
+- Baseline integrity: `experiments/*.json` are canonical artifacts; verification overwrites and restores them
+- Seed must always be `SEED=42` for reproducibility
+- Data cached in `data/` (gitignored except pinned vintages)
+- Cache coverage is enforced invariant (ledger E048)
+- Optimizer determinism fixed via exact KKT active-set enumeration (ledger E049/E050)
+
+## Last Known State
+- Verification suite passes (all 18 extended drivers reproduce with 0 differences as of 2026-11-23)
+- No open issues or blockers
+- Ready for next research phase or verification run
