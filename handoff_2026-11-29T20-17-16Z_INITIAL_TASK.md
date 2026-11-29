@@ -1,52 +1,43 @@
-# Handoff — 2026-11-29T20:17:16Z
+# Handoff Note — 2026-11-29T21:14:13Z
 
-## Session Context
-- **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
-- **Phase**: Research complete (E001–E043). Surviving strategies documented in `ledger/RESEARCH_LEDGER.md`
-- **Working Directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+## Project State
+- **Repository**: Quantitative-Trading-Public-Research-Prompted
+- **Phase**: Research complete (E001–E043)
+- **Validated strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
+- **Current commit**: Check `git log --oneline -1`
 
-## Current State
-- No active verification run in progress (checked `.verify_snapshot/` — no `ACTIVE.json` marker)
-- Golden artifacts in `experiments/*.json` are at HEAD baseline
-- Last verification: see `ledger/golden_baseline.json` for pinned SHA-256 fingerprints
-- This durable handoff was created at 2026-11-29T20:17:16Z
-
-## Quick Commands
+## Verification Commands (SEED=42)
 ```bash
-# Convention robustness only (fast, offline)
-SEED=42 make check
+# Fast convention check (~seconds)
+make check
 
-# Quick verification (~8 min)
-SEED=42 make verify-quick
+# Quick verification (~8 min, 8 drivers)
+make verify-quick
 
-# Extended verification (~21 min, structural match)
-SEED=42 make verify-extended
+# Extended verification (~21 min, 26 drivers + structural match)
+make verify-extended
 
 # Full verification (~15 min, E042 n_sim=50 + 96-config grid)
-SEED=42 make verify-full
-
-# Restore goldens if interrupted
-SEED=42 python3 run_all_verification.py --restore-only
+make verify-full
 ```
 
-## Key Invariants (from AGENTS.md)
-- **Seed**: Always `SEED=42` for reproducibility
-- **Convention**: Close-to-close v1.2.3 primary; overnight reported alongside
-- **Cache**: Pinned vintages in `data/vintages.json` (2026-10-12) and `data/fundamentals_vintages.json` (E029)
-- **Golden integrity**: `scripts/check_goldens_clean.py` + `scripts/check_golden_baseline.py` guard against drift
-- **No network during verification**: `QUANT_RESEARCH_OFFLINE=1` enforced
+## Key Artifacts
+- **Golden baselines**: `experiments/*.json` (canonical, pinned in `ledger/golden_baseline.json`)
+- **Data vintages**: `data/vintages.json` (2026-10-12), `data/fundamentals_vintages.json` (E029)
+- **Coverage ledger**: `ledger/data_baseline.json` (enforced by `scripts/check_data_coverage.py`)
 
-## Open Items / Next Steps
-- None pending — research phase complete. Next work would be promotion of validated strategies or new pre-registered experiments.
+## Critical Invariants
+1. **Never leave verification half-finished** — runs backup to `.verify_snapshot/` with `ACTIVE.json` marker; recover with `--restore-only`
+2. **Never commit verification output** — goldens must match `ledger/golden_baseline.json` SHA-256
+3. **Cache coverage is mandatory** — every `data.download()` call site must have a committed, SHA-pinned parquet
+4. **Optimizer determinism** — `src/portfolio_opt.py` validates on constraints, not solver exit status (tested in `tests/test_portfolio_opt.py`)
 
-## References
-- `AGENTS.md` — full project commands & conventions
-- `ledger/RESEARCH_LEDGER.md` — experiment dispositions (E001–E043)
-- `ledger/golden_baseline.json` — pinned artifact fingerprints
-- `ledger/data_baseline.json` — pinned data cache fingerprints
-- `.github/workflow-templates/verification-gate.yml` — CI template (maintainer must create via GitHub UI)
+## Recent Context
+- E050 fix (commit `72dc947`): Exact KKT active-set enumeration for tangency solver → bit-reproducible E041/E042
+- E029/E030: Offline-reproducible since 2026-10-20 (pinned fundamentals + 16-ETF panel)
+- Last verified: 2026-11-23T05:17Z (numpy 2.5.4, scipy 1.18.1) — all 26 drivers 0-diff at numeric_tol=1e-4
 
-## Clear Initial Task for Next Agentic Work Session
-This file is the durable handoff for the next agentic work session. Follow the established pattern: when directed, write `handoff_<UTC-TIMESTAMP>Z_INITIAL_TASK.md` at repo root mirroring this content, then run `python3 scripts/repoint_handoff.py <file>` and `python3 scripts/repair_broken_handoff.py <file>` if needed to repoint the generic canonical pointers. Do not invent research tasks; await explicit user direction; do not run verification or modify baselines unprompted; do not commit unless explicitly asked.
-
-*Created 2026-11-29T20:17:16Z for durable handoff to the next agentic work session.*
+## Next Session Suggested Entry Points
+- Run `make verify-quick` to confirm baseline integrity
+- Check `ledger/RESEARCH_LEDGER.md` for surviving strategies and promotion status
+- Review any open falsification expectations in pre-registered experiment blocks
