@@ -1,41 +1,40 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-11-29T13:12:34Z
+**Timestamp**: 2026-11-29T19:12:17Z
 **Session**: Initial task message for next agentic work session
+**Durable artifact**: `HANDOFF_2026-11-29T19-12-17Z_INITIAL_TASK.md` (canonical aliases repointed in place)
 
 ## Project State
-- Research phase complete (E001–E043)
-- Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`
-- Golden artifacts in `experiments/*.json` are canonical baselines
-- Verification suite: `run_all_verification.py` with quick/extended/full modes
+- Research phase complete (E001–E043); history through E783 in `ledger/RESEARCH_LEDGER.md`.
+- **Golden baseline is now CLEAN at HEAD `57d60e50`** — the E777–E782 broken-baseline defect is
+  RESOLVED (`check_golden_baseline.py` = ALL 107 MATCH; `c5038332..HEAD` experiments diff empty).
+- `check_goldens_clean.py` PASS; `check_data_coverage.py` PASS (35 inputs); no snapshot/report dirs.
+- **Env gap**: numpy/pandas not importable — run `pip install -r requirements.txt` first.
 
-## Immediate Next Steps (if any)
-- No active verification run in progress (snapshot clean)
-- All experiment drivers committed and reproducible with SEED=42
-- Convention robustness check passes (`scripts/check.sh`)
+## Immediate Next Steps (real work, not another handoff refresh)
+1. `pip install -r requirements.txt`
+2. `SEED=42 python3 run_all_verification.py --extended` (expect 0 differences; do not re-pin)
+3. Confirm E041/E042 tangency-QP drift stays closed without re-pinning (E049/E050)
+4. *Propose* (do not execute) a handoff-file cleanup — tree is ~94.7% handoff artifacts
+5. Only then: next untested candidate via `ledger/PRIORITIZATION.md` (v1.2.7)
 
-## Key Commands for Next Session
+## Do NOT
+- Do NOT manufacture another `HANDOFF_*`/`handoff_*` refresh as the deliverable (E652–E783 loop).
+- Do NOT run `repoint_handoff.py`, create mirror dirs, or add new alias names.
+- Do NOT re-pin baselines or commit verification output. Do NOT commit unless explicitly asked.
+
+## Key Commands
 ```bash
-# Fast convention check
 SEED=42 bash scripts/check.sh
-
-# Quick verification (~8 min)
-SEED=42 python3 run_all_verification.py
-
-# Extended verification (~21 min)
-SEED=42 python3 run_all_verification.py --extended
-
-# Full verification (~15 min + E042 n_sim=50)
-SEED=42 python3 run_all_verification.py --full
+SEED=42 python3 run_all_verification.py            # quick (~8 min)
+SEED=42 python3 run_all_verification.py --extended # ~21 min
+SEED=42 python3 run_all_verification.py --full      # ~15 min + E042 n_sim=50
 ```
 
 ## Important Notes
-- Golden artifacts in `experiments/` are restored after each verification run
-- Never commit verification output — use `--restore-only` if interrupted
-- Data cache in `data/` (pinned vintages 2026-10-11, 2026-10-12)
-- E029 fundamentals pinned in `data/fundamentals/` per `data/fundamentals_vintages.json`
-- E030 16-ETF panel now committed (offline-reproducible since 2026-10-20)
-- Optimizer uses exact KKT active-set enumeration (E050 fix, bit-reproducible)
+- Golden artifacts in `experiments/` are restored after each verification run.
+- Data cache pinned vintages 2026-10-11 / 2026-10-12; E029 fundamentals pinned in `data/fundamentals/`.
+- Optimizer uses exact KKT active-set enumeration (E050), bit-reproducible.
 
 ---
-*This handoff is durable across sessions. Update with new task context when starting work.*
+*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work.*
