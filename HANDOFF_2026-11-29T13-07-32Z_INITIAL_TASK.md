@@ -1,42 +1,68 @@
-# Agentic Work Session Handoff
+# Handoff - Next Agentic Work Session
 
-**Timestamp**: 2026-11-29T14:05:16Z
-**Session ID**: Initial handoff created by Kilo
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Timestamp:** 2026-11-29T14:05:49Z
+**Workspace:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Project Context
-Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043).** Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
+## Project State
 
-## Key Verification Commands
+This is an independent reproducible quantitative-strategy research project on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates.
+
+**Research phase complete (E001–E043).** Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
+
+## Quick Commands Reference
+
 ```bash
 # Fast convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
+# or
+make check
 
 # Quick full verification (~8 min)
 SEED=42 python3 run_all_verification.py
+# or
+make verify-quick
 
 # Extended verification (~21 min)
 SEED=42 python3 run_all_verification.py --extended
+# or
+make verify-extended
 
 # Full verification (~15 min)
 SEED=42 python3 run_all_verification.py --full
+# or
+make verify-full
+
+# Convention robustness only
+SEED=42 python3 verify_convention_robustness.py
+# or
+make verify
+
+# Skip slow batch/regression steps
+SEED=42 python3 run_all_verification.py --skip-slow
+
+# Recover golden artifacts after interrupted verification
+SEED=42 python3 run_all_verification.py --restore-only
 ```
 
-## Critical Notes for Next Session
-- **Baseline Integrity**: `experiments/*.json` are canonical research artifacts. Verification suite overwrites them during re-run and restores afterward. A verification run must never be left half-finished.
-- **Recovery**: If interrupted, use `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
-- **Golden Baseline**: `ledger/golden_baseline.json` pins SHA-256 fingerprints. Never re-pin as side effect of verification.
-- **Data Cache**: Cached parquet in `data/` (gitignored except pinned vintages). `scripts/check_data_coverage.py` enforces cache coverage.
-- **Reproducibility**: Always use `SEED=42`. Convention: Close-to-close v1.2.3 primary.
+## Key Context
 
-## Current State
-- Research phase complete (E001–E043)
-- Ledger documents surviving validated strategies
-- Verification suite passes with 0 differences for extended drivers (measured 2026-11-23T05:17Z)
-- E050 exact active-set enumeration fix ensures bit-reproducibility for E041/E042
+- **Seed**: Always use `SEED=42` (walk-forward + placebo RNG)
+- **Golden files**: `experiments/*.json` are committed artifacts - never commit verification output
+- **Data**: Cached parquet in `data/` (gitignored except pinned vintages)
+- **Dependencies**: `pip install -r requirements.txt`
+- **Optimizer determinism**: E050 fix (exact KKT active-set enumeration) makes E041/E042 bit-reproducible
 
-## Next Steps Available
-1. Run verification suite (`make verify-quick`, `make verify-extended`, `make verify-full`)
-2. Review ledger entries for surviving strategies
-3. Explore individual experiment drivers in `experiments/`
-4. Check data coverage with `scripts/check_data_coverage.py`
+## Last Known Good State
+
+All 18 extended drivers reproduce with 0 differences (measured 2026-11-23T05:17Z, numpy 2.5.4, scipy 1.18.1).
+
+## Next Steps for New Session
+
+1. Run `SEED=42 bash scripts/check.sh` to verify environment integrity
+2. Run `SEED=42 python3 run_all_verification.py --extended` to confirm reproducibility
+3. Check `ledger/RESEARCH_LEDGER.md` for current strategy status
+4. Any new experiments should follow pre-registration protocol
+
+---
+
+*This handoff was created automatically at session initialization.*
