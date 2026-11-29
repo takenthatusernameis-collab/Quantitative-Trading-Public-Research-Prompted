@@ -1,82 +1,38 @@
-# Handoff — Agentic Work Session
+# Agentic Work Session Handoff
 
-**Timestamp:** 2026-11-29T08:45:37Z
-**Session ID:** (auto-generated)
-**Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Created:** 2026-11-29T08:48:20Z
+**Repo:** Quantitative-Trading-Public-Research-Prompted
+**Working tree:** clean, HEAD = 69ed8b0f (chore(kilo): checkpoint agent session)
+**Status:** no active task; board empty; ready for next session.
 
----
+## Repo context
 
-## Project Context
+Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043); surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
 
-Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043).** Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
+## Key conventions (read AGENTS.md before acting)
 
----
+- `experiments/*.json` are canonical research artifacts — never commit verification output.
+- Seed always `SEED=42`. Offline mode: `QUANT_RESEARCH_OFFLINE=1`.
+- Lint: `python3 -m py_compile` on changed files (no separate linter).
+- Commands: `make check` (fast, offline), `make verify-quick` (~8 min), `make verify-extended`, `make verify-full`.
+- Do NOT create `.github/workflows/` — CI workflow template exists at `.github/workflow-templates/verification-gate.yml`; maintainer must create it via GitHub UI.
 
-## Quick Reference Commands
+## Suggested initial task for next session
 
-```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
-SEED=42 bash scripts/check.sh
-#   or
-make check
+No pending work was left. A sensible first step for the next session:
 
-# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
-SEED=42 python3 run_all_verification.py
-#   or
-make verify-quick
+1. Run `SEED=42 bash scripts/check.sh` (fast convention-robustness check + template validation, offline, seconds).
+2. If green, run `SEED=42 python3 run_all_verification.py --verify-quick` to confirm the 8 driver block (E012, E023, E024 --merge, E027, E035, E037, E039, E042-lead).
+3. Investigate any golden mismatch before committing.
 
-# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
-SEED=42 python3 run_all_verification.py --extended
-#   or
-make verify-extended
+## Open items / blockers
 
-# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
-SEED=42 python3 run_all_verification.py --full
-#   or
-make verify-full
+None known.
+
+## Useful commands
+
 ```
-
----
-
-## Key Files & Locations
-
-- **Experiment drivers:** `experiments/run_e*.py`
-- **Golden artifacts:** `experiments/*.json` (canonical baseline, git-tracked)
-- **Research ledger:** `ledger/RESEARCH_LEDGER.md`
-- **Golden baseline pins:** `ledger/golden_baseline.json`, `ledger/data_baseline.json`
-- **Verification scripts:** `scripts/check.sh`, `scripts/check_goldens_clean.py`, `scripts/check_golden_baseline.py`, `scripts/check_data_coverage.py`
-- **Core source:** `src/batch_run.py`, `src/validate.py`, `src/portfolio_opt.py`, `src/fundamentals.py`
-- **Data cache:** `data/` (gitignored except pinned vintages)
-- **Fundamentals snapshot:** `data/fundamentals/` per `data/fundamentals_vintages.json`
-
----
-
-## Critical Integrity Notes
-
-1. **Verification runs overwrite `experiments/*.json`** and restore them afterward — never leave a run half-finished.
-2. **Recovery:** `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
-3. **Golden baseline protection:** `scripts/check_golden_baseline.py` compares artifacts against SHA-256 pins in `ledger/golden_baseline.json`. Re-pinning requires deliberate action (`--update`) and ledger entry.
-4. **Cache coverage invariant:** Every `data.download()` call site must have a committed, pinned cache file (checked by `scripts/check_data_coverage.py`).
-5. **Optimizer determinacy (E049/E050):** `src/portfolio_opt.py` validates on constraints, not solver exit status. Exact active-set enumeration (E050 fix) makes E041/E042 bit-reproducible.
-
----
-
-## Current State
-
-- Research phase complete (E001–E043)
-- All verification tiers passing (quick, extended, full)
-- No outstanding blockers
-- Ready for next work session
-
----
-
-## Suggested Next Steps
-
-- Review `ledger/RESEARCH_LEDGER.md` for surviving strategies and promotion status
-- Consider confirmatory runs for any grid configs that cleared gates (requires pre-registration)
-- Extend sensitivity grids or add new pre-registered experiments
-- Document any new findings in the ledger
-
----
-
-*This handoff was created automatically at session start. Update as work progresses.*
+SEED=42 bash scripts/check.sh
+SEED=42 python3 run_all_verification.py --skip-slow
+python3 -m py_compile <changed_file>
+```
