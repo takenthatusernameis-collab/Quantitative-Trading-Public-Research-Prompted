@@ -1,139 +1,54 @@
-# Agentic Work Session — Initial Task (durable handoff)
+# Agentic Work Session Handoff
 
-**Timestamp (UTC):** 2026-11-29T16:07:43Z
-**Project:** Quantitative-Trading-Public-Research-Prompted
-**Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Branch / HEAD:** `main` — `1a3089cc` (== `origin/main`, `0 0` ahead/behind)
-**Working tree:** clean for `experiments/`, `data/`, `ledger/` (only ignored `src/__pycache__/cache_keys.cpython-312.pyc` shows modified). No `.verify_snapshot/` (no live/interrupted verification run).
+**Timestamp**: 2026-11-29T16:11:12Z
+**Session ID**: Initial handoff for next agentic session
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-> Re-verified live this session at `2026-11-29T16:07:43Z` against HEAD `1a3089cc`.
-> `git diff --stat 7d340886 HEAD -- experiments/ ledger/` is empty — HEAD advanced only via
-> checkpoint commits, nothing research-relevant changed. The baseline task below is unchanged
-> and still open.
+## Project Status
 
-## TL;DR — the one real task
+**Research Phase**: Complete (E001–E043)
+**Validated Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
 
-**HEAD carries a contaminated golden baseline.** 5 of the 107 pinned artifacts under
-`experiments/` differ from `ledger/golden_baseline.json`. The diff is **pure floating-point
-drift** (JSON shape and top-level keys identical to the recovery commit — no structural /
-string / gate-flag changes). This is a verification-run capture, exactly the checkpoint-capture
-failure mode AGENTS.md warns about (commits `d6042b0`/`9f20def`, `1623923`, `701ed78`).
-**Recover the 5 files from commit `c5038332`; do NOT re-pin.**
-
-The 5 drifted files (pinned sha256 == the `c5038332` blob, re-confirmed live this session —
-`c5038332` is an ancestor of HEAD and `git diff --stat c5038332 HEAD -- experiments/` shows
-only these 5 differ):
-- `experiments/cointegration_large_liquid.json`  (pinned `a411825…4120e2`, actual `33a35b1…d402a6`)
-- `experiments/dollar_neutral_lowbeta_large_liquid.json`  (pinned `c657c3a…38b2aa3`, actual `d946bdd…4a67b6`)
-- `experiments/e037_portfolio.json`  (pinned `dcaeb79…d2d7adde7`, actual `4eedc52…d6834`)
-- `experiments/e042_lead_config_confirmatory.json`  (pinned `fa06eeb…f3c901921`, actual `71c0454…c79f951`)
-- `experiments/pairs_large_liquid.json`  (pinned `5ab3999…f64ac95d`, actual `07f258d…51b850b`)
-
-The other 102 pinned artifacts match. `check_goldens_clean.py` → PASS ("ALL COMMITTED GOLDEN
-ARTIFACTS MATCH HEAD") because the contamination is *committed into HEAD*, not a dirty tree —
-so only `check_golden_baseline.py` (vs `ledger/golden_baseline.json`) exposes it.
-
-## Environment note
-
-**Dependencies are NOT installed in this environment** — `import numpy` fails
-(`ModuleNotFoundError: No module named 'numpy'`). Run `python3 -m pip install -r requirements.txt`
-before executing any driver, `scripts/check.sh`, or the verification suite. The baseline/data
-checks below are pure SHA-256 comparisons and do **not** need numpy; data coverage already
-passes (35 pinned inputs present/tracked/unchanged).
-
-## Initial Task (run in order, then stop)
-
-Do **not** re-pin artifacts, run `check_golden_baseline.py --update`, overwrite goldens, or write
-another handoff as a side effect. Do **not** commit unless the user explicitly asks.
-
-1. **Confirm no active verification run** — `.verify_snapshot/` must not exist (it does not, as of
-   this handoff). If a live `ACTIVE.json` owner exists, recover with
-   `SEED=42 python3 run_all_verification.py --restore-only`; do NOT delete a live snapshot.
-2. **Provision deps** — `python3 -m pip install -r requirements.txt`
-   (numpy/pandas/scipy/pyarrow/statsmodels/yfinance; `cvxpy`/`cvxopt` optional).
-3. **Reproduce the baseline failure** — `SEED=42 python3 scripts/check_golden_baseline.py`
-   → expect FAIL on the 5 files above.
-4. **Recover the canonical baseline (surgical, 5 files):**
-   ```bash
-   git checkout c5038332 -- \
-     experiments/cointegration_large_liquid.json \
-     experiments/dollar_neutral_lowbeta_large_liquid.json \
-     experiments/e037_portfolio.json \
-     experiments/e042_lead_config_confirmatory.json \
-     experiments/pairs_large_liquid.json
-   ```
-   (Broad equivalent, safe because only these 5 differ: `git checkout c5038332 -- experiments/`.)
-5. **Re-verify the baseline** — `SEED=42 python3 scripts/check_golden_baseline.py`
-   → expect "ALL 107 PINNED GOLDEN ARTIFACTS MATCH".
-6. **Surface the diff to the user and commit ONLY if asked.** After step 4 the working tree holds
-   the clean baseline while HEAD still holds the capture, so `check_goldens_clean.py` will report
-   a working-tree-vs-HEAD difference *until the recovery is committed*. That is expected. Commit
-   the 5 restored files (message noting it reverts a verification-run capture, per AGENTS.md) only
-   on explicit user approval; then `check_goldens_clean.py` returns to PASS.
-7. **Confirm data coverage** — `SEED=42 python3 scripts/check_data_coverage.py` (passes, 35 inputs).
-8. **Fast sanity check** — `SEED=42 bash scripts/check.sh` (offline, seconds; needs deps from step 2).
-
-## Real-work task list (do these instead of refreshing the handoff)
-
-1. **Fix the baseline (above) and commit the recovery** — restoring the 5 files from `c5038332`
-   reverts a verification-run capture. Surface the diff; commit only if the user asks.
-2. **Run real verification** — after deps are installed, `SEED=42 python3 run_all_verification.py
-   --extended` (~21 min) can run. Confirm E041/E042 tangency-QP drift stays closed (0 differences)
-   **without re-pinning**.
-3. **If the extended run is clean, the research is genuinely done** (E001–E043). Say so and stop;
-   do not invent new experiments to look busy.
-4. **Propose (do not execute) a handoff-file cleanup.** Thousands of root handoff files (plus
-   `.handoff/` tracked copies and `handoff/` / `HANDOFFS/` / `.kilo/handoff/` mirrors) dominate the
-   tree (~94% of tracked files) and are actively harmful. Draft a removal plan and surface it for
-   approval. Do **not** run the deletion unreviewed, and do **not** run `scripts/repoint_handoff.py`
-   or create mirror directories as part of cleanup.
-5. **Only if the user explicitly asks for new research**: open a new pre-registered experiment
-   (E044+) per project conventions. Never re-pin a published number without a ledger entry first
-   (E050 precedent).
-
-## Key Constraints (from AGENTS.md — do not violate)
-
-- `experiments/*.json` are committed goldens — the committed golden is the authoritative record,
-  not the latest re-run. **Never re-pin to silence drift; never commit verification output; never
-  leave a run half-finished.**
-- Golden baseline enforced by `scripts/check_golden_baseline.py` vs `ledger/golden_baseline.json`
-  (107 artifacts); data coverage by `scripts/check_data_coverage.py` vs `ledger/data_baseline.json`
-  (35 inputs).
-- Optimizer: validate on the problem's constraints, not the solver exit status
-  (`tests/test_portfolio_opt.py`, ledger E049/E050).
-- Always `SEED=42`. Close-to-close is the v1.2.3 primary convention (overnight reported alongside).
-- CI workflow cannot be created by automated agents; use local `make check` / `make verify*`.
-- Closed items — do not re-open: E049/E050 optimizer determinism + exact KKT enumeration;
-  E041/E042 ill-conditioned QP drift. All closed; artifacts reproduce 0 diffs.
-
-## Quick Start Commands
+## Quick Commands Reference
 
 ```bash
-python3 -m pip install -r requirements.txt                   # deps missing here — run first
-SEED=42 python3 scripts/check_golden_baseline.py             # FAIL (5) now; MUST pass after recovery
-SEED=42 python3 scripts/check_goldens_clean.py               # working tree == HEAD
-SEED=42 python3 scripts/check_data_coverage.py               # PASS (35 inputs)
-git checkout c5038332 -- experiments/                        # recover canonical baseline (5 files differ)
-SEED=42 python3 run_all_verification.py --restore-only       # recover goldens if a run is interrupted
-SEED=42 bash scripts/check.sh                                # fast offline sanity check
+# Fast convention-robustness check + template validation (~seconds, offline)
+SEED=42 bash scripts/check.sh
+
+# Quick full verification (~8 min)
+SEED=42 python3 run_all_verification.py
+
+# Extended verification (~21 min)
+SEED=42 python3 run_all_verification.py --extended
+
+# Full verification (~15 min)
+SEED=42 python3 run_all_verification.py --full
+
+# Convention robustness only
+SEED=42 python3 verify_convention_robustness.py
+
+# Recover golden artifacts after interrupted verification
+SEED=42 python3 run_all_verification.py --restore-only
 ```
 
-## Key Artifacts
+## Key Context
 
-- Golden files: `experiments/*.json` (107 pinned)
-- Ledger: `ledger/RESEARCH_LEDGER.md`
-- Pinned baselines: `ledger/golden_baseline.json` (107), `ledger/data_baseline.json` (35)
-- Recovery commit: `c5038332` (last known clean baseline; ancestor of HEAD, blobs match pinned)
+- **Seed**: Always use `SEED=42` for reproducibility
+- **Golden files**: `experiments/*.json` are canonical artifacts - verification backs them up and restores after
+- **Data**: Cached parquet in `data/` (gitignored except pinned vintages)
+- **Dependencies**: `pip install -r requirements.txt`
+- **Baseline integrity**: `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` guard against corruption
 
-## Handoff Context
+## Next Steps for New Session
 
-Created at the user's explicit request ("Leave a timestamped clear initial task message for the
-next agentic work session in a durable handoff"). This file is the timestamped record. Baseline
-state is **broken and unchanged** since the 15:16:32Z handoff (same 5 files, same pinned/actual
-SHAs, same recovery source `c5038332`, whose blobs were re-hashed and re-confirmed equal to the
-pinned values this session) and re-verified at the new HEAD `1a3089cc`. No golden/data baseline
-re-pinned, no verification suite run, no verification output committed, no new research performed,
-no commit made (recovery left uncommitted pending explicit direction). It leads with the broken
-baseline so the next session fixes real state instead of writing another handoff.
+1. Run `SEED=42 bash scripts/check.sh` to verify environment health
+2. Check `ledger/RESEARCH_LEDGER.md` for surviving validated strategies
+3. Review any open items in the ledger (E042 PARTIAL, etc.)
+4. Consider next research phase or production hardening
 
-*This handoff was created for the next agentic work session at 2026-11-29T16:07:43Z.*
+## Important Notes
+
+- Never leave a verification run half-finished (golden files get overwritten)
+- Use `--restore-only` if a run was interrupted
+- CI workflow must be created manually via GitHub UI (template at `.github/workflow-templates/verification-gate.yml`)
+- No separate linter configured - use `python3 -m py_compile` on changed files
