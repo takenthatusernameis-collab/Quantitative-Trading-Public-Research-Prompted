@@ -1,6 +1,6 @@
 # Agentic Work Session Handoff
 
-**Created:** 2026-11-29T08:48:20Z
+**Created:** 2026-11-29T08:50:23Z
 **Repo:** Quantitative-Trading-Public-Research-Prompted
 **Working tree:** clean, HEAD = 69ed8b0f (chore(kilo): checkpoint agent session)
 **Status:** no active task; board empty; ready for next session.
@@ -22,7 +22,7 @@ Independent reproducible quantitative-strategy research on 2014–2026 US equiti
 No pending work was left. A sensible first step for the next session:
 
 1. Run `SEED=42 bash scripts/check.sh` (fast convention-robustness check + template validation, offline, seconds).
-2. If green, run `SEED=42 python3 run_all_verification.py --verify-quick` to confirm the 8 driver block (E012, E023, E024 --merge, E027, E035, E037, E039, E042-lead).
+2. If green, run `SEED=42 python3 run_all_verification.py` to confirm the 8 driver block (E012, E023, E024 --merge, E027, E035, E037, E039, E042-lead).
 3. Investigate any golden mismatch before committing.
 
 ## Open items / blockers
