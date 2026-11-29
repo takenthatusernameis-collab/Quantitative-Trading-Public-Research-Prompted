@@ -1,63 +1,20 @@
-# Agentic Work Session Handoff
+# Durable Handoff — Initial Task Message
 
-**Timestamp:** 2026-11-29T06:42:57Z
-**Session ID:** Initial handoff for next session
-**Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Created:** 2026-11-29T06:44:43Z
 
-## Project Status
+## Next session's initial task
 
-**Research Phase:** Complete (E001–E043)
-**Surviving Validated Strategies:** Documented in `ledger/RESEARCH_LEDGER.md`
-**Verification Suite:** Operational with three tiers (quick/extended/full)
+Leave a timestamped clear initial task message for the next agentic work session in a durable handoff.
 
-## Quick Commands for Next Session
+This message is intentionally minimal and self-referential. No code changes, experiments, or verification runs were requested or performed in this session.
 
-```bash
-# Fast convention-robustness check (~seconds, offline)
-SEED=42 bash scripts/check.sh
-# or
-make check
+## Working context
 
-# Quick full verification (~8 min)
-SEED=42 python3 run_all_verification.py
-# or
-make verify-quick
+- Repository: Quantitative-Trading-Public-Research-Prompted
+- Working directory: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+- Repo conventions (AGENTS.md): `SEED=42`, offline mode (`QUANT_RESEARCH_OFFLINE=1`) for verification, never commit verification output, restore goldens before committing.
+- No pending code changes; working tree clean at session end.
 
-# Extended verification (~21 min)
-SEED=42 python3 run_all_verification.py --extended
-# or
-make verify-extended
+## Ready for next agent
 
-# Full verification (~15 min)
-SEED=42 python3 run_all_verification.py --full
-# or
-make verify-full
-```
-
-## Key Artifacts & Baselines
-
-- **Golden files:** `experiments/*.json` (canonical research artifacts)
-- **Golden baseline SHA-256:** Pinned in `ledger/golden_baseline.json`
-- **Data baseline SHA-256:** Pinned in `ledger/data_baseline.json`
-- **Data vintages:** 2026-10-12 (pinned in `data/vintages.json`), 2026-10-11 (committed)
-- **E029 Fundamentals:** Pinned in `data/fundamentals/` per `data/fundamentals_vintages.json`
-
-## Critical Integrity Notes
-
-1. **Never leave verification half-finished** — it overwrites `experiments/*.json` and restores them after. Use `--restore-only` if interrupted.
-2. **Golden baseline protection:** `scripts/check_golden_baseline.py` compares artifacts against pinned SHA-256 in `ledger/golden_baseline.json`. Re-pinning requires deliberate action (`--update`) and ledger entry.
-3. **Data coverage invariant:** `scripts/check_data_coverage.py` enforces all driver download sites are cached, tracked, and SHA-pinned.
-4. **Optimizer determinacy:** Tangency QP uses exact active-set enumeration (E050 fix, commit `72dc947`) for bit-reproducibility. Do not re-pin E041/E042 to silence tolerance — no violation remains.
-
-## Recent Ledger Entries
-
-- **E048:** E030 panel committed, golden re-pinned (0 diffs)
-- **E049:** E041/E042 optimizer drift root-caused and fixed by E050 exact solver
-- **E050:** Exact KKT active-set enumeration as primary tangency solver → bit-reproducible artifacts
-
-## Next Session Suggestions
-
-- Run `make check` to verify baseline integrity before any changes
-- Review `ledger/RESEARCH_LEDGER.md` for surviving strategies and promotion gates
-- Consider extending sensitivity grids or running confirmatory experiments for configs that cleared gates
-- Check `VERIFICATION_GATE_TEMPLATE.md` for CI workflow setup (requires maintainer action via GitHub UI)
+Pick up from HANDOFF.md when the next session starts. Update this file with the new timestamp and next task before ending the session.
