@@ -1,39 +1,26 @@
-# Agent Handoff — 2026-11-29T04:36:09Z
+# Agentic Handoff — 2026-11-29T04:36:54Z
 
-## Session Context
-- **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
-- **Phase**: Research complete (E001–E043); surviving strategies in `ledger/RESEARCH_LEDGER.md`
-- **Working Directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+## Current state
+- Repository: Quantitative-Trading-Public-Research-Prompted
+- Working tree: clean except `src/__pycache__/cache_keys.cpython-312.pyc` (modified, untracked cache artifact — can be ignored)
+- HEAD: `67f9c73f chore(kilo): checkpoint agent session` (several prior kilo checkpoint commits)
+- Research phase complete (E001–E043); surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`
 
-## Key Commands
-```bash
-# Fast check (convention robustness + template validation)
-SEED=42 bash scripts/check.sh
-# Quick verification (~8 min, 8 drivers + batch + validate + E042 n_sim=2)
-SEED=42 python3 run_all_verification.py
-# Extended verification (~21 min, 18 more drivers, structural match)
-SEED=42 python3 run_all_verification.py --extended
-# Full verification (~15 min, E042 n_sim=50 + 96-config grid)
-SEED=42 python3 run_all_verification.py --full
-```
+## Repo conventions (from AGENTS.md)
+- Golden artifacts live under `experiments/*.json` — verification suite backs them up before re-running and restores afterwards. Never commit verification output.
+- Restore interrupted runs: `SEED=42 python3 run_all_verification.py --restore-only`
+- Local checks: `SEED=42 bash scripts/check.sh` (`make check`), quick verification `SEED=42 python3 run_all_verification.py --skip-slow`
+- Lint: `python3 -m py_compile` on changed Python files (no separate linter)
+- Seed for reproducibility: `SEED=42`
 
-## Critical Integrity Notes
-- **Never leave verification half-finished**: `experiments/*.json` are backed up to `.verify_snapshot/` with `ACTIVE.json` marker. Interrupted runs are recoverable via `run_all_verification.py --restore-only`.
-- **Golden baseline protection**: `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` guard against accidental baseline replacement. Fix mismatches *before* committing.
-- **Cache coverage invariant**: All `data.download()` call sites must have committed, SHA-256-pinned cache files (see `ledger/data_baseline.json`). Offline mode (`QUANT_RESEARCH_OFFLINE=1`) fails hard on missing cache.
+## Immediate next tasks for next session
+1. Run `SEED=42 bash scripts/check.sh` to confirm convention robustness passes cleanly.
+2. If anything failed, fix it without re-pinning golden baselines (re-pinning requires ledger entry first).
+3. Continue work on remaining research/promotion tasks as directed by the user — no pre-assigned open task beyond the check above.
 
-## Recent State (2026-11-23 measurement)
-- All 18 extended drivers reproduce with **0 differences** (numeric_tol=1e-4)
-- E041/E042 tangency QP ill-conditioning resolved by E050 exact active-set enumeration (commit `72dc947`)
-- E029 fundamentals pinned offline in `data/fundamentals/` per `data/fundamentals_vintages.json`
-- E030 16-ETF panel committed and golden re-pinned
-
-## Next Steps (if continuing)
-1. Run `SEED=42 python3 run_all_verification.py --extended` to confirm current state
-2. Review any new experiment ideas against pre-registration requirements
-3. Check `ledger/RESEARCH_LEDGER.md` for surviving validated strategies
-
-## Environment
-- Python 3, deps: `numpy`, `pandas`, `scipy`, `pyarrow`, `statsmodels`, `yfinance`
-- `cvxpy`/`cvxopt` optional (fallback to `scipy.optimize`)
-- Seed always `SEED=42` for reproducibility
+## Key files
+- `AGENTS.md` — project commands & conventions
+- `scripts/check.sh` — convention-robustness check + template validation
+- `run_all_verification.py` — verification suite (quick / extended / full)
+- `ledger/RESEARCH_LEDGER.md` — documented surviving strategies
+- `experiments/*.json` — committed golden artifacts (do not modify directly)
