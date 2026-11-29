@@ -1,38 +1,51 @@
 # Agentic Work Session Handoff
 
-**Created:** 2026-11-29T08:50:23Z
-**Repo:** Quantitative-Trading-Public-Research-Prompted
-**Working tree:** clean, HEAD = 69ed8b0f (chore(kilo): checkpoint agent session)
-**Status:** no active task; board empty; ready for next session.
+**Timestamp**: 2026-11-29T11:00:29Z
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Repo context
+## Project Context
+Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. All experiments pre-registered with falsification expectations and promotion gates. Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
 
-Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043); surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
-
-## Key conventions (read AGENTS.md before acting)
-
-- `experiments/*.json` are canonical research artifacts — never commit verification output.
-- Seed always `SEED=42`. Offline mode: `QUANT_RESEARCH_OFFLINE=1`.
-- Lint: `python3 -m py_compile` on changed files (no separate linter).
-- Commands: `make check` (fast, offline), `make verify-quick` (~8 min), `make verify-extended`, `make verify-full`.
-- Do NOT create `.github/workflows/` — CI workflow template exists at `.github/workflow-templates/verification-gate.yml`; maintainer must create it via GitHub UI.
-
-## Suggested initial task for next session
-
-No pending work was left. A sensible first step for the next session:
-
-1. Run `SEED=42 bash scripts/check.sh` (fast convention-robustness check + template validation, offline, seconds).
-2. If green, run `SEED=42 python3 run_all_verification.py` to confirm the 8 driver block (E012, E023, E024 --merge, E027, E035, E037, E039, E042-lead).
-3. Investigate any golden mismatch before committing.
-
-## Open items / blockers
-
-None known.
-
-## Useful commands
-
-```
+## Quick Start Commands
+```bash
+# Convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
-SEED=42 python3 run_all_verification.py --skip-slow
-python3 -m py_compile <changed_file>
+# or
+make check
+
+# Quick full verification (~8 min)
+SEED=42 python3 run_all_verification.py
+# or
+make verify-quick
+
+# Extended verification (~21 min)
+SEED=42 python3 run_all_verification.py --extended
+# or
+make verify-extended
+
+# Full verification (~15 min)
+SEED=42 python3 run_all_verification.py --full
+# or
+make verify-full
 ```
+
+## Key Integrity Notes
+- **Never leave verification half-finished**: The suite backs up `experiments/*.json` to `.verify_snapshot/` and restores after. If killed, recover with `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
+- **Golden baseline protection**: `scripts/check_golden_baseline.py` compares tracked artifacts to SHA-256 fingerprints in `ledger/golden_baseline.json`. Never re-pin as side effect of verification.
+- **Cache coverage enforced**: All `data.download()` call sites must have committed parquet files matching SHA-256 in `ledger/data_baseline.json`. Run `python3 scripts/check_data_coverage.py --update` to add new inputs.
+- **Seed**: Always use `SEED=42` for reproducibility.
+
+## Current State
+- Research phase complete (E001–E043)
+- Ledger at `ledger/RESEARCH_LEDGER.md` documents surviving strategies
+- Verification suite ready for execution
+- All dependencies in `requirements.txt` (numpy, pandas, scipy, pyarrow, statsmodels, yfinance)
+
+## Next Session Suggestions
+1. Run `make check` to verify convention robustness
+2. Run `make verify-quick` for full quick verification
+3. Check `ledger/RESEARCH_LEDGER.md` for current strategy dispositions
+4. Review any open items in the ledger (E042 PARTIAL, E041 REJECTED, etc.)
+
+---
+*Generated automatically for durable handoff between agentic sessions.*
