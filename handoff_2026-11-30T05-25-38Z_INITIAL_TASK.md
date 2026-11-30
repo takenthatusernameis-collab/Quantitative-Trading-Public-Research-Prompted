@@ -1,37 +1,56 @@
-# Durable Handoff — Next Agentic Work Session
+# Agentic Work Session Handoff
 
-**Created:** 2026-11-30T06:27:45Z
-**Repo:** Quantitative-Trading-Public-Research-Prompted
-**Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+**Timestamp**: 2026-11-30T12:14:07Z
+**Session ID**: Initial handoff created by Kilo
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Durable Reference**: handoff_2026-11-30T12-14-07Z_INITIAL_TASK.md
 
-## Pending initial task (next session)
+## Project Context
 
-Run the convention-robustness check and verify the committed golden baselines are intact before any code change:
+This is an independent reproducible quantitative-strategy research project on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates.
+
+**Research Phase**: Complete (E001–E043)
+**Surviving Validated Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
+
+## Key Verification Commands
 
 ```bash
+# Fast convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
+# or
+make check
+
+# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
+SEED=42 python3 run_all_verification.py
+# or
+make verify-quick
+
+# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
+SEED=42 python3 run_all_verification.py --extended
+# or
+make verify-extended
+
+# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
+SEED=42 python3 run_all_verification.py --full
+# or
+make verify-full
 ```
 
-If `check.sh` passes, proceed with whichever research task is assigned next. Do NOT start from an assumption about what changed — first confirm the working tree matches `HEAD` under `experiments/`.
+## Important Notes
 
-## Critical context (read before running anything)
+- **Seed**: Always use `SEED=42` for reproducibility
+- **Golden files**: `experiments/*.json` are canonical research artifacts - never commit verification output
+- **Recovery**: If verification is interrupted, run `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
+- **Data**: Cached parquet in `data/` (gitignored except pinned vintages)
+- **Dependencies**: `pip install -r requirements.txt` (numpy, pandas, scipy, pyarrow, statsmodels, yfinance)
 
-- `experiments/*.json` are canonical research artifacts. `run_all_verification.py` backs them up, re-runs drivers, then restores them. **Never leave a verification run half-finished.**
-- A half-finished run leaves driver output in `experiments/` instead of goldens. Recover with:
-  ```bash
-  SEED=42 python3 run_all_verification.py --restore-only
-  # or
-  git checkout -- experiments/
-  ```
-- `scripts/check_goldens_clean.py` fails when a tracked artifact under `experiments/` differs from HEAD or when a stale `.verify_snapshot/` is pending.
-- `scripts/check_golden_baseline.py` compares every tracked artifact under `experiments/` with the SHA-256 pinned in `ledger/golden_baseline.json`. Replacing an artifact requires re-pinning (`python3 scripts/check_golden_baseline.py --update`) and the change must appear in the diff.
-- **Never commit verification output.** If a run is interrupted, restore before committing.
-- Research phase is complete (E001–E043); surviving strategies are in `ledger/RESEARCH_LEDGER.md`.
-- Quick verification: `SEED=42 python3 run_all_verification.py` (~8 min). Extended: `--extended` (~21 min). Full: `--full` (~15 min).
-- Use `SEED=42` for all runs. `QUANT_RESEARCH_OFFLINE=1` is used by the suite — missing cache entries fail hard.
-- No separate linter; run `python3 -m py_compile` on changed Python files.
+## Next Steps for New Session
 
-## If blocked
+1. Run `make check` to verify baseline integrity
+2. Run `make verify-quick` for quick verification
+3. Check `ledger/RESEARCH_LEDGER.md` for current strategy status
+4. Review any open issues or planned experiments
 
-- No new CI workflow can be created by agents (`.github/scripts/kilo-controller.sh` restores/cleans `.github/workflows/`; `GITHUB_TOKEN` lacks workflows push permission). Template: `.github/workflow-templates/verification-gate.yml`.
-- Report issues at https://github.com/Kilo-Org/kilocode/issues
+---
+
+*This handoff was created automatically. Update with session-specific context as needed.*
