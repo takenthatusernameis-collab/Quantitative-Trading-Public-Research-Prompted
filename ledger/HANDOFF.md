@@ -1,9 +1,9 @@
 # Agentic Work Session Handoff
 
-**Timestamp (UTC)**: 2026-11-30T13:11:26Z
+**Timestamp (UTC)**: 2026-11-30T13:16:19Z
 **Session**: Initial task message for next agentic work session
 **Durable artifact**: this file (`ledger/HANDOFF.md`) — tracked, survives across sessions.
-**Repository HEAD**: `19aaa40127ad689b1680a3de90c8c22906777768` on `main`, tracking `origin/main` (0/0 ahead/behind) at 2026-11-30T13:11:26Z.
+**Repository HEAD**: `767ea9c408660a5a139988425b9349a5fbfc2a6a` on `main`, tracking `origin/main` (0/0 ahead/behind) at 2026-11-30T13:16:19Z (advanced since the 13:11:26Z entry).
 
 ## Read this first — anti-loop notice (do not skip)
 
@@ -11,7 +11,7 @@ The ledger documents a **runaway handoff-refresh loop**: the "leave a timestampe
 
 ## Current State (verified live, first-hand, 2026-11-30T13:11:26Z)
 
-- `git rev-parse HEAD` → `19aaa40127ad689b1680a3de90c8c22906777768`; `git status --short --branch` → on `main`, tracking `origin/main`, 0/0 ahead/behind. The only working-tree change is a modified tracked bytecode cache `src/__pycache__/cache_keys.cpython-312.pyc` (not a research artifact); `experiments/`, `data/`, `ledger/` untouched.
+- `git rev-parse HEAD` → `767ea9c408660a5a139988425b9349a5fbfc2a6a`; `git status --short --branch` → on `main`, tracking `origin/main`, 0/0 ahead/behind. The only working-tree change is a modified tracked bytecode cache `src/__pycache__/cache_keys.cpython-312.pyc` (not a research artifact); `experiments/`, `data/`, `ledger/` untouched.
 - `.verify_snapshot/` → **absent**; `.verify_reports/` → **absent**. No live or interrupted verification run; nothing to recover.
 - **Environment gap PERSISTS (confirmed this session):** `python3 -c "import numpy"` raises `ModuleNotFoundError: No module named 'numpy'` (pandas likewise absent). Restore with `pip install -r requirements.txt` before running any driver or the verification suite.
 - Research phase complete (**E001–E043**); dispositions in `ledger/RESEARCH_LEDGER.md`. E042 market-neutral-total-portfolio line is CLOSED (PARTIAL 4/5, G2 placebo z 2.11 < 3.0).

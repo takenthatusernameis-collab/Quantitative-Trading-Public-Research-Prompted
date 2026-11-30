@@ -1,8 +1,8 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-11-30T13:15:43Z
+**Timestamp (UTC):** 2026-11-30T13:16:19Z
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
-**Branch/HEAD:** `main` — `5545353fb16aa84642ac9ec1126d72e590d7d887` (== `origin/main`, 0 ahead / 0 behind)
+**Branch/HEAD:** `main` — `767ea9c408660a5a139988425b9349a5fbfc2a6a` (== `origin/main`, 0 ahead / 0 behind; HEAD advanced since the 13:15:43Z refresh)
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 
 ## Read this first — the loop warning (do not skip)
@@ -18,7 +18,7 @@ and stop. This refresh was done **in place** on the existing canonical file
 
 ## Current State (verified live, first-hand, 2026-11-30T13:15:43Z)
 
-- `HEAD` == `origin/main` == `5545353f` (`git rev-list --left-right --count
+- `HEAD` == `origin/main` == `767ea9c4` (`git rev-list --left-right --count
   origin/main...HEAD` = `0 0`).
 - `git status --short experiments/ data/ ledger/` → **empty** (no golden drift,
   no pending re-pin). Only an untracked `.pyc` under `src/__pycache__/` is dirty.
@@ -79,10 +79,10 @@ SEED=42 python3 verify_convention_robustness.py      # reads JSONs, no writes
 
 ## Handoff Provenance
 
-- **Refreshed in place** (2026-11-30T13:15:43Z) on the existing canonical file
+- **Refreshed in place** (2026-11-30T13:16:19Z) on the existing canonical file
   `handoff_2026-11-30T13-14-30Z_INITIAL_TASK.md`, which `handoff_CURRENT.md`,
-  `handoff_LATEST.md`, and `initial_task` already point to. No new handoff file
-  and no new alias/mirror was created.
+  `handoff_LATEST.md`, `initial_task`, `latest`, and `next` already point to.
+  No new handoff file and no new alias/mirror was created.
 - This session deliberately did **not** touch the ledger, modify any artifact,
   run the verification suite, re-pin baselines, install deps, or commit — to
   avoid adding to the loop and to avoid conflicting with concurrent sessions.
