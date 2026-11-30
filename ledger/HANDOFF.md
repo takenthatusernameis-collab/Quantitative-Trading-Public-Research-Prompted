@@ -1,19 +1,19 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-11-29T22:19:54Z
+**Timestamp**: 2026-11-30T00:24:43Z
 **Session**: Initial task message for next agentic work session
-**Durable artifact**: `handoff_2026-11-29T22-19-54Z_INITIAL_TASK.md` (repo root)
+**Durable artifact**: `HANDOFF_2026-11-30T00-24-43Z_INITIAL_TASK.md` (repo root)
 
 ## Project State
 - Research phase complete (E001–E043); surviving validated strategies in `ledger/RESEARCH_LEDGER.md`.
-- HEAD == origin/main == `958c25d049e1d1ddb1e448e61e69ebc1b39d80b3`; `experiments/`, `data/`, `ledger/` clean; only `__pycache__/` bytecode modified.
+- HEAD == origin/main == `9026f6bc0bd1d08de2abe4953fcc6c0bcc7d74a9`; `experiments/`, `data/`, `ledger/` clean; only `__pycache__/` bytecode modified.
 - No `.verify_snapshot/` — no live or interrupted verification run.
 - **Env gap**: `numpy`/`pandas` not importable — run `pip install -r requirements.txt` first.
 
 ## Immediate Next Steps
 1. `pip install -r requirements.txt`
-2. `SEED=42 python3 scripts/check_golden_baseline.py` (expect 107 pinned goldens match `ledger/golden_baseline.json`)
-3. `SEED=42 python3 scripts/check_data_coverage.py` (expect 35 pinned inputs present/tracked/unchanged)
+2. `SEED=42 python3 scripts/check_golden_baseline.py` (expect pinned goldens match `ledger/golden_baseline.json`)
+3. `SEED=42 python3 scripts/check_data_coverage.py` (expect pinned inputs present/tracked/unchanged)
 4. Read `ledger/RESEARCH_LEDGER.md` for open items
 5. Optionally `SEED=42 bash scripts/check.sh` — only if the user directs it
 
