@@ -1,42 +1,57 @@
-# Agent Handoff — 2026-11-30T05:26:57Z
+# Handoff — Next Agentic Work Session
 
-## Session Context
-- **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
-- **Phase**: Research complete (E001–E043). Surviving strategies in `ledger/RESEARCH_LEDGER.md`
-- **Working Directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-- **Git Status**: Clean (no uncommitted changes expected)
+**Timestamp:** 2026-11-30T05:29:23Z
+**Session ID:** (current)
+**Working Directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 
-## Key Commands for Next Session
-```bash
-# Fast convention check (offline, seconds)
-SEED=42 bash scripts/check.sh
+---
 
-# Quick verification (~8 min)
-SEED=42 python3 run_all_verification.py
+## Project State Summary
 
-# Extended verification (~21 min)
-SEED=42 python3 run_all_verification.py --extended
+**Repository:** Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
+**Research Phase:** Complete (E001–E043)
+**Validated Strategies:** Documented in `ledger/RESEARCH_LEDGER.md`
 
-# Full verification (~15 min, n_sim=50 + 96-config grid)
-SEED=42 python3 run_all_verification.py --full
+## Verification Suite Status
 
-# Convention robustness only
-SEED=42 python3 verify_convention_robustness.py
-```
+| Command | Duration | Purpose |
+|---------|----------|---------|
+| `make check` / `SEED=42 bash scripts/check.sh` | ~seconds | Fast convention-robustness + template validation (offline) |
+| `make verify-quick` / `SEED=42 python3 run_all_verification.py` | ~8 min | Quick full verification (8 drivers + batch_run + validate + E042 n_sim=2) |
+| `make verify-extended` / `SEED=42 python3 run_all_verification.py --extended` | ~21 min | Extended (quick + 18 more drivers, structural match) |
+| `make verify-full` / `SEED=42 python3 run_all_verification.py --full` | ~15 min | Full (E042 n_sim=50 + 96-config sensitivity grid) |
 
-## Critical Integrity Notes
-- **Never leave verification half-finished**: `run_all_verification.py` backs up `experiments/*.json` to `.verify_snapshot/` and restores after. If killed, recover with `--restore-only`.
-- **Golden baseline protection**: `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` guard against accidental baseline replacement. Run `scripts/check.sh` before committing.
-- **Offline reproducibility**: `QUANT_RESEARCH_OFFLINE=1` enforced in verification. Cache coverage validated by `scripts/check_data_coverage.py` against `ledger/data_baseline.json`.
+**Last Known Good:** All 18 extended drivers reproduce with 0 differences (measured 2026-11-23T05:17Z, numpy 2.5.4, scipy 1.18.1)
 
-## Current State
-- Research phase complete (E001–E043)
-- All experiments have pre-registered falsification expectations
-- Verified strategies documented in `ledger/RESEARCH_LEDGER.md`
-- No active verification run in progress (snapshot clean)
+## Critical Integrity Rules (read before running)
 
-## Next Steps (if continuing)
-1. Run `SEED=42 bash scripts/check.sh` to verify environment
-2. Choose verification tier based on time budget
-3. Review `ledger/RESEARCH_LEDGER.md` for surviving strategies
-4. Consider promoting PARTIAL results (E042) with dedicated confirmatory run
+1. **Golden files (`experiments/*.json`)** are canonical artifacts. Verification overwrites them temporarily and restores after. **Never leave a verification run half-finished.**
+2. **Recovery:** `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
+3. **Golden baseline pinned in `ledger/golden_baseline.json`** — `scripts/check_golden_baseline.py` enforces SHA-256 match. Never re-pin as side effect of verification.
+4. **Cache coverage enforced:** `scripts/check_data_coverage.py` requires every `data.download()` call site to have a committed, SHA-pinned cache file. Unpinned = hard fail under `QUANT_RESEARCH_OFFLINE=1`.
+5. **Optimizer determinism:** `src/portfolio_opt.py` validates on problem constraints, not solver exit status (E049/E050 fix). E050 exact active-set enumeration makes E041/E042 bit-reproducible.
+
+## Key Files to Know
+
+- `AGENTS.md` — Project commands, conventions, reproducibility rules (this file's source of truth)
+- `ledger/RESEARCH_LEDGER.md` — Experiment dispositions (ACCEPTED/REJECTED/PARTIAL) with evidence
+- `ledger/golden_baseline.json` — SHA-256 fingerprints of canonical experiment outputs
+- `ledger/data_baseline.json` — SHA-256 fingerprints of pinned data caches
+- `data/vintages.json` — 2026-10-12 vintage pin
+- `data/fundamentals_vintages.json` — E029 fundamentals pin (offline reproducible since 2026-10-20)
+- `src/portfolio_opt.py` — Tangency/min-var optimizer with exact KKT active-set enumeration
+- `tests/test_portfolio_opt.py` — Validates optimizer on constraints, not solver status
+
+## Current Session Context
+
+No active verification run detected. Working tree clean relative to HEAD (verify with `git status`).
+
+## Suggested Next Steps
+
+1. Run `make check` to confirm baseline integrity
+2. Run `make verify-quick` for quick regression check
+3. If extending research: pre-register new experiment per conventions, add driver to `experiments/`, update ledger
+
+---
+
+*This handoff was created automatically. Update or replace as needed for the next session.*
