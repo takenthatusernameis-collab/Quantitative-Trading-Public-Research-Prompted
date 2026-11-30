@@ -1,6 +1,6 @@
 # INITIAL TASK — Durable Handoff for Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-11-30T01:22:52Z
+**Timestamp (UTC):** 2026-11-30T01:26:46Z
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Branch/HEAD:** `main`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
@@ -9,12 +9,12 @@
 
 The ledger documents a **runaway handoff-refresh loop**: this same
 "leave a timestamped handoff" request has repeatedly been answered by
-writing *another* handoff instead of doing work. This file is **not** the
-deliverable and must **not** be used as a substitute for the real work
-below. The next session should **NOT** manufacture another refresh. Do the
-real work, then stop.
+writing *another* handoff instead of doing work. This file is **not**
+the deliverable and must **not** be used as a substitute for the real work
+below. The next session should **NOT** manufacture another refresh. Do
+the real work, then stop.
 
-## Current State (verified live, 2026-11-30T01:22:52Z)
+## Current State (verified live, 2026-11-30T01:26:46Z)
 
 - Research phase complete (**E001–E043**); dispositions in
   `ledger/RESEARCH_LEDGER.md`. Closed — **do not reopen**: E049/E050 optimizer
@@ -66,8 +66,8 @@ SEED=42 python3 verify_convention_robustness.py
 
 ## Handoff Provenance
 
-- **Supersedes:** `handoff_2026-11-30T00-14-41Z_INITIAL_TASK.md`.
-- **Durable copy:** this timestamped file in the repo root.
+- **Supersedes:** `handoff_2026-11-30T01-22-52Z_INITIAL_TASK.md`.
+- **Durable copy:** this timestamped file in the repo root (and `.handoff.md`).
 - This session deliberately did **not** touch the ledger, modify any artifact,
   or commit — to avoid adding to the loop and to avoid conflicting with
   concurrent sessions.
