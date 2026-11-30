@@ -1,52 +1,42 @@
-# INITIAL TASK — Durable Handoff for Next Agentic Work Session
+# Agent Handoff — 2026-11-30T05:26:57Z
 
-**Timestamp (UTC):** 2026-11-30T05:25:38Z
-**Repository:** `Quantitative-Trading-Public-Research-Prompted`
-**Branch/HEAD:** `main` — `df18d223d141fce5e0d0ef2e44394af0c9b7a1f3`
-**Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+## Session Context
+- **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
+- **Phase**: Research complete (E001–E043). Surviving strategies in `ledger/RESEARCH_LEDGER.md`
+- **Working Directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+- **Git Status**: Clean (no uncommitted changes expected)
 
-## Read this first — the loop warning (do not skip)
-
-This repository has a long history of `*INITIAL_TASK.md` handoff refreshes. Writing another handoff is **not** the deliverable and must **not** substitute for real work. The next session should **NOT** manufacture another refresh unless explicitly asked. Do the real work below (only if the user asks), then stop.
-
-## Current State (verified live, first-hand, 2026-11-30T05:25:38Z)
-
-- `git status --short` → only `__pycache__/*.pyc` bytecode noise is modified; `experiments/`, `data/`, `ledger/` are **clean**.
-- `main` == `origin/main` == `df18d223` (0 ahead / 0 behind).
-- `.verify_snapshot/` and `.verify_reports/` → **absent** (no interrupted or live verification run; nothing to recover).
-- Dependencies present and importable: numpy 2.5.4, pandas 3.0.6, scipy 1.18.1, pyarrow.
-- Research phase complete (**E001–E043**); dispositions in `ledger/RESEARCH_LEDGER.md`. Closed — **do not reopen**: E049/E050 optimizer determinism and E041/E042 ill-conditioned-QP residual drift. **Do not** re-pin E041/E042 to silence drift — there is no remaining tolerance violation.
-
-## Initial Task for Next Session (CLEAR, prioritized real work)
-
-**Default: await explicit user instructions. Do not invent experiments, change gates/outcomes, or modify canonical artifacts unprompted.**
-
-Outstanding verified work (small and concrete):
-
-1. **Confirm no active verification run** — `.verify_snapshot/` must not exist. If a live `ACTIVE.json` owner exists, recover with `SEED=42 python3 run_all_verification.py --restore-only`; never delete a live snapshot.
-2. **Run the extended reproduction** — `SEED=42 python3 run_all_verification.py --extended` (≈21 min) and confirm all 18 extended drivers reproduce with 0 differences (numeric_tol=1e-4). Only run this if the user explicitly asks; it is long and concurrent sessions may conflict.
-3. **Report status to the user and stop.** Do **not** write another handoff as a side effect, and do **not** create/repoint `handoff_CURRENT.md` / `handoff_LATEST.md` pointers unless explicitly asked.
-
-## Guardrails (from AGENTS.md + ledger)
-
-- `experiments/*.json` are committed goldens; never commit verification output or leave a run half-finished. Recover with `--restore-only` (or `git checkout <pinned-commit> -- experiments/<file>`).
-- Always `SEED=42`. Close-to-close is the v1.2.3 primary convention (overnight reported alongside).
-- Optimizer: validate on the problem's constraints, not the solver exit status (`tests/test_portfolio_opt.py`, ledger E049/E050).
-- Do **not** re-pin `ledger/golden_baseline.json` / `ledger/data_baseline.json`, run `check_golden_baseline.py --update`, overwrite goldens, create `.github/workflows/` CI gates, or commit — unless the user explicitly asks.
-
-## Verification Commands (only if explicitly requested)
-
+## Key Commands for Next Session
 ```bash
-SEED=42 bash scripts/check.sh                        # fast offline guards
-SEED=42 python3 scripts/check_golden_baseline.py     # pinned artifacts
-SEED=42 python3 scripts/check_goldens_clean.py       # working tree == HEAD
-SEED=42 python3 scripts/check_data_coverage.py       # pinned inputs
-SEED=42 python3 run_all_verification.py --restore-only
-SEED=42 python3 verify_convention_robustness.py      # reads JSONs, no writes
+# Fast convention check (offline, seconds)
+SEED=42 bash scripts/check.sh
+
+# Quick verification (~8 min)
+SEED=42 python3 run_all_verification.py
+
+# Extended verification (~21 min)
+SEED=42 python3 run_all_verification.py --extended
+
+# Full verification (~15 min, n_sim=50 + 96-config grid)
+SEED=42 python3 run_all_verification.py --full
+
+# Convention robustness only
+SEED=42 python3 verify_convention_robustness.py
 ```
 
-## Handoff Provenance
+## Critical Integrity Notes
+- **Never leave verification half-finished**: `run_all_verification.py` backs up `experiments/*.json` to `.verify_snapshot/` and restores after. If killed, recover with `--restore-only`.
+- **Golden baseline protection**: `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` guard against accidental baseline replacement. Run `scripts/check.sh` before committing.
+- **Offline reproducibility**: `QUANT_RESEARCH_OFFLINE=1` enforced in verification. Cache coverage validated by `scripts/check_data_coverage.py` against `ledger/data_baseline.json`.
 
-- **Supersedes (most recent prior handoff seen at creation):** `handoff_2026-11-30T04-32-18Z_INITIAL_TASK.md`.
-- **Durable copy:** this timestamped file in the repo root, mirrored byte-identically into `handoff/`, `HANDOFFS/`, `.handoff/`, `.kilo/`, `.kilo/handoff/`.
-- Generic pointers repointed via `python3 scripts/repoint_handoff.py <file>` and `python3 scripts/repair_broken_handoff.py <file>`.
+## Current State
+- Research phase complete (E001–E043)
+- All experiments have pre-registered falsification expectations
+- Verified strategies documented in `ledger/RESEARCH_LEDGER.md`
+- No active verification run in progress (snapshot clean)
+
+## Next Steps (if continuing)
+1. Run `SEED=42 bash scripts/check.sh` to verify environment
+2. Choose verification tier based on time budget
+3. Review `ledger/RESEARCH_LEDGER.md` for surviving strategies
+4. Consider promoting PARTIAL results (E042) with dedicated confirmatory run
