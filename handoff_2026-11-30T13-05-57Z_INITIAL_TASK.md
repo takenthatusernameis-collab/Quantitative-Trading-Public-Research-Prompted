@@ -1,43 +1,42 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-11-30T14:06:59Z
+**Timestamp**: 2026-11-30T14:13:19Z
+**Project**: Quantitative-Trading-Public-Research-Prompted
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Project Context
-Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
+## Project Status
 
-## Quick Start Commands
+Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
+
+## Quick Commands Reference
+
 ```bash
 # Fast convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
 
 # Quick full verification (~8 min)
 SEED=42 python3 run_all_verification.py
+# or
+make verify-quick
 
 # Extended verification (~21 min)
 SEED=42 python3 run_all_verification.py --extended
+# or
+make verify-extended
 
-# Full verification (~15 min)
+# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
 SEED=42 python3 run_all_verification.py --full
-
-# Convention robustness only
-SEED=42 python3 verify_convention_robustness.py
+# or
+make verify-full
 ```
 
-## Key Integrity Rules
-- **Golden files**: `experiments/*.json` are canonical artifacts. Verification overwrites and restores them.
-- **Never leave verification half-finished** — use `--restore-only` to recover if interrupted.
-- **Seed**: Always use `SEED=42` for reproducibility.
-- **Data**: Cached parquet in `data/` (gitignored except pinned vintages). Cache coverage is enforced invariant.
+## Key Integrity Notes
 
-## Recent Verification Status (per ledger)
-- E042 min-var confirmatory: PARTIAL
-- E041 market-neutral portfolio: REJECTED
-- E025 cointegration stat-arb: REJECTED
-- E050 exact KKT active-set fix: landed (bit-reproducible E041/E042)
+- `experiments/*.json` are canonical research artifacts — verification suite backs them up and restores after
+- Never leave a verification run half-finished; use `--restore-only` to recover if interrupted
+- Golden baseline pinned in `ledger/golden_baseline.json` — never re-pin without ledger entry
+- Cache coverage enforced via `scripts/check_data_coverage.py` and `ledger/data_baseline.json`
 
-## Next Session Suggestions
-- Run `make check` to verify baseline integrity before any changes
-- Consider running `verify-quick` if baseline needs validation
-- Check `ledger/RESEARCH_LEDGER.md` for surviving strategy details
-- Review any new experiment ideas against pre-registration requirements
+## Next Session Starting Point
+
+Run `SEED=42 bash scripts/check.sh` to verify environment integrity before any work.
