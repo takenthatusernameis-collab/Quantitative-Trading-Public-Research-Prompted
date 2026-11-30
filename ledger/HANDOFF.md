@@ -1,17 +1,17 @@
 # Agentic Work Session Handoff
 
-**Timestamp (UTC)**: 2026-11-30T14:19:16Z
+**Timestamp (UTC)**: 2026-11-30T15:13:14Z
 **Session**: Initial task message for next agentic work session
 **Durable artifact**: this file (`ledger/HANDOFF.md`) — tracked, survives across sessions.
-**Repository HEAD**: `8364c47d8ee1ac39871397e3b90284f8462cae9c` on `main`, tracking `origin/main` (0/0 ahead/behind) at 2026-11-30T14:19:16Z.
+**Repository HEAD**: `118969a8d7ee85289087eae9dc6cd6eeb9a8030b` on `main`, tracking `origin/main` (0/0 ahead/behind) at 2026-11-30T15:13:14Z.
 
 ## Read this first — anti-loop notice (do not skip)
 
-The ledger documents a **runaway handoff-refresh loop**: the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md` file or adding alias/symlink names instead of doing real work. The repo root currently holds thousands of handoff-ish entries; the ledger counts >10,000 handoff-named files across the tree. That is the loop made concrete. This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
+The ledger documents a **runaway handoff-refresh loop**: the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md` file or adding alias/symlink names instead of doing real work. The repo root holds thousands of handoff-ish entries; the ledger counts >10,000 handoff-named files across the tree. That is the loop made concrete. This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
 
-## Current State (verified live, first-hand, 2026-11-30T14:19:16Z)
+## Current State (verified live, first-hand, 2026-11-30T15:13:14Z)
 
-- `git rev-parse HEAD` → `8364c47d8ee1ac39871397e3b90284f8462cae9c`; `git status --short --branch` → on `main`, tracking `origin/main`, 0/0 ahead/behind. The only working-tree change is a modified tracked bytecode cache `src/__pycache__/cache_keys.cpython-312.pyc` (not a research artifact); `experiments/`, `data/`, `ledger/` untouched.
+- `git rev-parse HEAD` → `118969a8d7ee85289087eae9dc6cd6eeb9a8030b`; `git status --short --branch` → on `main`, tracking `origin/main`, 0/0 ahead/behind. The only working-tree change is a modified tracked bytecode cache `src/__pycache__/cache_keys.cpython-312.pyc` (not a research artifact); `experiments/`, `data/`, `ledger/` untouched.
 - `.verify_snapshot/` → **absent**; `.verify_reports/` → **absent**. No live or interrupted verification run; nothing to recover.
 - **Environment gap PERSISTS (confirmed this session):** `python3 -c "import numpy"` raises `ModuleNotFoundError: No module named 'numpy'` (pandas likewise absent). Restore with `pip install -r requirements.txt` before running any driver or the verification suite.
 - Research phase complete (**E001–E043**); dispositions in `ledger/RESEARCH_LEDGER.md`. E042 market-neutral-total-portfolio line is CLOSED (PARTIAL 4/5, G2 placebo z 2.11 < 3.0).
