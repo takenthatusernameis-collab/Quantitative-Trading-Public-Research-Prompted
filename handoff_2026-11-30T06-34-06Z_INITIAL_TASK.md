@@ -1,37 +1,49 @@
-# Durable Handoff — Next Agentic Work Session
+# Agentic Work Session Handoff
 
-**Created:** 2026-11-30T06:34:06Z
-**Repo:** Quantitative-Trading-Public-Research-Prompted
-**Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+**Timestamp**: 2026-11-30T06:35:54Z
+**Session ID**: Initial handoff
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Pending initial task (next session)
+## Project Context
+Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
 
-No engineering task was assigned in this session. Before starting any new work, confirm baseline integrity:
-
+## Quick Commands
 ```bash
+# Fast convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
+
+# Quick full verification (~8 min)
+SEED=42 python3 run_all_verification.py
+
+# Extended verification (~21 min)
+SEED=42 python3 run_all_verification.py --extended
+
+# Full verification (~15 min)
+SEED=42 python3 run_all_verification.py --full
 ```
 
-If `check.sh` passes, proceed with whichever research task is assigned next. Do NOT start from an assumption about what changed — first confirm the working tree matches `HEAD` under `experiments/`.
+## Key Artifacts
+- **Golden files**: `experiments/*.json` (committed canonical baselines)
+- **Ledger**: `ledger/RESEARCH_LEDGER.md` (validated strategies)
+- **Data cache**: `data/` (gitignored parquet, pinned vintages in `data/vintages.json`)
+- **Fundamentals**: `data/fundamentals/` (pinned for E029 offline reproducibility)
 
-## Critical context (read before running anything)
+## Verification Integrity Rules
+1. Never leave a verification run half-finished — goldens are backed up to `.verify_snapshot/` and restored after
+2. Run `scripts/check.sh` before committing — it validates goldens match HEAD and checks golden baseline SHA-256s
+3. If `check.sh` reports mismatch, fix before committing (do not capture verification output as new baseline)
+4. Recovery: `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
 
-- `experiments/*.json` are canonical research artifacts. `run_all_verification.py` backs them up, re-runs drivers, then restores them. **Never leave a verification run half-finished.**
-- A half-finished run leaves driver output in `experiments/` instead of goldens. Recover with:
-  ```bash
-  SEED=42 python3 run_all_verification.py --restore-only
-  # or
-  git checkout -- experiments/
-  ```
-- `scripts/check_goldens_clean.py` fails when a tracked artifact under `experiments/` differs from HEAD or when a stale `.verify_snapshot/` is pending.
-- `scripts/check_golden_baseline.py` compares every tracked artifact under `experiments/` with the SHA-256 pinned in `ledger/golden_baseline.json`. Replacing an artifact requires re-pinning (`python3 scripts/check_golden_baseline.py --update`) and the change must appear in the diff.
-- **Never commit verification output.** If a run is interrupted, restore before committing.
-- Research phase is complete (E001–E043); surviving strategies are in `ledger/RESEARCH_LEDGER.md`.
-- Quick verification: `SEED=42 python3 run_all_verification.py` (~8 min). Extended: `--extended` (~21 min). Full: `--full` (~15 min).
-- Use `SEED=42` for all runs. `QUANT_RESEARCH_OFFLINE=1` is used by the suite — missing cache entries fail hard.
-- No separate linter; run `python3 -m py_compile` on changed Python files.
+## Reproducibility
+- **Seed**: Always `SEED=42`
+- **Convention**: Close-to-close primary (v1.2.3), overnight decomposition reported alongside
+- **Dependencies**: `pip install -r requirements.txt` (cvxpy/cvxopt optional)
 
-## If blocked
+## Recent Status (2026-11-23)
+- All 18 extended drivers reproduce with 0 differences (numeric_tol=1e-4)
+- E041/E042 bit-reproducible via E050 exact active-set enumeration fix
+- E029, E030 offline-reproducible with pinned data
+- Cache coverage enforced via `scripts/check_data_coverage.py`
 
-- No new CI workflow can be created by agents (`.github/scripts/kilo-controller.sh` restores/cleans `.github/workflows/`; `GITHUB_TOKEN` lacks workflows push permission). Template: `.github/workflow-templates/verification-gate.yml`.
-- Report issues at https://github.com/Kilo-Org/kilocode/issues
+## Next Session Starting Point
+Run `SEED=42 bash scripts/check.sh` to verify environment integrity before any work.
