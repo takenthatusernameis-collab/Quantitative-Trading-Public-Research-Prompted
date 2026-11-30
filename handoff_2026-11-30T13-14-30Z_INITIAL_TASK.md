@@ -1,8 +1,8 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-11-30T13:16:19Z
+**Timestamp (UTC):** 2026-11-30T14:08:21Z
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
-**Branch/HEAD:** `main` — `767ea9c408660a5a139988425b9349a5fbfc2a6a` (== `origin/main`, 0 ahead / 0 behind; HEAD advanced since the 13:15:43Z refresh)
+**Branch/HEAD:** `main` — `3fe457a95f7811dc3750e3b6cf1f6d16a33d232e` (== `origin/main`, 0 ahead / 0 behind; HEAD advanced since the 13:16:19Z refresh)
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 
 ## Read this first — the loop warning (do not skip)
@@ -16,9 +16,9 @@ session must **NOT** manufacture an E790-style refresh. Do the real work, report
 and stop. This refresh was done **in place** on the existing canonical file
 (`handoff_CURRENT.md` target) — no new handoff file and no new alias was created.
 
-## Current State (verified live, first-hand, 2026-11-30T13:15:43Z)
+## Current State (verified live, first-hand, 2026-11-30T14:08:21Z)
 
-- `HEAD` == `origin/main` == `767ea9c4` (`git rev-list --left-right --count
+- `HEAD` == `origin/main` == `3fe457a9` (`git rev-list --left-right --count
   origin/main...HEAD` = `0 0`).
 - `git status --short experiments/ data/ ledger/` → **empty** (no golden drift,
   no pending re-pin). Only an untracked `.pyc` under `src/__pycache__/` is dirty.
@@ -79,7 +79,7 @@ SEED=42 python3 verify_convention_robustness.py      # reads JSONs, no writes
 
 ## Handoff Provenance
 
-- **Refreshed in place** (2026-11-30T13:16:19Z) on the existing canonical file
+- **Refreshed in place** (2026-11-30T14:08:21Z) on the existing canonical file
   `handoff_2026-11-30T13-14-30Z_INITIAL_TASK.md`, which `handoff_CURRENT.md`,
   `handoff_LATEST.md`, `initial_task`, `latest`, and `next` already point to.
   No new handoff file and no new alias/mirror was created.
