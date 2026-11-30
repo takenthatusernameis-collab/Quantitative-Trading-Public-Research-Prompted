@@ -1,56 +1,32 @@
-# Agentic Work Session Handoff
+# Durable Handoff — Next Agentic Work Session
 
-**Timestamp**: 2026-11-30T12:14:07Z
-**Session ID**: Initial handoff created by Kilo
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Durable Reference**: handoff_2026-11-30T12-14-07Z_INITIAL_TASK.md
+**Created:** 2026-11-30T23:32:24Z
+**Session:** previous agentic session ending
+**Repo:** Quantitative-Trading-Public-Research-Prompted
+**Branch:** HEAD = ae98cb4b (chore(kilo): checkpoint agent session)
 
-## Project Context
+## Pending task (initial task message for next session)
 
-This is an independent reproducible quantitative-strategy research project on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates.
+No specific task was defined in this session. The next work session should:
 
-**Research Phase**: Complete (E001–E043)
-**Surviving Validated Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
+1. Determine the user's intended task (check board messages, git history, and any open issues/PRs).
+2. If resuming verification work, use `SEED=42 bash scripts/check.sh` (or `make check`) per AGENTS.md.
+3. Never leave `run_all_verification.py` half-finished — restore goldens with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted.
+4. Never commit verification output into `experiments/`.
 
-## Key Verification Commands
+## Working tree state
+
+- Uncommitted: `src/__pycache__/cache_keys.cpython-312.pyc` (ignored pyc, safe to leave).
+
+## Relevant commands (from AGENTS.md)
 
 ```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
-# or
-make check
-
-# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
-SEED=42 python3 run_all_verification.py
-# or
-make verify-quick
-
-# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
-SEED=42 python3 run_all_verification.py --extended
-# or
-make verify-extended
-
-# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
-SEED=42 python3 run_all_verification.py --full
-# or
-make verify-full
+SEED=42 python3 run_all_verification.py --skip-slow
+SEED=42 python3 run_all_verification.py --restore-only
 ```
 
-## Important Notes
+## Notes
 
-- **Seed**: Always use `SEED=42` for reproducibility
-- **Golden files**: `experiments/*.json` are canonical research artifacts - never commit verification output
-- **Recovery**: If verification is interrupted, run `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
-- **Data**: Cached parquet in `data/` (gitignored except pinned vintages)
-- **Dependencies**: `pip install -r requirements.txt` (numpy, pandas, scipy, pyarrow, statsmodels, yfinance)
-
-## Next Steps for New Session
-
-1. Run `make check` to verify baseline integrity
-2. Run `make verify-quick` for quick verification
-3. Check `ledger/RESEARCH_LEDGER.md` for current strategy status
-4. Review any open issues or planned experiments
-
----
-
-*This handoff was created automatically. Update with session-specific context as needed.*
+- AGENTS.md governs baseline integrity, reproducibility (SEED=42), offline data coverage, and golden-file rules.
+- Do not commit `experiments/*.json` changes unless intentionally re-pinning goldens with `scripts/check_golden_baseline.py --update` and recording it in the ledger.
