@@ -1,19 +1,19 @@
 # Agentic Work Session Handoff
 
-**Timestamp (UTC)**: 2026-11-30T05:28:57Z
+**Timestamp (UTC)**: 2026-11-30T10:05:19Z
 **Session**: Initial task message for next agentic work session
 **Durable artifact**: this file (`ledger/HANDOFF.md`) — tracked, survives across sessions.
-**Repository HEAD**: `a4a1433f2c90e221df042530ef4459a889602e83` on `main`, tracking `origin/main` (only ignored `__pycache__/*.pyc` bytecode noise; `experiments/`, `data/`, `ledger/` untouched) at 2026-11-30T05:28:57Z.
+**Repository HEAD**: `62298d267a216c1536b7f62a7581463e7813c90e` on `main`, tracking `origin/main` (working tree clean; `experiments/`, `data/`, `ledger/` untouched) at 2026-11-30T10:05:19Z.
 
 ## Read this first — anti-loop notice (do not skip)
 
-The ledger documents a **runaway handoff-refresh loop**: the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `HANDOFF_*.md` file or adding alias/symlink names instead of doing real work. This update is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `HANDOFF_*.md` refresh, add alias/symlink names, or run `repoint_handoff.py`. Do the real work below, report, and stop.
+The ledger documents a **runaway handoff-refresh loop**: the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `HANDOFF_*.md` file or adding alias/symlink names instead of doing real work. This update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `HANDOFF_*.md` refresh, add alias/symlink names, or run `repoint_handoff.py`. Do the real work below, report, and stop.
 
-## Current State (verified live 2026-11-30T05:28:57Z)
+## Current State (verified live 2026-11-30T10:05:19Z)
 
-- `git status --short --branch` → on `main`, tracking `origin/main`; only ignored `__pycache__/*.pyc` bytecode noise. `experiments/`, `data/`, `ledger/` untouched.
+- `git status --short --branch` → on `main`, tracking `origin/main`; working tree clean. `experiments/`, `data/`, `ledger/` untouched.
 - `.verify_snapshot/` → **absent**; `.verify_reports/` → **absent**. No live or interrupted verification run; nothing to recover.
-- **Environment gap RESOLVED:** `numpy` 2.5.4 / `pandas` 3.0.6 now import successfully (`python3 -c "import numpy, pandas"` OK). The prior `ModuleNotFoundError` blocker is gone.
+- **Environment gap REAPPEARED:** `python3 -c "import numpy"` → `ModuleNotFoundError: No module named 'numpy'`. The prior fix (numpy 2.5.4 / pandas 3.0.6) is gone in this session's environment. Restore with `pip install -r requirements.txt` before running any driver or the verification suite.
 - Research phase complete (**E001–E043**); dispositions in `ledger/RESEARCH_LEDGER.md`.
 - **Closed — do not reopen:** E049/E050 (optimizer determinism / exact KKT active-set enumeration) and E041/E042 residual ill-conditioned-QP drift. Do **not** re-pin E041/E042 to silence drift — no remaining tolerance violation.
 
@@ -21,11 +21,12 @@ The ledger documents a **runaway handoff-refresh loop**: the "leave a timestampe
 
 **Default: await explicit user instructions. Do not invent experiments, change gates/outcomes, or modify canonical artifacts unprompted.**
 
-1. **Confirm no active verification run** — `.verify_snapshot/` must not exist. If a live `ACTIVE.json` owner exists, recover with `SEED=42 python3 run_all_verification.py --restore-only`; never delete a live snapshot.
-2. **Re-verify the baseline** — `SEED=42 python3 scripts/check_golden_baseline.py` (expect all pinned golden artifacts to match `ledger/golden_baseline.json`).
-3. **Confirm data coverage** — `SEED=42 python3 scripts/check_data_coverage.py` (expect pinned inputs present/tracked/unchanged).
-4. **Fast sanity check** — `SEED=42 bash scripts/check.sh` (offline, seconds) — deps are now installed.
-5. **Report status to the user and stop.** Do **not** write another handoff as a side effect.
+1. **Restore the environment** — `pip install -r requirements.txt` (numpy/pandas are currently missing).
+2. **Confirm no active verification run** — `.verify_snapshot/` must not exist. If a live `ACTIVE.json` owner exists, recover with `SEED=42 python3 run_all_verification.py --restore-only`; never delete a live snapshot.
+3. **Re-verify the baseline** — `SEED=42 python3 scripts/check_golden_baseline.py` (expect all pinned golden artifacts to match `ledger/golden_baseline.json`).
+4. **Confirm data coverage** — `SEED=42 python3 scripts/check_data_coverage.py` (expect pinned inputs present/tracked/unchanged).
+5. **Fast sanity check** — `SEED=42 bash scripts/check.sh` (offline, seconds).
+6. **Report status to the user and stop.** Do **not** write another handoff as a side effect.
 
 ## Guardrails (from AGENTS.md + ledger)
 
