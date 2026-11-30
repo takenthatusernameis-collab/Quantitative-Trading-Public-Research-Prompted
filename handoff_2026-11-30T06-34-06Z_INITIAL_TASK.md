@@ -1,4 +1,8 @@
-# Agent Handoff — 2026-11-30T06:36:21Z
+# Agent Handoff — 2026-11-30T06:37:19Z
+
+**Timestamp:** 2026-11-30T06:37:19Z
+**Session:** Initial task message for next agentic work session
+**Durable copy:** `handoff_2026-11-30T06-37-19Z_INITIAL_TASK.md` (root) and `.handoff/handoff_2026-11-30T06-37-19Z_INITIAL_TASK.md`
 
 ## State at handoff
 - Branch: `main`, working tree clean (no source changes; only `__pycache__/*.pyc` caches differ, no untracked files).
