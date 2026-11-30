@@ -1,85 +1,74 @@
-# Agentic Work Session Handoff — INITIAL TASK
+# Agentic Work Session Handoff
 
-**Timestamp**: 2026-11-30T02:25:48Z
-**Session ID**: Initial handoff created for next agentic work session
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Git branch**: main
-
-## Initial Task for the Next Session
-
-You are resuming an independent, reproducible quantitative-strategy research
-project (2014–2026 US equities, futures, macro). The research phase is
-**complete (E001–E043)**; surviving validated strategies live in
-`ledger/RESEARCH_LEDGER.md`. Your job on entry is to **orient, verify the
-baseline is intact, and then continue only from a clean, green state** — do not
-start new experiments until the baseline checks pass.
-
-Concretely, do the following in order:
-
-1. **Confirm baseline integrity first.**
-   ```bash
-   SEED=42 bash scripts/check.sh      # or: make check
-   ```
-   This runs the fast convention-robustness check plus the golden-baseline
-   guards (`check_goldens_clean.py`, `check_golden_baseline.py`). If it reports
-   a golden mismatch or a stale `.verify_snapshot/`, **stop and recover before
-   anything else**:
-   ```bash
-   SEED=42 python3 run_all_verification.py --restore-only
-   # or, if HEAD already carries a captured run:
-   git checkout <last-good-commit> -- experiments/<file>
-   ```
-   Never commit verification output over the canonical goldens.
-
-2. **Run the quick full verification** to confirm drivers reproduce:
-   ```bash
-   SEED=42 python3 run_all_verification.py     # ~8 min; or make verify-quick
-   ```
-   Extend to `--extended` (~21 min) or `--full` (~15 min) only if you need the
-   full driver grid. A verification run must never be left half-finished.
-
-3. **Read the ledger** (`ledger/RESEARCH_LEDGER.md`) and `research_state/` to
-   reconstruct current status, open items, and the standing dispositions
-   (notably: do **not** re-pin E041/E042/E029/E030 goldens to silence
-   tolerance noise — there is no remaining violation; re-pin only for a
-   deliberate, ledger-recorded code change).
-
-4. **Only then** pick up the next concrete task. If no new task is specified by
-   the user, the default is to leave the tree clean and green (no uncommitted
-   changes except gitignored caches) and write the next handoff.
-
-## Key Commands
-
-```bash
-SEED=42 bash scripts/check.sh                          # fast check (~seconds)
-SEED=42 python3 run_all_verification.py                # quick (~8 min)
-SEED=42 python3 run_all_verification.py --extended     # +18 drivers (~21 min)
-SEED=42 python3 run_all_verification.py --full         # E042 n_sim=50 + grid (~15 min)
-SEED=42 python3 run_all_verification.py --restore-only # recover goldens
-SEED=42 python3 verify_convention_robustness.py        # convention only, no writes
-```
-
-## Standing Rules (do not violate)
-
-- **Seed**: always `SEED=42`.
-- **Goldens**: `experiments/*.json` are canonical; verification restores them.
-  Never commit a run that overwrote them.
-- **Pre-registration**: never move goalposts post-hoc; sensitivity grids are
-  reported, not gated.
-- **Data**: cached parquet in `data/` is pinned; the suite runs offline
-  (`QUANT_RESEARCH_OFFLINE=1`). A missing cache entry fails hard — do not add
-  unpinned network inputs.
-- **No separate linter**: run `python3 -m py_compile` on changed files.
-
-## Files to Reference
-
-- `AGENTS.md` — project commands & conventions
-- `ledger/RESEARCH_LEDGER.md` — surviving validated strategies + dispositions
-- `ledger/golden_baseline.json` — SHA-256 fingerprints of golden artifacts
-- `ledger/data_baseline.json` — pinned data inputs
-- `scripts/check.sh`, `run_all_verification.py` — verification entry points
-- `handoff_CURRENT.md` — symlink to the latest handoff (this file)
+**Timestamp**: 2026-11-30T02:27:06Z
+**Session ID**: Initial session
+**Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
 
 ---
-*Durable handoff for continuity between agentic work sessions. If you are the
-next session, start at step 1 above.*
+
+## Project Status Summary
+
+**Research Phase**: Complete (E001–E043)
+**Validated Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
+**Golden Artifacts**: `experiments/*.json` (canonical baselines, pinned via `ledger/golden_baseline.json`)
+**Data Vintages**:
+- 2026-10-12 (pinned in `data/vintages.json`)
+- 2026-10-11 (committed for E026/E028/E029/E030/E034/E036/E037)
+- E029 fundamentals pinned separately in `data/fundamentals/` per `data/fundamentals_vintages.json`
+
+---
+
+## Verification Commands (SEED=42 required)
+
+| Command | Duration | Scope |
+|---------|----------|-------|
+| `make check` / `SEED=42 bash scripts/check.sh` | ~seconds | Convention robustness + template validation |
+| `make verify` / `SEED=42 python3 verify_convention_robustness.py` | ~seconds | Convention only (reads JSONs, no writes) |
+| `make verify-quick` / `SEED=42 python3 run_all_verification.py` | ~8 min | 8 drivers + batch_run + validate + E042 n_sim=2 |
+| `make verify-extended` / `SEED=42 python3 run_all_verification.py --extended` | ~21 min | Quick + 18 more drivers, structural match |
+| `make verify-full` / `SEED=42 python3 run_all_verification.py --full` | ~15 min | E042 n_sim=50 + 96-config sensitivity grid |
+
+---
+
+## Critical Integrity Rules
+
+1. **Never leave verification half-finished** — it overwrites `experiments/*.json` and restores after. If killed, recover with `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
+2. **Golden baseline protection** — `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` (both in `scripts/check.sh`) guard against accidental baseline replacement
+3. **Cache coverage invariant** — `scripts/check_data_coverage.py` requires every `data.download()` call site to have a committed, SHA-256-pinned cache file
+4. **Offline reproducibility** — Verification runs with `QUANT_RESEARCH_OFFLINE=1`; missing cache = hard fail
+5. **No verification output commits** — Restore goldens before committing
+
+---
+
+## Key Files for Next Session
+
+- `ledger/RESEARCH_LEDGER.md` — Surviving strategies, decisions, gates
+- `ledger/golden_baseline.json` — SHA-256 fingerprints of canonical artifacts
+- `ledger/data_baseline.json` — SHA-256 fingerprints of pinned data caches
+- `data/vintages.json` — Primary data vintage (2026-10-12)
+- `data/fundamentals_vintages.json` — E029 fundamentals snapshot
+- `src/portfolio_opt.py` — Optimizer with exact KKT active-set (E050 fix)
+- `tests/test_portfolio_opt.py` — Validates solver on constraints, not exit status
+
+---
+
+## Next Session Suggested Focus
+
+- [ ] Run `make check` to verify baseline integrity
+- [ ] Run `make verify-quick` for fast verification
+- [ ] Review `ledger/RESEARCH_LEDGER.md` for surviving strategies
+- [ ] Consider confirmatory runs for any grid configs that cleared gates (requires dedicated pre-registration + placebo)
+- [ ] Check for any new data requirements (run `scripts/check_data_coverage.py`)
+
+---
+
+## Reproducibility Notes
+
+- **Seed**: Always `SEED=42` (walk-forward + placebo RNG)
+- **Convention**: Close-to-close primary (v1.2.3), overnight decomposition reported alongside
+- **Dependencies**: `pip install -r requirements.txt` (cvxpy/cvxopt optional; scipy fallback)
+- **Extended drivers now bit-reproducible** (0 differences at 2026-11-23T05:17Z measurement, numpy 2.5.4, scipy 1.18.1) after E050 exact-solver fix
+
+---
+
+*This handoff is durable across sessions. Update it at session end with completed work, blockers, and next priorities.*
