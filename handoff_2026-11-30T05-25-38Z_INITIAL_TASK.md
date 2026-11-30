@@ -1,57 +1,46 @@
-# Handoff — Next Agentic Work Session
+# Agentic Work Session Handoff
 
-**Timestamp:** 2026-11-30T05:33:29Z
-**Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Project:** Quantitative-Trading-Public-Research-Prompted (Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data)
+**Timestamp**: 2026-11-30T05:33:52Z
+**Session ID**: Initial handoff for next agentic session
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Project Status
-- **Research phase:** Complete (E001–E043)
-- **Surviving validated strategies:** Documented in `ledger/RESEARCH_LEDGER.md`
-- **Golden artifacts:** `experiments/*.json` (canonical baseline, SHA-256 pinned in `ledger/golden_baseline.json`)
-- **Data cache:** `data/` (gitignored except pinned vintages 2026-10-12, 2026-10-11; fundamentals pinned in `data/fundamentals/` per `data/fundamentals_vintages.json`)
+## Project Context
 
-## Quick Start Commands
+This is a quantitative trading research repository (2014-2026 US equities, futures, macro data). Research phase complete (E001-E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
+
+## Key Verification Commands
+
 ```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
+# Fast convention-robustness check (~seconds)
 SEED=42 bash scripts/check.sh
-#   or
-make check
 
-# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
+# Quick full verification (~8 min)
 SEED=42 python3 run_all_verification.py
-#   or
-make verify-quick
 
-# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
+# Extended verification (~21 min)
 SEED=42 python3 run_all_verification.py --extended
-#   or
-make verify-extended
 
-# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
+# Full verification (~15 min)
 SEED=42 python3 run_all_verification.py --full
-#   or
-make verify-full
 ```
 
-## Critical Integrity Notes
-- **Never leave verification half-finished** — it overwrites `experiments/*.json` and restores them after. Use `--restore-only` to recover if interrupted.
-- **Golden baseline** is pinned in `ledger/golden_baseline.json` — do not re-pin without ledger entry.
-- **Data coverage** is enforced: every `data.download()` call site must have a committed cache file matching `ledger/data_baseline.json`.
-- **Optimizer determinism** (ledger E049/E050): tangency QP uses exact active-set enumeration (bit-reproducible). Do not re-pin E041/E042 to silence tolerance — there is none.
+## Critical Notes for Next Session
 
-## Verification Suite Behavior
-- `verify-quick`: Re-executes 8 drivers in 5a block (E012, E023, E024 --merge, E027, E035, E037, E039, E042-lead)
-- `verify-extended`: Adds 18 committed drivers, compares to committed goldens (numeric_tol=1e-4, no structural drift)
-- `verify-full`: Adds E042 n_sim=50 + 96-config sensitivity grid
-- **All 18 extended drivers reproduce with 0 differences** (measured 2026-11-23T05:17Z, numpy 2.5.4, scipy 1.18.1)
+1. **Golden files**: `experiments/*.json` are canonical artifacts. Verification suite overwrites and restores them — never leave a run half-finished.
+2. **Recovery**: If interrupted, run `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
+3. **Baseline integrity**: `scripts/check_golden_baseline.py` compares artifacts to SHA-256 fingerprints in `ledger/golden_baseline.json`. Never re-pin as side effect of verification.
+4. **Data cache**: Pinned vintages in `data/vintages.json` and `data/fundamentals_vintages.json`. Cache coverage enforced via `scripts/check_data_coverage.py`.
+5. **Optimizer determinacy**: E050 fix (exact KKT active-set enumeration) made E041/E042 bit-reproducible. Do not re-pin to silence tolerance violations.
 
-## Dependencies
-```bash
-pip install -r requirements.txt  # numpy, pandas, scipy, pyarrow, statsmodels, yfinance
-# cvxpy/cvxopt optional; optimizer falls back to scipy.optimize
-```
+## Current State
 
-## Lint / Format
-- No separate linter configured
-- Use `python3 -m py_compile` on changed files
-- Core scripts and drivers checked by verification suite (py_compile + reproducibility)
+- Research complete, validation suite operational
+- No active verification run in progress
+- All golden artifacts match HEAD and ledger baseline
+
+## Suggested Next Actions
+
+- Run `make check` to verify environment health
+- Run `make verify-quick` for quick validation
+- Review `ledger/RESEARCH_LEDGER.md` for surviving strategies
+- Check for any new experiment drivers to validate
