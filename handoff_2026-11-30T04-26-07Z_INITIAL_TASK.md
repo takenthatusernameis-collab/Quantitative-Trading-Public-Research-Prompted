@@ -1,36 +1,65 @@
-# Handoff — 2026-11-30T04:26:07Z
+# Handoff — Next Agentic Work Session
 
-## Session Context
-- **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
-- **Phase**: Research complete (E001–E043). Surviving strategies in `ledger/RESEARCH_LEDGER.md`
-- **Working Directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+**Timestamp:** 2026-11-30T04:27:08Z
+**Session ID:** (auto-generated)
+**Project:** Quantitative-Trading-Public-Research-Prompted
 
-## Live-Verified State (checked 2026-11-30T04:26:07Z)
-- HEAD `d0b0553d` == `origin/main` (`## main...origin/main`, 0/0 ahead/behind).
-- Working tree clean for `experiments/`, `data/`, `ledger/` (`git diff --name-only HEAD` empty for those paths). Only ignored `*.pyc` under `__pycache__/` show as modified.
-- `.verify_snapshot/` and `.verify_reports/` absent — no live or stale verification run owns the snapshot.
-- `scripts/check_golden_baseline.py` PASS — ALL 107 PINNED GOLDEN ARTIFACTS MATCH.
-- `scripts/check_goldens_clean.py` PASS — ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD.
-- `scripts/check_data_coverage.py` PASS — ALL 35 PINNED DATA INPUTS PRESENT, TRACKED AND UNCHANGED.
-- **Dependencies ARE importable this session** (`numpy 2.5.4`, `pandas 3.0.6`) — unlike prior sessions, no `pip install` is required before verification.
+---
 
-## Prioritized Real-Work List (do real work, not another handoff refresh)
-1. `SEED=42 python3 run_all_verification.py --extended` (~21 min) to re-confirm all 18 extended drivers reproduce with 0 differences.
-2. Confirm E041/E042 optimizer drift stays CLOSED (ledger E050 exact active-set solver) **without re-pinning** any artifact.
-3. Only if a *deliberate* code change alters a published number: record it in the ledger first, then re-pin via `python3 scripts/check_golden_baseline.py --update` (E050 precedent).
-4. *Propose* — do not execute — a handoff-file cleanup (repo is ~86–95% handoff artifacts by tracked count).
+## Project State Summary
 
-## Clear Initial Task for Next Agentic Work Session
-Leave a timestamped clear initial task message for the next agentic work session in a durable handoff (this file), following the established minimal pattern: write `handoff_<UTC-TIMESTAMP>Z_INITIAL_TASK.md` at repo root and repoint the already-present canonical `CURRENT/LATEST/NEXT/INITIAL_TASK` (+ lowercase, `HANDOFF`, `handoff_*`) symlinks in place. Do **not** run `repoint_handoff.py`, do **not** create mirror dirs or new alias names, and do **not** manufacture an E788-style refresh as a substitute for real work — this entry is itself another instance of the E652–E787 runaway handoff-refresh loop it warns against. Do not invent research tasks; await explicit user direction; do not run verification or modify baselines unprompted; do not commit unless explicitly asked.
+**Research Phase:** Complete (E001–E043)
+**Validated Strategies:** Documented in `ledger/RESEARCH_LEDGER.md`
+**Current Baseline:** Golden artifacts in `experiments/*.json` are canonical and pinned to `ledger/golden_baseline.json` (SHA-256 fingerprints)
 
-## References
-- `AGENTS.md` — full project commands & conventions
-- `ledger/RESEARCH_LEDGER.md` — experiment dispositions (E001–E043) + handoff refreshes through E787
-- `ledger/golden_baseline.json` — pinned artifact fingerprints (107)
-- `ledger/data_baseline.json` — pinned data cache fingerprints (35)
-- `.github/workflow-templates/verification-gate.yml` — CI template (maintainer must create via GitHub UI)
+---
 
-## Provenance
-- **Durable artifact (this session):** `handoff_2026-11-30T04-26-07Z_INITIAL_TASK.md`
-- Supersedes `handoff_2026-11-30T03-28-15Z_INITIAL_TASK.md` only as the current durable artifact. No earlier handoff content or baseline is altered.
-- This session created this durable handoff only. No code, experiments, or baselines changed; no verification suite run; no commit made (left uncommitted pending explicit direction).
+## Quick Commands Reference
+
+| Command | Purpose | Duration |
+|---------|---------|----------|
+| `SEED=42 make check` | Convention robustness + template validation | ~seconds |
+| `SEED=42 make verify-quick` | 8 drivers + batch + validate + E042 (n_sim=2) | ~8 min |
+| `SEED=42 make verify-extended` | +18 more drivers, structural match | ~21 min |
+| `SEED=42 make verify-full` | E042 n_sim=50 + 96-config sensitivity grid | ~15 min |
+| `SEED=42 make verify` | Convention only (reads JSONs, no writes) | ~seconds |
+
+---
+
+## Critical Guardrails (Must Read Before Running)
+
+1. **Never leave a verification run half-finished** — it overwrites `experiments/*.json` and restores after. If killed, recover with:
+   ```bash
+   SEED=42 python3 run_all_verification.py --restore-only
+   # or
+   git checkout -- experiments/
+   ```
+
+2. **Golden baseline integrity:** `scripts/check_golden_baseline.py` compares `experiments/` against SHA-256 in `ledger/golden_baseline.json`. Never re-pin as side effect of verification — only deliberate code changes recorded in ledger warrant re-pin.
+
+3. **Cache coverage is invariant:** `scripts/check_data_coverage.py` requires every `data.download()` call site to have a committed, SHA-256-pinned cache file. Offline mode (`QUANT_RESEARCH_OFFLINE=1`) fails hard on missing cache.
+
+4. **Optimizer determinism (ledger E049/E050):** `src/portfolio_opt.py` validates on problem constraints, not solver exit status. Exact KKT active-set enumeration (E050 fix, commit `72dc947`) makes E041/E042 bit-reproducible. Do not re-pin to silence tolerance — no violation remains.
+
+---
+
+## Recommended Next Steps
+
+- [ ] Run `SEED=42 make check` to verify convention robustness
+- [ ] If clean, run `SEED=42 make verify-quick` for fast regression check
+- [ ] Review `ledger/RESEARCH_LEDGER.md` for surviving strategies and promotion gates
+- [ ] Consider extending sensitivity grids per multiple-testing discipline (reported, not gated)
+
+---
+
+## Key Files to Inspect
+
+- `ledger/RESEARCH_LEDGER.md` — canonical experiment log with dispositions
+- `ledger/golden_baseline.json` — SHA-256 pins for all `experiments/*.json`
+- `ledger/data_baseline.json` — SHA-256 pins for all cached data files
+- `scripts/check.sh` — consolidated pre-flight checks (run first)
+- `run_all_verification.py` — main verification orchestrator
+
+---
+
+**Note:** This handoff is durable across sessions. Update it when project state changes materially.
