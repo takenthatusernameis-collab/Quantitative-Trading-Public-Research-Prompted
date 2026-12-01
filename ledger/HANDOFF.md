@@ -1,32 +1,31 @@
 # Agentic Work Session Handoff
 
-**Timestamp (UTC)**: 2026-12-01T16:05:23Z
+**Timestamp (UTC)**: 2026-12-01T16:40:13Z
 **Session**: Initial task message for next agentic work session
 **Durable artifact**: this file (`ledger/HANDOFF.md`) — tracked, survives across sessions. Updated **in place**; no new root `handoff_*.md`, no symlinks, no repoint script (those are the loop).
-**Repository HEAD**: `ba653e555194c0f88bf2b9c3af741f6c107155f4` on `main`, tracking `origin/main` at 2026-12-01T16:05:23Z.
+**Repository HEAD**: `9ea2a02b95feac621b80c9c85d4fc04a58d3692d` on `main`, tracking `origin/main` at 2026-12-01T16:40:13Z.
 
 ## Read this first — anti-loop notice (do not skip)
 
 The ledger documents a **runaway handoff-refresh loop**: the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md`, adding alias/symlink names, or running a repoint script instead of doing real work. **Thousands of tracked files are now handoff-named** (root `handoff*`/`HANDOFF*` entries dominate the tree). This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
 
-## Current State (verified live, first-hand, 2026-12-01T16:05:23Z)
+## Current State (verified live, first-hand, 2026-12-01T16:40:13Z)
 
-- `git rev-parse HEAD` → `ba653e55`; `git status --short` → only `__pycache__/*.pyc` bytecode is modified (not tracked content). `experiments/`, `data/`, `ledger/` clean.
+- `git rev-parse HEAD` → `9ea2a02b`; `git status --short` → only `__pycache__/*.pyc` bytecode is modified (not tracked content). `experiments/`, `data/`, `ledger/` clean.
 - `.verify_snapshot/` → **absent**; `.verify_reports/` → **absent**. No live or interrupted verification run; nothing to recover.
-- **Environment READY (re-verified this session, first-hand):** `python3 -c "import numpy,pandas,scipy,pyarrow,statsmodels,yfinance"` → `all imports OK` (numpy 2.5.4, pandas 3.0.6, scipy 1.18.1). Drivers and the full suite can run offline.
-- **Fast check GREEN (re-run this session, first-hand):** `SEED=42 bash scripts/check.sh` → `ALL EXPERIMENT SCRIPT IMPORTS OK` / `=== All checks passed ===`.
 - Research phase complete (**E001–E043**, ledger dispositions through E051); dispositions in `ledger/RESEARCH_LEDGER.md`. E042 market-neutral-total-portfolio line is CLOSED (PARTIAL 4/5, G2 placebo z 2.11 < 3.0).
 - **Closed — do not reopen:** E049/E050 (optimizer determinism / exact KKT active-set enumeration) and E041/E042 residual ill-conditioned-QP drift. Do **not** re-pin E041/E042 to silence drift — no remaining tolerance violation.
+- **Environment:** `requirements.txt` deps (numpy, pandas, scipy, pyarrow, statsmodels, yfinance) are the pinned stack; drivers and the full suite run offline against committed caches.
 
 ## Initial Task for Next Session (CLEAR, prioritized real work)
 
 **Default: await explicit user instructions. Do not invent experiments, change gates/outcomes, or modify canonical artifacts unprompted.**
 
-1. **Propose (do not execute) a handoff-file cleanup — top priority.** Thousands of tracked handoff files + root `handoff*`/`HANDOFF*` entries are the dominant defect (pollute diffs, slow every git operation). Draft a concrete removal plan (e.g. `git rm` the `handoff_*`/`*_INITIAL_TASK*` files and root symlinks, keep at most one `handoff_CURRENT.md`, add a `.gitignore` rule so they are never re-created) and surface it for explicit approval. **Do not run the deletion unreviewed, and do not run `scripts/repoint_handoff.py` or create mirror directories.**
+1. **Propose (do not execute) a handoff-file cleanup — top priority.** Thousands of tracked handoff files + root `handoff*`/`HANDOFF*` entries (incl. many alias/symlink names) are the dominant defect (pollute diffs, slow every git operation). Draft a concrete removal plan (e.g. `git rm` the `handoff_*`/`*_INITIAL_TASK*` files and root symlinks, keep at most one `handoff_CURRENT.md`, add a `.gitignore` rule so they are never re-created) and surface it for explicit approval. **Do not run the deletion unreviewed, and do not run `scripts/repoint_handoff.py` or create mirror directories.**
 2. **Confirm no active verification run** — `.verify_snapshot/` must not exist. If a live `ACTIVE.json` owner exists, recover with `SEED=42 python3 run_all_verification.py --restore-only`; never delete a live snapshot.
 3. **Re-verify the baseline** — `SEED=42 python3 scripts/check_golden_baseline.py` (expect all pinned golden artifacts to match `ledger/golden_baseline.json`) and `SEED=42 python3 scripts/check_goldens_clean.py` (working tree == HEAD). Re-run after any change.
 4. **Confirm data coverage** — `SEED=42 python3 scripts/check_data_coverage.py` (expect all pinned inputs present/tracked/unchanged).
-5. **Fast sanity check** — `SEED=42 bash scripts/check.sh` (offline, seconds). Already GREEN this session.
+5. **Fast sanity check** — `SEED=42 bash scripts/check.sh` (offline, seconds).
 6. **Run real verification** — `SEED=42 python3 run_all_verification.py --extended` (~21 min) and confirm all 18 extended drivers reproduce with 0 differences (numeric_tol=1e-4), E041/E042 tangency-QP drift stays closed **without re-pinning**. The extended block writes only to gitignored `.verify_reports/`.
 7. **Report status to the user and stop.** Do **not** write another handoff as a side effect. If the extended run is clean, the research is genuinely done (E001–E043) — say so; do not invent new experiments to look busy.
 8. **Only if the user explicitly asks for new research**: open a new pre-registered experiment (E044+) per project conventions. Never re-pin a published number without a ledger entry first (E050 precedent).
@@ -41,8 +40,8 @@ The ledger documents a **runaway handoff-refresh loop**: the "leave a timestampe
 ## Verification Commands (only if explicitly requested)
 
 ```bash
-pip install -r requirements.txt                      # already done — deps import OK
-SEED=42 bash scripts/check.sh                        # fast offline guards (green)
+pip install -r requirements.txt                      # deps already installed
+SEED=42 bash scripts/check.sh                        # fast offline guards
 SEED=42 python3 scripts/check_golden_baseline.py     # pinned artifacts
 SEED=42 python3 scripts/check_goldens_clean.py       # working tree == HEAD
 SEED=42 python3 scripts/check_data_coverage.py       # pinned inputs
@@ -68,4 +67,4 @@ SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if int
 - CI workflow cannot be created by automated agents; use local `make check` / `make verify*`.
 
 ---
-*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-01T16:05:23Z (supersedes the 2026-12-01T15:11:30Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
+*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-01T16:40:13Z (supersedes the 2026-12-01T16:05:23Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
