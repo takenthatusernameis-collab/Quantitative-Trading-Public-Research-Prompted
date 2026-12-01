@@ -1,8 +1,10 @@
-# Agentic Work Session Handoff
+# Agentic Work Session Handoff (Current)
 
-**Timestamp**: 2026-11-30T23:30:05Z
+**Timestamp**: 2026-12-01T00:38:33Z
 **Project**: Quantitative-Trading-Public-Research-Prompted
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+
+**Latest detailed handoff**: `.handoff/2026-12-01T00-38-33Z_INITIAL_TASK.md`
 
 ## Project Status
 
@@ -28,14 +30,11 @@ SEED=42 python3 run_all_verification.py --full
 ## Critical Notes
 
 1. **Baseline Integrity**: `experiments/*.json` are canonical artifacts. Verification overwrites and restores them. Never leave a verification run half-finished.
-
 2. **Recovery**: If interrupted, use `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
-
 3. **Golden Baseline**: Compare with `ledger/golden_baseline.json` SHA-256 fingerprints before committing any changes to `experiments/`
-
 4. **Data Coverage**: All data inputs must be pinned in `ledger/data_baseline.json` (enforced by `scripts/check_data_coverage.py`)
-
 5. **Reproducibility**: Always use `SEED=42`. Close-to-close is v1.2.3 primary convention.
+6. **No uncommitted verification output**: do not commit driver output in place of goldens.
 
 ## Current State
 
