@@ -1,45 +1,36 @@
-# Agentic Work Session Handoff
+# Durable Handoff — Initial Task Message
 
-**Timestamp**: 2026-12-01T01:33:51Z
-**Project**: Quantitative-Trading-Public-Research-Prompted
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Created:** 2026-12-01T02:26:40Z
+**Workspace:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Branch/HEAD:** (not inspected)
 
-## Project Status
+## Purpose
+This is the initial handoff message for the next agentic work session. No specific task was assigned beyond leaving this durable, timestamped marker.
 
-Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
+## Repo context (quantitative-strategy research)
+- Research phase complete (E001–E043); validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
+- Canonical artifacts: `experiments/*.json` (committed goldens). Verification re-runs drivers and restores them afterwards — never leave a verification run half-finished.
+- Seed: `SEED=42`.
 
-## Quick Commands Reference
-
+## Common commands
 ```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
-SEED=42 bash scripts/check.sh
-#   or
-make check
+# Convention-robustness check (~seconds, offline)
+SEED=42 bash scripts/check.sh   # or: make check
 
-# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
-SEED=42 python3 run_all_verification.py
-#   or
-make verify-quick
+# Quick verification (~8 min)
+SEED=42 python3 run_all_verification.py   # or: make verify-quick
 
-# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
-SEED=42 python3 run_all_verification.py --extended
-#   or
-make verify-extended
-
-# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
-SEED=42 python3 run_all_verification.py --full
-#   or
-make verify-full
+# Individual driver example
+SEED=42 python3 experiments/run_e025.py
 ```
 
-## Key Notes for Next Session
+## Verification guards (read before touching `experiments/`)
+- `scripts/check_goldens_clean.py` fails when a tracked artifact under `experiments/` differs from HEAD or a stale snapshot is pending.
+- `scripts/check_golden_baseline.py` compares `experiments/` against SHA-256 fingerprints pinned in `ledger/golden_baseline.json`. Re-pin only via `--update` after a deliberate code change recorded in the ledger.
+- `scripts/check_data_coverage.py` requires every `data.download()` cache file to exist, be git-tracked, and match `ledger/data_baseline.json`. Runs offline (`QUANT_RESEARCH_OFFLINE=1`).
 
-- **Golden artifacts**: `experiments/*.json` are canonical baselines. Verification overwrites and restores them — never leave a verification run half-finished.
-- **Recovery**: `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
-- **Seed**: Always use `SEED=42` for reproducibility
-- **Data**: Cached parquet in `data/` (gitignored except pinned vintages). Cache coverage is enforced invariant.
-- **Optimizer**: Uses exact KKT active-set enumeration (E050 fix) for bit-reproducibility across environments.
+## Recovery
+If a verification run was interrupted: `SEED=42 python3 run_all_verification.py --restore-only` (or `git checkout -- experiments/`).
 
-## Current State
-
-No active verification run detected. Repository is at clean baseline ready for next task.
+## Next steps
+No pending task. When a real task arrives, inspect `AGENTS.md`, run `python3 -m py_compile` on changed files, and do not commit unless explicitly asked.
