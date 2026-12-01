@@ -1,15 +1,15 @@
 # INITIAL TASK — Durable Handoff for Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-01T00-23-41Z
+**Timestamp (UTC):** 2026-12-01T04-33-29Z
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
-**Branch/HEAD:** `main` — `4511b416495bad31a0b3033d72350ade188919e4`
+**Branch/HEAD:** `main` — `b6ee04f6dcf4e9f412c5b4c3b7ff78c23f066738`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 
 ## Read this first — the loop warning (do not skip)
 
 This repository has a long history of `*INITIAL_TASK.md` handoff refreshes. Writing another handoff is **not** the deliverable and must **not** substitute for real work. The next session should **NOT** manufacture another refresh unless explicitly asked. Do the real work below (only if the user asks), then stop.
 
-## Current State (verified live, first-hand, 2026-12-01T00-23-41Z)
+## Current State (verified live, first-hand, 2026-12-01T04-33-29Z)
 
 - `git status --short` → only `src/__pycache__/cache_keys.cpython-312.pyc` (ignored bytecode) modified; `experiments/`, `data/`, `ledger/` are **clean**.
 - `main` HEAD = `4511b416`.
