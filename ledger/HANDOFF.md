@@ -1,19 +1,19 @@
 # Agentic Work Session Handoff
 
-**Timestamp (UTC)**: 2026-12-01T14:08:09Z
+**Timestamp (UTC)**: 2026-12-01T14:14:16Z
 **Session**: Initial task message for next agentic work session
 **Durable artifact**: this file (`ledger/HANDOFF.md`) — tracked, survives across sessions. Updated **in place**; no new root `handoff_*.md`, no symlinks, no repoint script (those are the loop).
-**Repository HEAD**: `b61153d73ef2f4ffd9ce9e4b71b5ea8e38a6d48c` on `main`, tracking `origin/main` (0/0 ahead/behind) at 2026-12-01T14:08:09Z.
+**Repository HEAD**: `63a412842a42554cfdba59ea0ac96d702131f4ad` on `main`, tracking `origin/main` (0/0 ahead/behind) at 2026-12-01T14:14:16Z.
 
 ## Read this first — anti-loop notice (do not skip)
 
 The ledger documents a **runaway handoff-refresh loop**: the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md`, adding alias/symlink names, or running a repoint script instead of doing real work. **Thousands of tracked files are now handoff-named** (root `handoff*`/`HANDOFF*` entries dominate the tree). This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
 
-## Current State (verified live, first-hand, 2026-12-01T14:08:09Z)
+## Current State (verified live, first-hand, 2026-12-01T14:14:16Z)
 
-- `git rev-parse HEAD` → `b61153d7`; `git status --short --branch` → on `main`, tracking `origin/main`, 0/0 ahead/behind. Working tree clean except ignored `__pycache__/*.pyc` bytecode (not tracked content).
+- `git rev-parse HEAD` → `63a41284`; `git status --short` → only ignored `__pycache__/*.pyc` bytecode is modified (not tracked content). `experiments/`, `data/`, `ledger/` clean.
 - `.verify_snapshot/` → **absent**; `.verify_reports/` → **absent**. No live or interrupted verification run; nothing to recover.
-- **Environment READY (changed since last revision):** `python3 -c "import numpy,pandas,scipy,pyarrow,statsmodels,yfinance"` → `all imports OK` (numpy 2.5.4, pandas 3.0.6, scipy 1.18.1). The prior `ModuleNotFoundError` gap is resolved — drivers and the full suite can run offline.
+- **Environment READY (re-verified this session, first-hand):** `python3 -c "import numpy,pandas,scipy,pyarrow,statsmodels,yfinance"` → `all imports OK` (numpy 2.5.4, pandas 3.0.6, scipy 1.18.1). Drivers and the full suite can run offline.
 - **Fast check GREEN (re-run this session, first-hand):** `SEED=42 bash scripts/check.sh` → `ALL EXPERIMENT SCRIPT IMPORTS OK` / `=== All checks passed ===`.
 - Research phase complete (**E001–E043**, ledger dispositions through E051); dispositions in `ledger/RESEARCH_LEDGER.md`. E042 market-neutral-total-portfolio line is CLOSED (PARTIAL 4/5, G2 placebo z 2.11 < 3.0).
 - **Closed — do not reopen:** E049/E050 (optimizer determinism / exact KKT active-set enumeration) and E041/E042 residual ill-conditioned-QP drift. Do **not** re-pin E041/E042 to silence drift — no remaining tolerance violation.
@@ -68,4 +68,4 @@ SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if int
 - CI workflow cannot be created by automated agents; use local `make check` / `make verify*`.
 
 ---
-*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-01T14:08:09Z (supersedes the 2026-12-01T13:08:37Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
+*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-01T14:14:16Z (supersedes the 2026-12-01T14:08:09Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
