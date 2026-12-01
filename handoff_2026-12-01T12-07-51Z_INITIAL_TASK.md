@@ -1,45 +1,64 @@
-# Agentic Work Session Handoff
+# INITIAL TASK — Durable Handoff for Next Agentic Work Session
 
-**Timestamp**: 2026-12-01T12:07:51Z
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Workspace Root**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Timestamp (UTC):** 2026-12-01T14-05-59Z
+**Repository:** `Quantitative-Trading-Public-Research-Prompted`
+**Branch/HEAD:** `main` — `ec8cb88282197b1d75db2626ab8217cf9eaed040`
+**Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 
-## Project Context
+## Loop warning (do not skip)
 
-Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043).** Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
+Prior sessions repeatedly answered "leave a timestamped handoff" by writing
+another handoff instead of doing work. This file is **not** the deliverable.
+The next session must **not** manufacture another refresh — do real work, then
+stop. Do not re-pin goldens or modify canonical artifacts unprompted.
 
-## Quick Start Commands
+## Current State (verified live, first-hand, 2026-12-01T14-05-59Z)
 
-```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
-SEED=42 bash scripts/check.sh
-#   or
-make check
+- `git status --short` → only `__pycache__/*.pyc` bytecode noise; no
+  tracked source/artifact/ledger changes.
+- `main` HEAD `ec8cb882` (checkpoint commit over `81691a01`).
+- `.verify_snapshot/` and `.verify_reports/` → absent (no interrupted/live
+  run; nothing to recover).
+- Research phase complete (E001–E043); dispositions in
+  `ledger/RESEARCH_LEDGER.md`. Closed: E049/E050 optimizer determinism and
+  E041/E042 ill-conditioned-QP residual drift. Do not re-pin E041/E042.
+- Dependencies installed (numpy 2.5.4, pandas 3.0.6, scipy 1.18.1,
+  pyarrow 26.0.0, statsmodels 0.15.0, yfinance 1.7.0). Fast check
+  `SEED=42 bash scripts/check.sh` → `ALL VERIFICATIONS PASSED`.
 
-# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
-SEED=42 python3 run_all_verification.py
-#   or
-make verify-quick
+## Initial Task for Next Session (CLEAR, prioritized real work)
 
-# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
-SEED=42 python3 run_all_verification.py --extended
-#   or
-make verify-extended
+**Default: await explicit user instructions. Do not invent experiments,
+change gates/outcomes, or modify canonical artifacts unprompted.**
 
-# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
-SEED=42 python3 run_all_verification.py --full
-#   or
-make verify-full
-```
+Outstanding verified work:
 
-## Key Integrity Notes
+1. Confirm no active verification run (`.verify_snapshot/` absent); if a
+   live `ACTIVE.json` owner exists, recover with
+   `SEED=42 python3 run_all_verification.py --restore-only`.
+2. Run extended reproduction:
+   `SEED=42 python3 run_all_verification.py --extended` (≈21 min) and
+   confirm all 18 extended drivers reproduce with 0 differences
+   (numeric_tol=1e-4).
+3. Report status to the user and stop. Do **not** write another handoff as a
+   side effect.
 
-- `experiments/*.json` are canonical research artifacts
-- Verification suite overwrites them during re-run and restores afterward
-- **Never leave a verification run half-finished** - use `--restore-only` to recover
-- Golden baseline pinned in `ledger/golden_baseline.json` - never re-pin without ledger entry
-- Data cache coverage enforced via `scripts/check_data_coverage.py`
+## Guardrails (from AGENTS.md + ledger)
 
-## Next Session Starting Point
+- `experiments/*.json` are committed goldens; never commit verification
+  output or leave a run half-finished. Recover with `--restore-only`.
+- Always `SEED=42`. Close-to-close is v1.2.3 primary convention.
+- Optimizer: validate on problem constraints, not solver exit status
+  (`tests/test_portfolio_opt.py`, ledger E049/E050).
+- Do not re-pin `ledger/golden_baseline.json` / `ledger/data_baseline.json`,
+  run `check_golden_baseline.py --update`, overwrite goldens, create
+  `.github/workflows/` CI gates, or commit — unless explicitly asked.
 
-Run `SEED=42 bash scripts/check.sh` to verify environment integrity before proceeding with any experiments or verification tasks.
+## Handoff Provenance
+
+- **Supersedes:** `handoff_2026-12-01T14-05-17Z_INITIAL_TASK.md`.
+- **Durable copy:** this timestamped file in the repo root. Concurrent agent
+  sessions may repoint `handoff_CURRENT.md` / `handoff_LATEST.md`; this
+  timestamped file is the durable record.
+- This session recorded state only — no ledger, artifact, golden, or commit
+  changes.
