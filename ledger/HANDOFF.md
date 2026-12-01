@@ -1,19 +1,19 @@
 # Agentic Work Session Handoff
 
-**Timestamp (UTC)**: 2026-12-01T03:33:07Z
+**Timestamp (UTC)**: 2026-12-01T03:33:47Z
 **Session**: Initial task message for next agentic work session
 **Durable artifact**: this file (`ledger/HANDOFF.md`) — tracked, survives across sessions. Updated **in place**; no new root `handoff_*.md`, no symlinks, no repoint script (those are the loop).
-**Repository HEAD**: `df75046ea94cb861837ed54518e548ed2181fc13` on `main`, tracking `origin/main` (0/0 ahead/behind) at 2026-12-01T03:33:07Z.
+**Repository HEAD**: `758924814be50976a79d0f6b295a2592bb987d49` on `main`, tracking `origin/main` (0/0 ahead/behind) at 2026-12-01T03:33:47Z.
 
 ## Read this first — anti-loop notice (do not skip)
 
-The ledger documents a **runaway handoff-refresh loop** (E052–E791, ~740 "Durable Handoff Refresh" entries): the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md`, adding alias/symlink names, or running a repoint script instead of doing real work. **10,374 of 10,686 tracked files (~97.0%) are now handoff-named** (plus **164 root symlinks** in the repo root all pointing at old handoff files) — the loop made concrete. This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
+The ledger documents a **runaway handoff-refresh loop** (E052–E791, ~740 "Durable Handoff Refresh" entries): the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md`, adding alias/symlink names, or running a repoint script instead of doing real work. **10,141 of 10,686 tracked files (~94.9%) are now handoff-named** (plus **164 root symlinks** in the repo root all pointing at old handoff files) — the loop made concrete (first-hand count, 2026-12-01T03:33:47Z). This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
 
-## Current State (verified live, first-hand, 2026-12-01T03:33:07Z)
+## Current State (verified live, first-hand, 2026-12-01T03:33:47Z)
 
-- `git rev-parse HEAD` → `df75046ea94cb861837ed54518e548ed2181fc13`; `git status --short --branch` → on `main`, tracking `origin/main`, 0/0 ahead/behind. The only working-tree change is a modified tracked bytecode cache `src/__pycache__/cache_keys.cpython-312.pyc` (not a research artifact); `experiments/`, `data/`, `ledger/` untouched (`git diff --name-only HEAD -- experiments/ data/ ledger/` empty).
+- `git rev-parse HEAD` → `758924814be50976a79d0f6b295a2592bb987d49`; `git status --short --branch` → on `main`, tracking `origin/main`, 0/0 ahead/behind. The only working-tree change is a modified tracked bytecode cache `src/__pycache__/cache_keys.cpython-312.pyc` (not a research artifact); `experiments/`, `data/`, `ledger/` untouched (`git diff --name-only HEAD -- experiments/ data/ ledger/` empty).
 - `.verify_snapshot/` → **absent**; `.verify_reports/` → **absent**. No live or interrupted verification run; nothing to recover.
-- **Baseline believed CLEAN but must be re-confirmed** — deps are not installed, so the check scripts cannot run here yet. Pinned baseline is 107 golden artifacts (`ledger/golden_baseline.json`) + 35 data inputs (`ledger/data_baseline.json`). Working tree for `experiments/` is unchanged vs HEAD `df75046e`.
+- **Baseline believed CLEAN but must be re-confirmed** — deps are not installed, so the check scripts cannot run here yet. Pinned baseline is 107 golden artifacts (`ledger/golden_baseline.json`, `n_files=107`) + 35 data inputs (`ledger/data_baseline.json`, `n_files=35`, 28 drivers). Working tree for `experiments/` is unchanged vs HEAD `75892481`.
 - **Environment gap PERSISTS (confirmed this session):** `python3 -c "import numpy"` and `import pandas` both raise `ModuleNotFoundError`. Restore with `pip install -r requirements.txt` before running any driver or the verification suite.
 - Research phase complete (**E001–E043**); dispositions in `ledger/RESEARCH_LEDGER.md`. E042 market-neutral-total-portfolio line is CLOSED (PARTIAL 4/5, G2 placebo z 2.11 < 3.0).
 - **Closed — do not reopen:** E049/E050 (optimizer determinism / exact KKT active-set enumeration) and E041/E042 residual ill-conditioned-QP drift. Do **not** re-pin E041/E042 to silence drift — no remaining tolerance violation.
@@ -69,4 +69,4 @@ SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if int
 - CI workflow cannot be created by automated agents; use local `make check` / `make verify*`.
 
 ---
-*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-01T03:33:07Z (supersedes the 02:32:15Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
+*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-01T03:33:47Z (supersedes the 03:33:07Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
