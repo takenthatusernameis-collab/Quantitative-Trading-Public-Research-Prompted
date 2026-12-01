@@ -1,45 +1,45 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-12-01T12:04:51Z
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Workspace Root**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Created:** 2026-12-01T13:02:31Z
+**Repo:** Quantitative-Trading-Public-Research-Prompted
+**Working directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Project Context
+## Current state
 
-Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043).** Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
+- Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
+- Git repo is clean (no uncommitted changes observed at handoff time — verify with `git status`).
+- No active task scope assigned to the next session; nothing blocked.
 
-## Quick Start Commands
+## Immediate next task
+
+Run the convention-robustness check + template validation (fast, offline):
 
 ```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
-#   or
+# or
 make check
-
-# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
-SEED=42 python3 run_all_verification.py
-#   or
-make verify-quick
-
-# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
-SEED=42 python3 run_all_verification.py --extended
-#   or
-make verify-extended
-
-# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
-SEED=42 python3 run_all_verification.py --full
-#   or
-make verify-full
 ```
 
-## Key Integrity Notes
+If green, proceed to quick full verification:
 
-- `experiments/*.json` are canonical research artifacts
-- Verification suite overwrites them during re-run and restores afterward
-- **Never leave a verification run half-finished** - use `--restore-only` to recover
-- Golden baseline pinned in `ledger/golden_baseline.json` - never re-pin without ledger entry
-- Data cache coverage enforced via `scripts/check_data_coverage.py`
+```bash
+SEED=42 python3 run_all_verification.py
+# or
+make verify-quick
+```
 
-## Next Session Starting Point
+## Key conventions to follow (from AGENTS.md)
 
-Run `SEED=42 bash scripts/check.sh` to verify environment integrity before proceeding with any experiments or verification tasks.
+- `experiments/*.json` are canonical research artifacts — the verification suite overwrites them while re-running drivers and restores them afterwards. Never commit driver output; restore before committing (`run_all_verification.py --restore-only` or `git checkout -- experiments/`).
+- Always use `SEED=42`.
+- Drivers run offline via `QUANT_RESEARCH_OFFLINE=1`; missing cache entries fail hard.
+- No separate linter configured; run `python3 -m py_compile` on changed files.
+- Do NOT add comments to code unless asked.
+- Keep responses concise; no conversational filler.
+
+## Where to find more
+
+- `AGENTS.md` — full project commands, reproducibility rules, baseline integrity.
+- `scripts/check.sh` — convention-robustness check entrypoint.
+- `experiments/*.json` — committed golden artifacts.
+- `ledger/RESEARCH_LEDGER.md` — validated strategies and decisions.
