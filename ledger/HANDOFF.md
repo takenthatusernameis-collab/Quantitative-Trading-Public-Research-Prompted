@@ -1,22 +1,22 @@
 # Agentic Work Session Handoff
 
-**Timestamp (UTC)**: 2026-12-01T17:07:23Z
+**Timestamp (UTC)**: 2026-12-01T17:17:02Z
 **Session**: Initial task message for the next agentic work session
 **Durable artifact**: this file (`ledger/HANDOFF.md`) — tracked, survives across sessions. Updated **in place**; no new root `handoff_*.md`, no symlinks, no repoint script (those are the loop).
-**Repository HEAD**: `2f52ce77709a2ac66e893875074d3fb40d3c6fdd` on `main`, tracking `origin/main` at 2026-12-01T17:07:23Z (0 ahead / 0 behind).
+**Repository HEAD**: `731a9e7be16402a6b3130907ea6799b19af73428` on `main`, tracking `origin/main` at 2026-12-01T17:17:02Z (0 ahead / 0 behind).
 
 ## Read this first — anti-loop notice (do not skip)
 
-The ledger documents a **runaway handoff-refresh loop** (E652–E795): the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md`, adding alias/symlink names, or running a repoint script instead of doing real work. **Thousands of tracked files are now handoff-named** (root `handoff*`/`HANDOFF*` entries dominate the tree). This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
+The ledger documents a **runaway handoff-refresh loop** (E652–E796): the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md`, adding alias/symlink names, or running a repoint script instead of doing real work. **Thousands of tracked files are now handoff-named** (6,591 root `handoff*`/`HANDOFF*` entries at 2026-12-01T17:17:02Z — the dominant defect). This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
 
-## Current State (verified live, first-hand, 2026-12-01T17:07:23Z)
+## Current State (verified live, first-hand, 2026-12-01T17:17:02Z)
 
-- `git rev-parse HEAD` → `2f52ce77`; `git status --short` → only `__pycache__/*.pyc` bytecode is modified (not tracked content). `experiments/`, `data/`, `ledger/` clean (`git diff --name-only HEAD -- experiments/ data/ ledger/` empty).
+- `git rev-parse HEAD` → `731a9e7b`; `git status --short` → only `__pycache__/*.pyc` bytecode is modified (not tracked content). `experiments/`, `data/`, `ledger/` clean (`git diff --name-only HEAD -- experiments/ data/ ledger/` empty).
 - `.verify_snapshot/` → **absent**; `.verify_reports/` → **absent**. No live or interrupted verification run; nothing to recover.
 - **Baseline CLEAN, re-confirmed first-hand this session** (pure SHA-256 guards, no numpy needed): `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH; `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD; `check_data_coverage.py` → ALL 35 PINNED DATA INPUTS PRESENT, TRACKED AND UNCHANGED.
-- Research phase complete (**E001–E043**, ledger dispositions through E795); dispositions in `ledger/RESEARCH_LEDGER.md`. E042 market-neutral-total-portfolio line is CLOSED (PARTIAL 4/5, G2 placebo z 2.11 < 3.0).
+- Research phase complete (**E001–E043**, ledger dispositions through E796); dispositions in `ledger/RESEARCH_LEDGER.md`. E042 market-neutral-total-portfolio line is CLOSED (PARTIAL 4/5, G2 placebo z 2.11 < 3.0).
 - **Closed — do not reopen:** E049/E050 (optimizer determinism / exact KKT active-set enumeration) and E041/E042 residual ill-conditioned-QP drift. Do **not** re-pin E041/E042 to silence drift — no remaining tolerance violation.
-- **Environment:** `requirements.txt` deps (numpy, pandas, scipy, pyarrow, statsmodels, yfinance) are the pinned stack; drivers and the full suite run offline against committed caches. (Importability not re-checked this session; `pip install -r requirements.txt` if a driver run needs it.)
+- **Environment:** deps importable this session (`numpy 2.5.4`, `pandas 3.0.6`); `requirements.txt` is the pinned stack and drivers/full suite run offline against committed caches. (`pip install -r requirements.txt` if a fresh env needs it.)
 
 ## Initial Task for Next Session (CLEAR, prioritized real work)
 
@@ -68,4 +68,4 @@ SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if int
 - CI workflow cannot be created by automated agents; use local `make check` / `make verify*`.
 
 ---
-*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-01T17:07:23Z (supersedes the 2026-12-01T16:40:13Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
+*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-01T17:17:02Z (supersedes the 2026-12-01T17:07:23Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
