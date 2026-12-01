@@ -1,45 +1,34 @@
-# Agentic Work Session Handoff
+# Agentic Handoff — Initial Task
 
-**Created:** 2026-12-01T13:02:31Z
-**Repo:** Quantitative-Trading-Public-Research-Prompted
-**Working directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Created:** 2026-12-01T13:03:01Z
+**Session:** previous agentic work session
+**Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 
-## Current state
+## Open task
 
-- Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
-- Git repo is clean (no uncommitted changes observed at handoff time — verify with `git status`).
-- No active task scope assigned to the next session; nothing blocked.
+None assigned yet. The next agentic work session should:
 
-## Immediate next task
+1. Read `AGENTS.md` (project commands, conventions, verification gates) before running anything.
+2. Pick up the first item from the project's backlog / open issues, or run the convention-robustness check:
+   ```bash
+   SEED=42 bash scripts/check.sh
+   # or
+   make check
+   ```
+3. If running experiment verification, never leave a verification run half-finished. Restore goldens afterward:
+   ```bash
+   SEED=42 python3 run_all_verification.py --restore-only
+   ```
 
-Run the convention-robustness check + template validation (fast, offline):
+## Key constraints
 
-```bash
-SEED=42 bash scripts/check.sh
-# or
-make check
-```
-
-If green, proceed to quick full verification:
-
-```bash
-SEED=42 python3 run_all_verification.py
-# or
-make verify-quick
-```
-
-## Key conventions to follow (from AGENTS.md)
-
-- `experiments/*.json` are canonical research artifacts — the verification suite overwrites them while re-running drivers and restores them afterwards. Never commit driver output; restore before committing (`run_all_verification.py --restore-only` or `git checkout -- experiments/`).
+- Never commit unless explicitly asked.
 - Always use `SEED=42`.
-- Drivers run offline via `QUANT_RESEARCH_OFFLINE=1`; missing cache entries fail hard.
-- No separate linter configured; run `python3 -m py_compile` on changed files.
-- Do NOT add comments to code unless asked.
-- Keep responses concise; no conversational filler.
+- `experiments/*.json` are canonical artifacts; verification overwrites and restores them.
+- `data/` cache inputs are git-tracked and pinned in `ledger/data_baseline.json`; unpinned inputs = live network download (offline mode `QUANT_RESEARCH_OFFLINE=1` fails hard).
+- No separate linter; use `python3 -m py_compile` on changed files.
+- Do not add comments to code unless asked.
 
-## Where to find more
+## Project summary
 
-- `AGENTS.md` — full project commands, reproducibility rules, baseline integrity.
-- `scripts/check.sh` — convention-robustness check entrypoint.
-- `experiments/*.json` — committed golden artifacts.
-- `ledger/RESEARCH_LEDGER.md` — validated strategies and decisions.
+Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043); surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
