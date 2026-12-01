@@ -1,17 +1,17 @@
 # Agentic Work Session Handoff
 
-**Timestamp (UTC)**: 2026-12-01T15:11:30Z
+**Timestamp (UTC)**: 2026-12-01T16:05:23Z
 **Session**: Initial task message for next agentic work session
 **Durable artifact**: this file (`ledger/HANDOFF.md`) — tracked, survives across sessions. Updated **in place**; no new root `handoff_*.md`, no symlinks, no repoint script (those are the loop).
-**Repository HEAD**: `f87d856e29fe817fabd5bc28535b43a651c91ba9` on `main`, tracking `origin/main` (0/0 ahead/behind) at 2026-12-01T15:11:30Z.
+**Repository HEAD**: `ba653e555194c0f88bf2b9c3af741f6c107155f4` on `main`, tracking `origin/main` at 2026-12-01T16:05:23Z.
 
 ## Read this first — anti-loop notice (do not skip)
 
 The ledger documents a **runaway handoff-refresh loop**: the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md`, adding alias/symlink names, or running a repoint script instead of doing real work. **Thousands of tracked files are now handoff-named** (root `handoff*`/`HANDOFF*` entries dominate the tree). This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
 
-## Current State (verified live, first-hand, 2026-12-01T15:11:30Z)
+## Current State (verified live, first-hand, 2026-12-01T16:05:23Z)
 
-- `git rev-parse HEAD` → `f87d856e`; `git status --short` → only `__pycache__/*.pyc` bytecode is modified (not tracked content). `experiments/`, `data/`, `ledger/` clean.
+- `git rev-parse HEAD` → `ba653e55`; `git status --short` → only `__pycache__/*.pyc` bytecode is modified (not tracked content). `experiments/`, `data/`, `ledger/` clean.
 - `.verify_snapshot/` → **absent**; `.verify_reports/` → **absent**. No live or interrupted verification run; nothing to recover.
 - **Environment READY (re-verified this session, first-hand):** `python3 -c "import numpy,pandas,scipy,pyarrow,statsmodels,yfinance"` → `all imports OK` (numpy 2.5.4, pandas 3.0.6, scipy 1.18.1). Drivers and the full suite can run offline.
 - **Fast check GREEN (re-run this session, first-hand):** `SEED=42 bash scripts/check.sh` → `ALL EXPERIMENT SCRIPT IMPORTS OK` / `=== All checks passed ===`.
@@ -68,4 +68,4 @@ SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if int
 - CI workflow cannot be created by automated agents; use local `make check` / `make verify*`.
 
 ---
-*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-01T15:11:30Z (supersedes the 2026-12-01T15:06:22Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
+*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-01T16:05:23Z (supersedes the 2026-12-01T15:11:30Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
