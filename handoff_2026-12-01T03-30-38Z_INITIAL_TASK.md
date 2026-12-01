@@ -1,34 +1,45 @@
-# Agentic Handoff — Initial Task
+# Agentic Work Session Handoff
 
-**Created:** 2026-12-01T13:03:01Z
-**Session:** previous agentic work session
-**Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+**Timestamp:** 2026-12-01T13:12:29Z
+**Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Project:** Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
 
-## Open task
+## Project State
 
-None assigned yet. The next agentic work session should:
+- **Research Phase:** Complete (E001–E043)
+- **Surviving Strategies:** Documented in `ledger/RESEARCH_LEDGER.md`
+- **Verification Suite:** Available via `make verify-quick`, `make verify-extended`, `make verify-full`
 
-1. Read `AGENTS.md` (project commands, conventions, verification gates) before running anything.
-2. Pick up the first item from the project's backlog / open issues, or run the convention-robustness check:
-   ```bash
-   SEED=42 bash scripts/check.sh
-   # or
-   make check
-   ```
-3. If running experiment verification, never leave a verification run half-finished. Restore goldens afterward:
-   ```bash
-   SEED=42 python3 run_all_verification.py --restore-only
-   ```
+## Key Commands for Next Session
 
-## Key constraints
+```bash
+# Fast convention-robustness check + template validation
+SEED=42 bash scripts/check.sh
 
-- Never commit unless explicitly asked.
-- Always use `SEED=42`.
-- `experiments/*.json` are canonical artifacts; verification overwrites and restores them.
-- `data/` cache inputs are git-tracked and pinned in `ledger/data_baseline.json`; unpinned inputs = live network download (offline mode `QUANT_RESEARCH_OFFLINE=1` fails hard).
-- No separate linter; use `python3 -m py_compile` on changed files.
-- Do not add comments to code unless asked.
+# Quick full verification (~8 min)
+SEED=42 python3 run_all_verification.py
 
-## Project summary
+# Extended verification (~21 min)
+SEED=42 python3 run_all_verification.py --extended
 
-Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043); surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
+# Full verification (~15 min)
+SEED=42 python3 run_all_verification.py --full
+
+# Convention robustness only
+SEED=42 python3 verify_convention_robustness.py
+```
+
+## Critical Notes
+
+1. **Golden files** in `experiments/*.json` are canonical artifacts - verification overwrites and restores them
+2. **Never leave verification half-finished** - use `--restore-only` to recover if interrupted
+3. **Data cache** in `data/` (gitignored except pinned vintages 2026-10-12, 2026-10-11)
+4. **E029 fundamentals** pinned in `data/fundamentals/` per `data/fundamentals_vintages.json`
+5. **Optimizer determinicity** validated by `tests/test_portfolio_opt.py` (part of `scripts/check.sh`)
+
+## Next Steps (if continuing)
+
+- Run verification suite to confirm reproducibility
+- Review `ledger/RESEARCH_LEDGER.md` for surviving strategy documentation
+- Check `scripts/check_golden_baseline.py` for baseline integrity
+- Consider CI workflow creation from `.github/workflow-templates/verification-gate.yml`
