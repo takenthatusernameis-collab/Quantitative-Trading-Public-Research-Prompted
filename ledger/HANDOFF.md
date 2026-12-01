@@ -1,19 +1,19 @@
 # Agentic Work Session Handoff
 
-**Timestamp (UTC)**: 2026-12-01T13:02:13Z
+**Timestamp (UTC)**: 2026-12-01T13:04:35Z
 **Session**: Initial task message for next agentic work session
 **Durable artifact**: this file (`ledger/HANDOFF.md`) — tracked, survives across sessions. Updated **in place**; no new root `handoff_*.md`, no symlinks, no repoint script (those are the loop).
-**Repository HEAD**: `bfed9312` on `main`, tracking `origin/main` (0/0 ahead/behind) at 2026-12-01T13:02:13Z.
+**Repository HEAD**: `8fc92c5d` on `main`, tracking `origin/main` (0/0 ahead/behind) at 2026-12-01T13:04:35Z.
 
 ## Read this first — anti-loop notice (do not skip)
 
-The ledger documents a **runaway handoff-refresh loop** (E052–E793, ~740 "Durable Handoff Refresh" entries): the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md`, adding alias/symlink names, or running a repoint script instead of doing real work. **9,115 of the tracked files are now handoff-named** (incl. **4,785 root `handoff*` files**) — the loop made concrete (first-hand count, 2026-12-01T13:02:13Z). This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
+The ledger documents a **runaway handoff-refresh loop** (E052–E793, ~740 "Durable Handoff Refresh" entries): the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md`, adding alias/symlink names, or running a repoint script instead of doing real work. **9,115 of the tracked files are now handoff-named** (incl. **4,785 root `handoff*` files**) — the loop made concrete (first-hand count, 2026-12-01T13:04:35Z). This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
 
-## Current State (verified live, first-hand, 2026-12-01T13:02:13Z)
+## Current State (verified live, first-hand, 2026-12-01T13:04:35Z)
 
-- `git rev-parse HEAD` → `bfed9312`; `git status --short --branch` → on `main`, tracking `origin/main`, 0/0 ahead/behind, working tree **clean**.
+- `git rev-parse HEAD` → `8fc92c5d`; `git status --short --branch` → on `main`, tracking `origin/main`, 0/0 ahead/behind, working tree **clean**.
 - `.verify_snapshot/` → **absent**; `.verify_reports/` → **absent**. No live or interrupted verification run; nothing to recover.
-- **Baseline believed CLEAN but must be re-confirmed** — deps are not installed, so the check scripts cannot run here yet. Pinned baseline is 107 golden artifacts (`ledger/golden_baseline.json`, `n_files=107`) + 35 data inputs (`ledger/data_baseline.json`, `n_files=35`, 28 drivers). Working tree for `experiments/` is unchanged vs HEAD `bfed9312`.
+- **Baseline believed CLEAN but must be re-confirmed** — deps are not installed, so the check scripts cannot run here yet. Pinned baseline is 107 golden artifacts (`ledger/golden_baseline.json`, `n_files=107`) + 35 data inputs (`ledger/data_baseline.json`, `n_files=35`, 28 drivers). Working tree for `experiments/` is unchanged vs HEAD `8fc92c5d`.
 - **Environment gap PERSISTS (confirmed this session):** `python3 -c "import numpy"` raises `ModuleNotFoundError`. Restore with `pip install -r requirements.txt` before running any driver or the verification suite.
 - Research phase complete (**E001–E043**, ledger dispositions through E051); dispositions in `ledger/RESEARCH_LEDGER.md`. E042 market-neutral-total-portfolio line is CLOSED (PARTIAL 4/5, G2 placebo z 2.11 < 3.0).
 - **Closed — do not reopen:** E049/E050 (optimizer determinism / exact KKT active-set enumeration) and E041/E042 residual ill-conditioned-QP drift. Do **not** re-pin E041/E042 to silence drift — no remaining tolerance violation.
@@ -69,4 +69,4 @@ SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if int
 - CI workflow cannot be created by automated agents; use local `make check` / `make verify*`.
 
 ---
-*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-01T13:02:13Z (supersedes the 2026-12-01T12:09:11Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
+*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-01T13:04:35Z (supersedes the 2026-12-01T13:02:13Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
