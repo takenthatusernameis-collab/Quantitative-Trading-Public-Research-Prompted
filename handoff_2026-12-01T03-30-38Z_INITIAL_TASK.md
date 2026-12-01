@@ -1,19 +1,40 @@
-# Agentic Handoff — Initial Task Message
+# Agentic Work Session Handoff
 
-## Timestamp
-2026-12-01T04:32:09Z
+**Timestamp**: 2026-12-01T04:32:48Z
+**Session ID**: Initial handoff created for next agentic work session
 
-## Working Directory
-/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+## Project Context
+Quantitative Trading Research Repository - Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data.
 
-## Task
-Leave a timestamped clear initial task message for the next agentic work session in a durable handoff.
+## Current State
+- Research phase complete (E001–E043)
+- Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`
+- All experiments pre-registered with falsification expectations and promotion gates
 
-## Status
-COMPLETE — This HANDOFF.md file is the durable handoff artifact.
+## Quick Commands for Next Session
+```bash
+# Fast convention-robustness check + template validation (~seconds, offline)
+SEED=42 bash scripts/check.sh
 
-## Notes
-- No code changes were made to the repository.
-- `experiments/*.json` golden files were NOT touched (see AGENTS.md Baseline Integrity).
-- Verification suite not run (no code changes to verify).
-- Repo conventions: Python 3 research repo; run `python3 -m py_compile` on any changed files; `make check` for convention-robustness check.
+# Quick full verification (~8 min)
+SEED=42 python3 run_all_verification.py
+
+# Extended verification (~21 min)
+SEED=42 python3 run_all_verification.py --extended
+
+# Full verification (~15 min)
+SEED=42 python3 run_all_verification.py --full
+```
+
+## Key Files
+- `AGENTS.md` - Project commands & conventions
+- `ledger/RESEARCH_LEDGER.md` - Validated strategies
+- `experiments/*.json` - Canonical research artifacts (golden files)
+- `data/vintages.json` - Pinned data vintage (2026-10-12)
+- `data/fundamentals_vintages.json` - E029 fundamentals snapshot
+
+## Important Notes
+- Always use `SEED=42` for reproducibility
+- Golden files in `experiments/` are committed artifacts - verification overwrites and restores them
+- Never commit verification output - restore with `--restore-only` if interrupted
+- Cache coverage is enforced invariant - missing cache entries fail hard in offline mode
