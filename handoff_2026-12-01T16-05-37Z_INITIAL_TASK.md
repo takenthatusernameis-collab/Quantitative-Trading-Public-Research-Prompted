@@ -1,57 +1,57 @@
 # Agentic Work Session Handoff
 
-**Timestamp:** 2026-12-01T17:12:50Z
-**Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Project:** Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
+**Timestamp**: 2026-12-01T17:16:09Z
+**Project**: Quantitative-Trading-Public-Research-Prompted
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
 ## Project Status
-- Research phase complete (E001–E043)
-- Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`
-- Golden artifacts in `experiments/*.json` are canonical baselines
 
-## Verification Commands (always use SEED=42)
+- **Research Phase**: Complete (E001–E043)
+- **Surviving Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
+- **Verification Suite**: Ready for reproduction/verification
+
+## Key Commands
+
 ```bash
-# Fast convention-robustness check (~seconds)
+# Fast convention-robustness check + template validation
+SEED=42 bash scripts/check.sh
+# or
 make check
 
 # Quick full verification (~8 min)
+SEED=42 python3 run_all_verification.py
+# or
 make verify-quick
 
 # Extended verification (~21 min)
+SEED=42 python3 run_all_verification.py --extended
+# or
 make verify-extended
 
 # Full verification (~15 min)
+SEED=42 python3 run_all_verification.py --full
+# or
 make verify-full
 ```
 
-## Key Conventions
-- **Seed**: Always `SEED=42` for reproducibility
-- **Convention**: Close-to-close primary (v1.2.3), overnight decomposition reported alongside
-- **Data**: Cached parquet in `data/` (gitignored except pinned vintages)
-- **Cache coverage**: Enforced invariant - all downloads must be pinned
-- **Golden files**: `experiments/*.json` are committed artifacts; verification backs up/restores them
-- **Never commit verification output** - restore with `run_all_verification.py --restore-only` if interrupted
+## Reproducibility Requirements
 
-## Recent Context
-- E050 fix (exact KKT active-set enumeration) made E041/E042 bit-reproducible
-- E029 fundamentals pinned in `data/fundamentals/` per `data/fundamentals_vintages.json`
-- E030 16-ETF panel committed and golden re-pinned
-- Optimizer validates on problem constraints, not solver exit status (ledger E049)
+- Always use `SEED=42` (walk-forward + placebo RNG)
+- Data cached in `data/` (gitignored except pinned vintages)
+- Golden files in `experiments/*.json` are canonical artifacts
+- Verification suite backs up goldens before re-running and restores after
 
-## Next Steps for New Session
+## Critical Notes
+
+- Never leave a verification run half-finished (goldens get overwritten)
+- Recovery: `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
+- Do not commit verification output - restore goldens before committing
+- Cache coverage is enforced invariant (ledger E048)
+- Optimizer determinicity fixed via E050 exact active-set enumeration (commit 72dc947)
+
+## Next Session Suggestions
+
 1. Run `make check` to verify baseline integrity
-2. Run `make verify-quick` for standard verification
-3. Check `ledger/RESEARCH_LEDGER.md` for current strategy dispositions
-4. Review any open issues in the ledger (E042 PARTIAL, E041 REJECTED, etc.)
-
-## Important Files
-- `AGENTS.md` - Project commands & conventions
-- `ledger/RESEARCH_LEDGER.md` - Strategy dispositions & decisions
-- `ledger/golden_baseline.json` - SHA-256 pinned artifact fingerprints
-- `ledger/data_baseline.json` - Data cache SHA-256 pins
-- `scripts/check_goldens_clean.py` - Working tree vs HEAD check
-- `scripts/check_golden_baseline.py` - Committed artifacts vs pinned SHA-256
-- `scripts/check_data_coverage.py` - Cache coverage enforcement
-
----
-*This handoff was created automatically at session end. Update as needed.*
+2. Run `make verify-quick` for fast verification
+3. Review `ledger/RESEARCH_LEDGER.md` for surviving strategies
+4. Check for any pending falsification expectations or promotion gates
