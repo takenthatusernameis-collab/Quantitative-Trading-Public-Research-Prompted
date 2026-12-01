@@ -1,51 +1,53 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-11-30T23:29:39Z
-**Project**: Quantitative-Trading-Public-Research-Prompted
+**Timestamp**: 2026-12-01T00:29:44Z
+**Session ID**: Initial handoff created by Kilo
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Project Status
+## Project Context
 
-**Research Phase**: Complete (E001–E043)
-**Surviving Validated Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
+This is a quantitative trading research repository covering 2014–2026 US equities, futures, and macro data. Research phase is complete (E001–E043). Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
 
-## Key Commands for Next Session
+## Key Verification Commands
 
 ```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
+# Fast convention-robustness check (~seconds)
 SEED=42 bash scripts/check.sh
+# or
+make check
 
 # Quick full verification (~8 min)
 SEED=42 python3 run_all_verification.py
+# or
+make verify-quick
 
 # Extended verification (~21 min)
 SEED=42 python3 run_all_verification.py --extended
+# or
+make verify-extended
 
 # Full verification (~15 min)
 SEED=42 python3 run_all_verification.py --full
+# or
+make verify-full
 ```
 
-## Critical Notes
+## Critical Notes for Next Session
 
-1. **Baseline Integrity**: `experiments/*.json` are canonical artifacts. Verification overwrites and restores them. Never leave a verification run half-finished.
+1. **Baseline Integrity**: `experiments/*.json` are canonical artifacts. Verification overwrites them temporarily and restores after. Never leave a verification run half-finished.
+2. **Recovery**: If interrupted, run `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
+3. **Golden Baseline**: `ledger/golden_baseline.json` pins SHA-256 of canonical artifacts. Re-pinning requires deliberate action via `scripts/check_golden_baseline.py --update`
+4. **Data Cache**: Cached parquet in `data/` (gitignored except pinned vintages). Cache coverage enforced by `scripts/check_data_coverage.py`
+5. **Dependencies**: `pip install -r requirements.txt` (numpy, pandas, scipy, pyarrow, statsmodels, yfinance)
 
-2. **Recovery**: If interrupted, use `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
+## Recent Verification Status
 
-3. **Golden Baseline**: Compare with `ledger/golden_baseline.json` SHA-256 fingerprints before committing any changes to `experiments/`
+- `verify-extended`: All 18 extended drivers reproduce with 0 differences (measured 2026-11-23T05:17Z)
+- E041/E042 drift resolved by E050 fix (exact KKT active-set enumeration, commit 72dc947)
+- E029/E030 offline-reproducible since 2026-10-20 (pinned fundamentals/ETF panels)
 
-4. **Data Coverage**: All data inputs must be pinned in `ledger/data_baseline.json` (enforced by `scripts/check_data_coverage.py`)
+## Next Steps (if any)
 
-5. **Reproducibility**: Always use `SEED=42`. Close-to-close is v1.2.3 primary convention.
-
-## Current State
-
-- No active verification run detected
-- All golden artifacts should be at HEAD
-- Ready for next verification or experiment work
-
-## Next Steps (Suggested)
-
-1. Run `SEED=42 bash scripts/check.sh` to verify clean state
-2. Run `SEED=42 python3 run_all_verification.py` for quick verification
-3. Check `ledger/RESEARCH_LEDGER.md` for surviving strategies
-4. Consider new experiment design if research phase continues
+- Review `ledger/RESEARCH_LEDGER.md` for surviving strategy documentation
+- Run `make check` to verify current state before any new work
+- No active experiments pending; research phase complete
