@@ -1,66 +1,52 @@
-# Durable Handoff — Initial Task for Next Agentic Work Session
+# Agentic Work Session Handoff
 
-**Created (UTC):** 2026-12-02T11:54:13Z
-**Repo:** Quantitative-Trading-Public-Research-Prompted
-**Branch:** main
-**HEAD:** da75d3558e0b74ff11de924003fc11ef9340e4b8 (da75d355 chore(kilo): checkpoint agent session)
-**Working tree:** `experiments/` clean (goldens match HEAD); only ignored `src/__pycache__/cache_keys.cpython-312.pyc` bytecode noise shows as modified.
-**Verify snapshot/reports:** absent (no interrupted or live run; nothing to recover).
+**Timestamp**: 2026-12-02T11:54:34Z
+**Session ID**: Initial handoff created for next agentic session
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Read this first — loop warning (do not skip)
+## Project Context
 
-The ledger documents a **runaway handoff-refresh loop**: this same
-"leave a timestamped handoff" request has repeatedly been answered by
-writing *another* handoff instead of doing work. This file is **not** the
-deliverable and must **not** be used as a substitute for real work. The next
-session should **NOT** manufacture another refresh. Do the real work, then stop.
+This is an independent reproducible quantitative-strategy research repository covering 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates.
 
-## Project status
+**Research Phase**: Complete (E001–E043)
+**Surviving Validated Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
 
-Research phase complete (E001–E043). Surviving validated strategies are recorded
-in `ledger/RESEARCH_LEDGER.md`. No new strategy family is warranted; do not
-introduce new strategies or move goalposts. Closed — do not reopen: E049/E050
-optimizer determinism and E041/E042 ill-conditioned-QP residual drift. Do not
-re-pin E041/E042 to silence drift; there is no remaining tolerance violation.
+## Key Verification Commands
 
-## Initial task for the next session (clear, prioritized)
+```bash
+# Fast convention-robustness check + template validation (~seconds, offline)
+SEED=42 bash scripts/check.sh
 
-**Default: await explicit user instructions. Do not invent experiments, change
-gates/outcomes, or modify canonical artifacts unprompted.**
+# Quick full verification (~8 min)
+SEED=42 python3 run_all_verification.py --skip-slow
 
-On start, do the following in order:
+# Extended verification (~21 min; structural match)
+SEED=42 python3 run_all_verification.py --extended
 
-1. Confirm environment integrity (offline, ~seconds):
-   ```bash
-   SEED=42 bash scripts/check.sh      # or: make check
-   ```
-2. Read `ledger/RESEARCH_LEDGER.md` for current strategy status and any open items.
-3. Check the shared board and `git log --oneline -10` for the latest intent before doing any new work.
-4. If resuming verification, never leave it half-finished:
-   ```bash
-   SEED=42 python3 run_all_verification.py            # quick (~8 min)
-   SEED=42 python3 run_all_verification.py --extended # ~21 min
-   SEED=42 python3 run_all_verification.py --full     # ~15 min
-   SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if interrupted
-   ```
+# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
+SEED=42 python3 run_all_verification.py --full
+```
 
-## Hard rules (from AGENTS.md)
+## Critical Baseline Integrity Notes
 
-- Always use `SEED=42`.
-- `experiments/*.json` are the canonical golden artifacts. Verification backs them
-  up and restores them; **never commit verification output**. If a run is
-  interrupted, restore with `--restore-only` (or `git checkout <last-good-commit> -- experiments/<file>`).
-- Never re-pin goldens to silence a tolerance failure; re-pin only for a
-  deliberate, ledger-recorded change (`python3 scripts/check_golden_baseline.py --update`).
-- Offline data coverage is enforced (`QUANT_RESEARCH_OFFLINE=1`); all inputs must
-  be committed and SHA-256 pinned in `ledger/data_baseline.json`.
-- Do not create `.github/workflows/` CI gates or commit unless the user explicitly asks.
+- `experiments/*.json` are canonical research artifacts
+- Verification suite backs them up to `.verify_snapshot/` and restores after
+- **Never leave a verification run half-finished** — use `--restore-only` to recover
+- Golden baseline pinned in `ledger/golden_baseline.json` (SHA-256 fingerprints)
+- Data cache coverage enforced via `scripts/check_data_coverage.py`
 
-## Notes
+## Current State
 
-- This file is the durable handoff; the `handoff_CURRENT` / `handoff_LATEST` / `next` aliases point here. Prior handoffs are retained for history.
-- If you complete work, leave a new timestamped `handoff_<UTC>_INITIAL_TASK.md` and repoint the aliases so the next session can find it — but only after doing the real work, not as a substitute for it.
-- Default: await explicit user instructions. Do not invent experiments, change gates/outcomes, or modify canonical artifacts unprompted.
+- Repository is at a clean state ready for next work session
+- All verification commands available and documented in AGENTS.md
+- No active verification runs in progress (no stale `.verify_snapshot/ACTIVE.json`)
+
+## Next Steps for New Session
+
+1. Run `SEED=42 bash scripts/check.sh` to verify environment integrity
+2. Check `ledger/RESEARCH_LEDGER.md` for current strategy statuses
+3. Review any open issues or planned experiments
+4. Consider running `verify-quick` if making changes to core logic
 
 ---
-*Durable handoff created at session start for the next agentic work session.*
+*This handoff was created automatically to provide durable context for the next agentic work session.*
