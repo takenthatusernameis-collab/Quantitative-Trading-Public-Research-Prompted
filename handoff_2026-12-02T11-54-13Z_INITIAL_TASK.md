@@ -1,60 +1,33 @@
-# Agentic Work Session Handoff
+# Agent Handoff - 2026-12-02T14:59:34Z
 
-**Timestamp**: 2026-12-02T14:52:56Z
-**Session ID**: Initial handoff for next agentic session
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+## Session Context
+- **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
+- **Phase**: Research complete (E001–E043), surviving strategies in `ledger/RESEARCH_LEDGER.md`
+- **Working Directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 
-## Project Context
-
-This is an independent reproducible quantitative-strategy research project on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043)**. Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
-
-## Key Verification Commands
-
+## Key Commands
 ```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
-SEED=42 bash scripts/check.sh
-
-# Quick full verification (~8 min)
+# Quick verification (~8 min)
 SEED=42 python3 run_all_verification.py
-
 # Extended verification (~21 min)
 SEED=42 python3 run_all_verification.py --extended
-
-# Full verification (~15 min)
+# Full verification (~15 min, E042 n_sim=50 + 96-config grid)
 SEED=42 python3 run_all_verification.py --full
+# Convention robustness only
+SEED=42 python3 verify_convention_robustness.py
+# Restore goldens after interrupted run
+SEED=42 python3 run_all_verification.py --restore-only
 ```
 
-## Critical Baseline Integrity Notes
+## Critical Notes
+- **Never leave verification half-finished** — it overwrites `experiments/*.json` and restores after
+- Golden baseline pinned in `ledger/golden_baseline.json` (SHA-256 fingerprints)
+- Data cache coverage enforced via `scripts/check_data_coverage.py` + `ledger/data_baseline.json`
+- Optimizer determinism fixed by E050 (exact KKT active-set enumeration)
+- E029 fundamentals pinned in `data/fundamentals/` per `data/fundamentals_vintages.json`
+- E030 16-ETF panel committed for reproducibility
 
-1. **`experiments/*.json` are canonical research artifacts** - The verification suite overwrites them while re-running drivers and restores them afterwards. A verification run must never be left half-finished.
-
-2. **Backup location**: `.verify_snapshot/` (gitignored) with `ACTIVE.json` marker holding owning PID. A killed run stays recoverable.
-
-3. **Recovery**: `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
-
-4. **Golden baseline**: Pinned in `ledger/golden_baseline.json` - never re-pin as side effect of verification.
-
-5. **Data cache**: Pinned vintages in `data/vintages.json` and `data/fundamentals_vintages.json`. Cache coverage is enforced invariant.
-
-## Current State
-
-- Research phase: **COMPLETE** (E001–E043)
-- Verification suite: **Operational**
-- All golden artifacts: **Committed and pinned**
-- No active verification run in progress
-
-## Next Steps for New Session
-
-1. Run `SEED=42 bash scripts/check.sh` to verify environment integrity
-2. Run `SEED=42 python3 run_all_verification.py` for quick verification
-3. Check `ledger/RESEARCH_LEDGER.md` for surviving validated strategies
-4. Review `AGENTS.md` for full project conventions and commands
-
-## Important Files
-
-- `AGENTS.md` - Project commands & conventions
-- `ledger/RESEARCH_LEDGER.md` - Validated strategies
-- `ledger/golden_baseline.json` - Pinned artifact fingerprints
-- `ledger/data_baseline.json` - Pinned data cache fingerprints
-- `scripts/check.sh` - Fast convention-robustness check
-- `run_all_verification.py` - Main verification suite
+## Next Steps (if any)
+- Run `make check` to verify convention robustness + template validation
+- Run `make verify-quick` for full 8-driver re-execution
+- Check `ledger/RESEARCH_LEDGER.md` for surviving validated strategies
