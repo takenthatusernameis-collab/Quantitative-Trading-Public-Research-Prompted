@@ -1,26 +1,37 @@
 # Agentic Work Session Handoff
 
-**Created:** 2026-12-02T10:43:47Z
-**Status:** Initial task
+**Timestamp**: 2026-12-02T10:46:39Z
+**Project**: Quantitative-Trading-Public-Research-Prompted
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Objective
+## Project Status
 
-No specific task defined yet. This is a clear initial task message left for the next agentic work session.
+Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
 
-## Instructions for Next Agent
+## Quick Commands
 
-1. Check `git status` and `git diff` to understand current working tree state.
-2. Review `AGENTS.md` for project commands and conventions (verification suite, reproducibility, golden files under `experiments/`).
-3. Ask the user what task they want to work on next.
+```bash
+# Fast convention-robustness check + template validation (~seconds, offline)
+SEED=42 bash scripts/check.sh
 
-## Project Context
+# Quick full verification (~8 min)
+SEED=42 python3 run_all_verification.py
 
-- Quantitative-strategy research repo on US equities/futures/macro data.
-- Reproduction via `SEED=42 bash scripts/check.sh` or `make check`.
-- Golden artifacts live under `experiments/*.json`; never commit verification output.
-- Python 3; dependencies in `requirements.txt` (numpy, pandas, scipy, pyarrow, statsmodels, yfinance).
-- `cvxpy`/`cvxopt` optional; portfolio optimizer falls back to `scipy.optimize`.
+# Extended verification (~21 min)
+SEED=42 python3 run_all_verification.py --extended
 
-## Open Questions / Blockers
+# Full verification (~15 min)
+SEED=42 python3 run_all_verification.py --full
+```
 
-None. Awaiting user task definition.
+## Key Notes
+
+- **Seed**: Always use `SEED=42` for reproducibility
+- **Golden files**: `experiments/*.json` are canonical artifacts - verification backs up and restores them
+- **Data**: Cached parquet in `data/` (gitignored except pinned vintages)
+- **Offline mode**: `QUANT_RESEARCH_OFFLINE=1` enforced during verification
+- **Never commit verification output** - restore goldens first with `--restore-only`
+
+## Current State
+
+No active verification run. Working tree clean (assuming goldens match HEAD).
