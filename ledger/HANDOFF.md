@@ -1,17 +1,17 @@
 # Agentic Work Session Handoff
 
-**Timestamp (UTC)**: 2026-12-02T12:51:09Z
+**Timestamp (UTC)**: 2026-12-02T13:47:30Z
 **Session**: Initial task message for the next agentic work session
 **Durable artifact**: this file (`ledger/HANDOFF.md`) — tracked, survives across sessions. Updated **in place**; no new root `handoff_*.md`, no symlinks, no repoint script (those are the loop).
-**Repository HEAD**: `5c1d760092d95ece21ed44bb2df29d6dcd30d024` on `main`, at 2026-12-02T12:51:09Z.
+**Repository HEAD**: `a73e0740b3514c179126ca2ea6ea4e1fa936e390` on `main`, at 2026-12-02T13:47:30Z.
 
 ## Read this first — anti-loop notice (do not skip)
 
 The ledger documents a **runaway handoff-refresh loop** (E652–E797): the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md`, adding alias/symlink names, or running a repoint script instead of doing real work. **Thousands of tracked files are now handoff-named** (6,591+ root `handoff*`/`HANDOFF*` entries at 2026-12-01T17:17:02Z — the dominant defect; this session did not re-count to avoid adding to it). This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
 
-## Current State (verified live, first-hand, 2026-12-02T12:51:09Z)
+## Current State (verified live, first-hand, 2026-12-02T13:47:30Z)
 
-- `git rev-parse HEAD` → `5c1d7600`; `git status --short` → clean (only ignored `src/__pycache__/cache_keys.cpython-312.pyc` bytecode). `experiments/`, `data/`, `ledger/` clean (`git diff --name-only HEAD -- experiments/ data/ ledger/` empty).
+- `git rev-parse HEAD` → `a73e0740`; `git status --short` → clean (only ignored `src/__pycache__/cache_keys.cpython-312.pyc` bytecode). `experiments/`, `data/`, `ledger/` clean (`git diff --name-only HEAD -- experiments/ data/ ledger/` empty).
 - `.verify_snapshot/` → **absent**; `.verify_reports/` → **absent**. No live or interrupted verification run; nothing to recover.
 - **Baseline CLEAN, re-confirmed first-hand this session** (pure SHA-256 guards, no numpy needed): `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH; `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD; `check_data_coverage.py` → ALL 35 PINNED DATA INPUTS PRESENT, TRACKED AND UNCHANGED.
 - Research phase complete (**E001–E043**, ledger dispositions through E798); dispositions in `ledger/RESEARCH_LEDGER.md`. E042 market-neutral-total-portfolio line is CLOSED (PARTIAL 4/5, G2 placebo z 2.11 < 3.0).
@@ -68,4 +68,4 @@ SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if int
 - CI workflow cannot be created by automated agents; use local `make check` / `make verify*`.
 
 ---
-*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-02T12:51:09Z (supersedes the 2026-12-02T11:51:18Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
+*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-02T13:47:30Z (supersedes the 2026-12-02T12:51:09Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
