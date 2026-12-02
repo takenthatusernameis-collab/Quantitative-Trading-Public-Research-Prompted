@@ -1,69 +1,60 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-12-02T14:52:18Z
-**Project**: Quantitative-Trading-Public-Research-Prompted
+**Timestamp**: 2026-12-02T14:52:56Z
+**Session ID**: Initial handoff for next agentic session
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Project Status
+## Project Context
 
-**Research Phase**: Complete (E001–E043)
-**Surviving Validated Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
+This is an independent reproducible quantitative-strategy research project on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043)**. Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
 
-## Quick Commands Reference
+## Key Verification Commands
 
 ```bash
 # Fast convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
-# or
-make check
 
 # Quick full verification (~8 min)
 SEED=42 python3 run_all_verification.py
-# or
-make verify-quick
 
 # Extended verification (~21 min)
 SEED=42 python3 run_all_verification.py --extended
-# or
-make verify-extended
 
 # Full verification (~15 min)
 SEED=42 python3 run_all_verification.py --full
-# or
-make verify-full
-
-# Convention robustness only
-SEED=42 python3 verify_convention_robustness.py
-# or
-make verify
-
-# Restore golden artifacts after interrupted verification
-SEED=42 python3 run_all_verification.py --restore-only
 ```
 
-## Key Notes for Next Session
+## Critical Baseline Integrity Notes
 
-1. **Golden Files**: `experiments/*.json` are canonical research artifacts. Verification suite backs them up before re-running and restores afterward. Never leave a verification run half-finished.
+1. **`experiments/*.json` are canonical research artifacts** - The verification suite overwrites them while re-running drivers and restores them afterwards. A verification run must never be left half-finished.
 
-2. **Reproducibility**: Always use `SEED=42`. Close-to-close is v1.2.3 primary convention.
+2. **Backup location**: `.verify_snapshot/` (gitignored) with `ACTIVE.json` marker holding owning PID. A killed run stays recoverable.
 
-3. **Data**: Cached parquet in `data/` (gitignored except pinned 2026-10-12 and 2026-10-11 vintages). E029 fundamentals pinned in `data/fundamentals/` per `data/fundamentals_vintages.json`.
+3. **Recovery**: `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
 
-4. **Cache Coverage**: Enforced invariant. `scripts/check_data_coverage.py` validates all `data.download()` call sites.
+4. **Golden baseline**: Pinned in `ledger/golden_baseline.json` - never re-pin as side effect of verification.
 
-5. **Optimizer Determinacy**: `src/portfolio_opt.py` validates solver answer on problem constraints, not solver exit status. E050 exact active-set enumeration makes E041/E042 bit-reproducible.
+5. **Data cache**: Pinned vintages in `data/vintages.json` and `data/fundamentals_vintages.json`. Cache coverage is enforced invariant.
 
-6. **No CI Workflow Creation**: Automated agents cannot create `.github/workflows/` — controller restores/cleans at checkpoints. Template at `.github/workflow-templates/verification-gate.yml`.
+## Current State
 
-7. **Lint/Format**: Python 3 research repo. Check with `python3 -m py_compile` on changed files. No separate linter configured.
+- Research phase: **COMPLETE** (E001–E043)
+- Verification suite: **Operational**
+- All golden artifacts: **Committed and pinned**
+- No active verification run in progress
 
-## Current Session Context
+## Next Steps for New Session
 
-- Project initialized and ready for work
-- All verification commands available
-- Research ledger documents surviving strategies
-- No active verification runs in progress
+1. Run `SEED=42 bash scripts/check.sh` to verify environment integrity
+2. Run `SEED=42 python3 run_all_verification.py` for quick verification
+3. Check `ledger/RESEARCH_LEDGER.md` for surviving validated strategies
+4. Review `AGENTS.md` for full project conventions and commands
 
----
+## Important Files
 
-*This handoff was created automatically at session start. Update as needed during work.*
+- `AGENTS.md` - Project commands & conventions
+- `ledger/RESEARCH_LEDGER.md` - Validated strategies
+- `ledger/golden_baseline.json` - Pinned artifact fingerprints
+- `ledger/data_baseline.json` - Pinned data cache fingerprints
+- `scripts/check.sh` - Fast convention-robustness check
+- `run_all_verification.py` - Main verification suite
