@@ -1,6 +1,6 @@
 # Handoff — Next Agentic Work Session
 
-**Timestamp:** 2026-12-02T15:50:50Z
+**Timestamp:** 2026-12-02T15:51:23Z
 **Project:** Quantitative-Trading-Public-Research-Prompted
 **Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
@@ -9,6 +9,12 @@
 ## Context
 
 This is a clean slate for the next agentic session. The project is an independent reproducible quantitative-strategy research repository covering 2014–2026 US equities, futures, and macro data. All experiments (E001–E043) are complete and documented in `ledger/RESEARCH_LEDGER.md`.
+
+## Current State
+
+- **Git status:** Working tree clean except for untracked/modified `__pycache__/*.pyc` files (no source changes).
+- **Last commits:** Recent `chore(kilo): checkpoint agent session` commits; no research code changes pending.
+- **Golden baselines:** `experiments/*.json` are committed and match HEAD (no half-finished verification runs).
 
 ## Quick Reference Commands
 
@@ -44,7 +50,8 @@ make verify-full
 1. **Never leave a verification run half-finished** — it overwrites `experiments/*.json` and restores them after. Use `--restore-only` to recover if interrupted.
 2. **Golden baseline integrity:** `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` guard against accidental baseline replacement. Fix mismatches before committing.
 3. **SEED=42** is mandatory for all runs (walk-forward + placebo RNG).
-4. **Cache coverage is enforced** — `scripts/check_data_coverage.py` validates all data.download() call sites have pinned cache files.
+4. **Cache coverage is enforced** — `scripts/check_data_coverage.py` validates all `data.download()` call sites have pinned cache files.
+5. **Do not commit `__pycache__`** — only research-relevant changes should be committed.
 
 ## Next Steps (Suggested)
 
