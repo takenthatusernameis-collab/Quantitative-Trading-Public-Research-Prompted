@@ -1,44 +1,39 @@
-# Agentic Work Session Handoff
+# Handoff — Agentic Work Session
 
-**Timestamp**: 2026-12-02T10:47:03Z
-**Project**: Quantitative-Trading-Public-Research-Prompted
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Timestamp:** 2026-12-02T11:52:29Z
+**Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Project:** Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
+
+---
 
 ## Project Status
 
-Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
+**Research phase complete (E001–E043).** Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
 
-## Quick Commands
+## Quick Commands Reference
 
-```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
-SEED=42 bash scripts/check.sh
+| Command | Purpose |
+|---------|---------|
+| `SEED=42 bash scripts/check.sh` | Fast convention-robustness check (~seconds) |
+| `SEED=42 python3 run_all_verification.py` | Quick verification (~8 min, 8 drivers) |
+| `SEED=42 python3 run_all_verification.py --extended` | Extended verification (~21 min, 26 drivers) |
+| `SEED=42 python3 run_all_verification.py --full` | Full verification (~15 min, n_sim=50 + sensitivity) |
+| `SEED=42 python3 run_all_verification.py --restore-only` | Recover golden artifacts after interrupted run |
 
-# Quick full verification (~8 min)
-SEED=42 python3 run_all_verification.py
+## Key Integrity Notes
 
-# Extended verification (~21 min)
-SEED=42 python3 run_all_verification.py --extended
+- **Golden files:** `experiments/*.json` are canonical artifacts. Verification overwrites and restores them — never leave a run half-finished.
+- **Baseline protection:** `scripts/check_golden_baseline.py` compares tracked artifacts against SHA-256 fingerprints in `ledger/golden_baseline.json`. Re-pinning requires explicit `--update` and ledger entry.
+- **Data cache:** Pinned vintages in `data/vintages.json` and `data/fundamentals_vintages.json`. Cache coverage enforced by `scripts/check_data_coverage.py`.
+- **Optimizer determinism:** E050 fix (exact KKT active-set enumeration) makes E041/E042 bit-reproducible. Do not re-pin to silence tolerance — no violation remains.
 
-# Full verification (~15 min)
-SEED=42 python3 run_all_verification.py --full
-```
+## Next Session Suggestions
 
-## Key Notes
-
-- **Seed**: Always use `SEED=42` for reproducibility
-- **Golden files**: `experiments/*.json` are canonical artifacts - verification backs up and restores them
-- **Data**: Cached parquet in `data/` (gitignored except pinned vintages)
-- **Offline mode**: `QUANT_RESEARCH_OFFLINE=1` enforced during verification
-- **Never commit verification output** - restore goldens first with `--restore-only`
-
-## Current State
-
-No active verification run. Working tree clean (assuming goldens match HEAD).
-
-## Initial Task for Next Session
-
-No specific task assigned. On starting, run `SEED=42 bash scripts/check.sh` to confirm environment integrity, review `ledger/RESEARCH_LEDGER.md` for strategy status, and proceed with any assigned experiment/verification work.
+1. Run `SEED=42 bash scripts/check.sh` to verify environment health
+2. Review `ledger/RESEARCH_LEDGER.md` for current dispositions
+3. Consider running `verify-extended` if structural match validation needed
+4. Any new experiments require pre-registration with falsification expectations
 
 ---
-*Durable handoff created at session start for the next agentic work session.*
+
+*Generated automatically for session continuity*
