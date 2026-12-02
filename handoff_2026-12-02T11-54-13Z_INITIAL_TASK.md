@@ -1,52 +1,54 @@
-# Agentic Work Session Handoff
+# Handoff - 2026-12-02T12:49:01Z
 
-**Timestamp**: 2026-12-02T11:54:34Z
-**Session ID**: Initial handoff created for next agentic session
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+## Session Context
+- **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
+- **Phase**: Research complete (E001–E043), surviving strategies in `ledger/RESEARCH_LEDGER.md`
+- **Working Directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 
-## Project Context
-
-This is an independent reproducible quantitative-strategy research repository covering 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates.
-
-**Research Phase**: Complete (E001–E043)
-**Surviving Validated Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
-
-## Key Verification Commands
-
+## Key Commands (from AGENTS.md)
 ```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
+# Fast check (offline, seconds)
 SEED=42 bash scripts/check.sh
+# or
+make check
 
-# Quick full verification (~8 min)
-SEED=42 python3 run_all_verification.py --skip-slow
+# Quick verification (~8 min, 8 drivers)
+SEED=42 python3 run_all_verification.py
+# or
+make verify-quick
 
-# Extended verification (~21 min; structural match)
+# Extended verification (~21 min, 26 drivers + structural match)
 SEED=42 python3 run_all_verification.py --extended
+# or
+make verify-extended
 
-# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
+# Full verification (~15 min, E042 n_sim=50 + 96-config grid)
 SEED=42 python3 run_all_verification.py --full
+# or
+make verify-full
 ```
 
-## Critical Baseline Integrity Notes
+## Critical Notes
+- **Never leave verification half-finished** — it overwrites `experiments/*.json` and restores after
+- Recovery: `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
+- **Golden baseline integrity**: `scripts/check_golden_baseline.py` compares artifacts to SHA-256 in `ledger/golden_baseline.json`
+- **Cache coverage enforced**: `scripts/check_data_coverage.py` validates all data downloads are pinned
+- **Seed**: Always `SEED=42` for reproducibility
+- **Convention**: Close-to-close primary (v1.2.3), overnight decomposition reported alongside
 
-- `experiments/*.json` are canonical research artifacts
-- Verification suite backs them up to `.verify_snapshot/` and restores after
-- **Never leave a verification run half-finished** — use `--restore-only` to recover
-- Golden baseline pinned in `ledger/golden_baseline.json` (SHA-256 fingerprints)
-- Data cache coverage enforced via `scripts/check_data_coverage.py`
+## Recent Ledger Entries
+- E049: Optimizer determinism fix (SLSQP status-gating removed)
+- E050: Exact KKT active-set enumeration for tangency solver → bit-reproducible artifacts
+- E048: E030 data panel pinned (16 ETFs), E029 fundamentals pinned offline-reproducible
+- E045: E029 fundamentals snapshot committed in `data/fundamentals/`
 
-## Current State
+## Verification Status (2026-11-23T05:17Z measurement)
+- All 18 extended drivers: **0 differences** (numeric_tol=1e-4)
+- E041: 354 → 133 → 0 numeric differences (fixed by E050)
+- E042: Bit-reproducible under exact solver path
 
-- Repository is at a clean state ready for next work session
-- All verification commands available and documented in AGENTS.md
-- No active verification runs in progress (no stale `.verify_snapshot/ACTIVE.json`)
-
-## Next Steps for New Session
-
-1. Run `SEED=42 bash scripts/check.sh` to verify environment integrity
-2. Check `ledger/RESEARCH_LEDGER.md` for current strategy statuses
-3. Review any open issues or planned experiments
-4. Consider running `verify-quick` if making changes to core logic
-
----
-*This handoff was created automatically to provide durable context for the next agentic work session.*
+## Next Steps Available
+- Run verification suite (quick/extended/full)
+- Check golden baseline integrity
+- Validate data coverage
+- Review ledger for promotion candidates
