@@ -1,57 +1,26 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-12-01T17:16:09Z
-**Project**: Quantitative-Trading-Public-Research-Prompted
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Created:** 2026-12-02T10:43:47Z
+**Status:** Initial task
 
-## Project Status
+## Objective
 
-- **Research Phase**: Complete (E001–E043)
-- **Surviving Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
-- **Verification Suite**: Ready for reproduction/verification
+No specific task defined yet. This is a clear initial task message left for the next agentic work session.
 
-## Key Commands
+## Instructions for Next Agent
 
-```bash
-# Fast convention-robustness check + template validation
-SEED=42 bash scripts/check.sh
-# or
-make check
+1. Check `git status` and `git diff` to understand current working tree state.
+2. Review `AGENTS.md` for project commands and conventions (verification suite, reproducibility, golden files under `experiments/`).
+3. Ask the user what task they want to work on next.
 
-# Quick full verification (~8 min)
-SEED=42 python3 run_all_verification.py
-# or
-make verify-quick
+## Project Context
 
-# Extended verification (~21 min)
-SEED=42 python3 run_all_verification.py --extended
-# or
-make verify-extended
+- Quantitative-strategy research repo on US equities/futures/macro data.
+- Reproduction via `SEED=42 bash scripts/check.sh` or `make check`.
+- Golden artifacts live under `experiments/*.json`; never commit verification output.
+- Python 3; dependencies in `requirements.txt` (numpy, pandas, scipy, pyarrow, statsmodels, yfinance).
+- `cvxpy`/`cvxopt` optional; portfolio optimizer falls back to `scipy.optimize`.
 
-# Full verification (~15 min)
-SEED=42 python3 run_all_verification.py --full
-# or
-make verify-full
-```
+## Open Questions / Blockers
 
-## Reproducibility Requirements
-
-- Always use `SEED=42` (walk-forward + placebo RNG)
-- Data cached in `data/` (gitignored except pinned vintages)
-- Golden files in `experiments/*.json` are canonical artifacts
-- Verification suite backs up goldens before re-running and restores after
-
-## Critical Notes
-
-- Never leave a verification run half-finished (goldens get overwritten)
-- Recovery: `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
-- Do not commit verification output - restore goldens before committing
-- Cache coverage is enforced invariant (ledger E048)
-- Optimizer determinicity fixed via E050 exact active-set enumeration (commit 72dc947)
-
-## Next Session Suggestions
-
-1. Run `make check` to verify baseline integrity
-2. Run `make verify-quick` for fast verification
-3. Review `ledger/RESEARCH_LEDGER.md` for surviving strategies
-4. Check for any pending falsification expectations or promotion gates
+None. Awaiting user task definition.
