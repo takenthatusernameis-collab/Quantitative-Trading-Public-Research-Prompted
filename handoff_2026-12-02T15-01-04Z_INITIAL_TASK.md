@@ -1,57 +1,86 @@
-# Handoff — Agentic Work Session
+# Agentic Work Session Handoff
 
-**Timestamp:** 2026-12-02T16:00:44Z
-**Session ID:** (current session)
-**Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Timestamp**: 2026-12-04T08:16:02Z
+**Session**: Quantitative Trading Research Repository
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
----
+## Project Status
 
-## Project Context
+**Research Phase**: COMPLETE (E001–E043)
+**Surviving Validated Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
 
-Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043).** Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
+## Quick Start Commands
 
----
+```bash
+# Fast convention-robustness check + template validation (~seconds, offline)
+SEED=42 bash scripts/check.sh
+# or
+make check
 
-## Quick Reference Commands
+# Quick full verification (~8 min)
+SEED=42 python3 run_all_verification.py
+# or
+make verify-quick
 
-| Command | Purpose |
-|---------|---------|
-| `SEED=42 bash scripts/check.sh` | Fast convention-robustness check + template validation (~seconds, offline) |
-| `SEED=42 python3 run_all_verification.py` | Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2) |
-| `SEED=42 python3 run_all_verification.py --extended` | Extended verification (~21 min; quick + 18 more committed drivers, structural match) |
-| `SEED=42 python3 run_all_verification.py --full` | Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid) |
-| `SEED=42 python3 verify_convention_robustness.py` | Convention robustness only (reads JSONs, no writes) |
-| `SEED=42 python3 run_all_verification.py --skip-slow` | Skip slow batch/regression steps (convention only) |
-| `SEED=42 python3 run_all_verification.py --restore-only` | Recover golden artifacts after interrupted verification |
+# Extended verification (~21 min)
+SEED=42 python3 run_all_verification.py --extended
+# or
+make verify-extended
 
----
+# Full verification (~15 min)
+SEED=42 python3 run_all_verification.py --full
+# or
+make verify-full
+```
 
-## Key Integrity Rules (from AGENTS.md)
+## Key Artifacts
 
-1. **Golden files** (`experiments/*.json`) are canonical artifacts. Verification overwrites them temporarily and restores them afterward.
-2. **Never leave verification half-finished** — a run that is killed stays recoverable via `.verify_snapshot/` with `ACTIVE.json` marker.
-3. **Recovery:** `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
-4. **Cache coverage is an enforced invariant** — `scripts/check_data_coverage.py` validates all data.download() call sites.
-5. **Do not commit verification output** — restore before committing.
+- **Golden files**: `experiments/*.json` (canonical research artifacts)
+- **Data cache**: `data/` (gitignored except pinned 2026-10-12/2026-10-11 vintages)
+- **Fundamentals**: `data/fundamentals/` (pinned per `data/fundamentals_vintages.json`)
+- **Ledger**: `ledger/RESEARCH_LEDGER.md` (surviving strategies)
+- **Golden baseline**: `ledger/golden_baseline.json` (SHA-256 fingerprints)
+- **Data baseline**: `ledger/data_baseline.json` (SHA-256 for cache files)
 
----
+## Critical Rules
 
-## Current State
+1. **Never leave verification half-finished** - it overwrites `experiments/*.json` and restores after
+2. **Recovery**: `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
+3. **Never re-pin goldens** to silence tolerance violations - only for deliberate code changes recorded in ledger
+4. **Cache coverage is invariant** - all `data.download()` calls must have pinned cache files
+5. **SEED=42** always for reproducibility
 
-- Research phase complete (E001–E043)
-- Surviving validated strategies in `ledger/RESEARCH_LEDGER.md`
-- All verification commands use `SEED=42` for reproducibility
-- Dependencies: `pip install -r requirements.txt` (numpy, pandas, scipy, pyarrow, statsmodels, yfinance)
+## Verification Suite Notes
 
----
+- `verify-quick`: 8 drivers (E012, E023, E024, E027, E035, E037, E039, E042-lead)
+- `verify-extended`: +18 more drivers, structural match with numeric_tol=1e-4
+- `--extended` writes `.verify_reports/VERIFICATION_EXTENDED_SUMMARY.json` (gitignored)
+- All 18 extended drivers reproduce with 0 differences (measured 2026-11-23T05:17Z)
+
+## Recent Fixes (Ledger Entries)
+
+- **E049**: Optimizer determinism - SLSQP status-gating removed, validated on constraints
+- **E050**: Exact KKT active-set enumeration for tangency solver - bit-reproducible artifacts
+- **E045/E029**: E029 offline-reproducible since 2026-10-20 (fundamentals pinned)
+- **E048**: E030 offline-reproducible since 2026-10-20 (16-ETF panel committed)
 
 ## Next Steps for New Session
 
 1. Run `SEED=42 bash scripts/check.sh` to verify environment integrity
-2. Run `SEED=42 python3 run_all_verification.py` for quick verification
-3. Check `ledger/RESEARCH_LEDGER.md` for current strategy dispositions
-4. Review any open issues or planned experiments in the ledger
+2. Check `ledger/RESEARCH_LEDGER.md` for current strategy dispositions
+3. Use `make verify-quick` for fast validation before any changes
+4. Any new experiment requires pre-registration with gates/falsification expectations
+
+## Repository Structure
+
+```
+├── experiments/          # Golden JSON artifacts (committed)
+├── data/                 # Parquet cache (gitignored, except vintages)
+├── src/                  # Core library code
+├── ledger/               # RESEARCH_LEDGER.md, golden_baseline.json, data_baseline.json
+├── scripts/              # Verification, check, coverage scripts
+└── tests/                # Portfolio optimizer tests
+```
 
 ---
-
-*This handoff was created automatically at session start. Update as needed.*
+*This handoff was created automatically at session start. Update as work progresses.*
