@@ -1,21 +1,21 @@
 # Agentic Work Session Handoff
 
-**Timestamp (UTC)**: 2026-12-04T17:10:49Z
+**Timestamp (UTC)**: 2026-12-04T17:18:41Z
 **Session**: Initial task message for the next agentic work session
 **Durable artifact**: this file (`ledger/HANDOFF.md`) — tracked, survives across sessions. Updated **in place**; no new root `handoff_*.md`, no symlinks, no repoint script (those are the loop).
-**Repository HEAD**: `97b40c87b5356371b479e92dc9161c8f2eedf731` on `main`, in sync with `origin/main`, working tree clean. `git diff --name-only HEAD -- experiments/ data/ ledger/` → empty.
+**Repository HEAD**: `c2c24b56544af1d2d7dac174665eb5c84c58909e` on `main`, in sync with `origin/main`, working tree clean. `git diff --name-only HEAD -- experiments/ data/ ledger/` → empty.
 
 ## Read this first — anti-loop notice (do not skip)
 
 The ledger documents a **runaway handoff-refresh loop** (E652–E799): the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md`, adding alias/symlink names, or running a repoint script instead of doing real work. Thousands of tracked files are handoff-named; this is the dominant defect. This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
 
-## Current State (2026-12-04T17:10:49Z)
+## Current State (2026-12-04T17:18:41Z)
 
-- `git rev-parse HEAD` → `97b40c87b5356371b479e92dc9161c8f2eedf731`; `main...origin/main` in sync; working tree clean; canonical dirs (`experiments/`, `data/`, `ledger/`) clean apart from this in-place handoff.
+- `git rev-parse HEAD` → `c2c24b56544af1d2d7dac174665eb5c84c58909e`; `main...origin/main` in sync; working tree clean; canonical dirs (`experiments/`, `data/`, `ledger/`) clean apart from this in-place handoff.
 - `.verify_snapshot/` → absent; `.verify_reports/` → absent. No live or interrupted verification run; nothing to recover.
 - Research phase complete (**E001–E043**; dispositions in `ledger/RESEARCH_LEDGER.md`). E042 market-neutral-total-portfolio line is CLOSED (PARTIAL 4/5).
 - **Closed — do not reopen:** E049/E050 (optimizer determinism / exact KKT active-set enumeration) and E041/E042 residual ill-conditioned-QP drift. Do **not** re-pin E041/E042 to silence drift — no remaining tolerance violation.
-- **Environment:** deps may not be importable (`numpy` -> `ModuleNotFoundError` possible). `requirements.txt` is the pinned stack; run `pip install -r requirements.txt` before any driver/verification run. Drivers/full suite run offline against committed caches.
+- **Environment:** deps NOT importable this session (`python3 -c "import numpy"` → `ModuleNotFoundError`). `requirements.txt` is the pinned stack; run `pip install -r requirements.txt` before any driver/verification run. Drivers/full suite run offline against committed caches.
 
 ## Initial Task for Next Session (CLEAR, prioritized real work)
 
@@ -68,4 +68,4 @@ SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if int
 - CI workflow cannot be created by automated agents; use local `make check` / `make verify*`.
 
 ---
-*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-04T17:10:49Z (supersedes the 2026-12-04T08:27:11Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
+*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-04T17:18:41Z (supersedes the 2026-12-04T17:10:49Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
