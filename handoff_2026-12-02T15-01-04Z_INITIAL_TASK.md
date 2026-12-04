@@ -1,41 +1,47 @@
-# INITIAL TASK — Durable Handoff for Next Agentic Work Session
+# Agentic Work Session Handoff
 
-**Timestamp (UTC):** 2026-12-04T08:20:39Z
-**Repository:** `Quantitative-Trading-Public-Research-Prompted`
-**Branch/HEAD:** `main` @ `c472e246547cd9b086a6de50623eb7beb7dc884a`, in sync with `origin/main` (`git rev-list --left-right --count origin/main...HEAD` → `0 0`)
-**Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+**Timestamp**: 2026-12-04T08:23:24Z
+**Session ID**: Initial handoff for next agentic work session
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Current state (verified at this handoff)
+## Project Context
 
-- **Working tree:** `git status --short --branch` → `## main...origin/main` (clean). No unstaged/untracked changes observed.
-- **`.verify_snapshot/` / `.verify_reports/`:** both absent — no interrupted verification run pending.
-- **Canonical artifacts/baselines:** `experiments/`, `data/`, `src/`, `scripts/`, `tests/`, `ledger/` unchanged by this handoff refresh. `ledger/golden_baseline.json` and `ledger/data_baseline.json` remain intact.
-- **Research phase:** complete (E001–E051). Surviving validated strategies and dispositions: `ledger/RESEARCH_LEDGER.md`. No actionable `OPEN`/`PENDING`/`BLOCKED`/`TODO` items.
-- **Closed/resolved — do not reopen:** E049/E050 (optimizer determinism + exact KKT enumeration) and E041/E042 residual ill-conditioned QP drift (~1-ulp, ~1e-05). Do **not** re-pin E041/E042 artifacts to silence drift.
+This is a quantitative trading research repository covering 2014–2026 US equities, futures, and macro data. All experiments (E001–E043) are pre-registered with falsification expectations and promotion gates. Research phase is complete. Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
 
-## Initial task for next session (CLEAR)
-
-**Default: await explicit user instructions.** Do not invent experiments, run verification unprompted, change promotion gates/outcomes, or modify golden/baseline artifacts without explicit direction. Routine work is handoff refresh or explicitly requested maintenance/verification only.
-
-### Before any substantive work (if requested)
-
-1. `git status --short --branch` — confirm HEAD/remote alignment; handle any tracked `__pycache__` modifications explicitly if present.
-2. Confirm `.verify_snapshot/` is absent. If stale/interrupted: `SEED=42 python3 run_all_verification.py --restore-only` (or restore pinned goldens per `AGENTS.md`) **before** other work.
-3. Run `SEED=42 bash scripts/check.sh` (or `make check`) before committing any substantive change. Install deps if needed: `pip install -r requirements.txt`.
-
-### If verification / reproduction is requested
-
-- Always use **`SEED=42`**.
-- Scopes (see `AGENTS.md`): `make check` / `SEED=42 bash scripts/check.sh` (fast guards, ~seconds), `SEED=42 python3 verify_convention_robustness.py` (read-only), `SEED=42 python3 run_all_verification.py` (quick ~8m), `--extended` (~21m), `--full` (~15m), `--skip-slow`, `--restore-only`.
-- Verification overwrites and restores `experiments/*.json`; **never leave a run half-finished** and **never commit verification output** over goldens. Restore if interrupted: `SEED=42 python3 run_all_verification.py --restore-only`.
-- Do **not** re-pin `ledger/golden_baseline.json` or `ledger/data_baseline.json` to silence drift. Re-pin only with explicit direction, deliberate update commands, and ledger justification.
-
-## Reproduction / verification commands (run only if explicitly requested)
+## Key Verification Commands
 
 ```bash
-SEED=42 bash scripts/check.sh                         # fast guards (~seconds, offline)
-SEED=42 python3 verify_convention_robustness.py       # reads JSONs, no writes
-SEED=42 python3 run_all_verification.py               # quick (~8 min)
-SEED=42 python3 run_all_verification.py --extended    # quick + 18 committed drivers
-SEED=42 python3 run_all_verification.py --full        # E042 n_sim=50 + 96-config grid
+# Fast convention-robustness check (~seconds, offline)
+SEED=42 bash scripts/check.sh
+# or
+make check
+
+# Quick full verification (~8 min)
+SEED=42 python3 run_all_verification.py
+# or
+make verify-quick
+
+# Extended verification (~21 min)
+SEED=42 python3 run_all_verification.py --extended
+# or
+make verify-extended
+
+# Full verification (~15 min)
+SEED=42 python3 run_all_verification.py --full
+# or
+make verify-full
 ```
+
+## Critical Notes
+
+1. **Never leave verification half-finished** - it overwrites `experiments/*.json` and restores them after. Use `--restore-only` to recover if interrupted.
+2. **Golden baseline integrity** - `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` protect against accidental baseline replacement.
+3. **Data cache coverage is enforced** - `scripts/check_data_coverage.py` requires all data inputs to be pinned.
+4. **SEED=42** must always be used for reproducibility.
+
+## Next Steps for New Session
+
+- Run `make check` to verify environment health
+- Review `ledger/RESEARCH_LEDGER.md` for current strategy dispositions
+- Check `experiments/` for committed golden artifacts
+- Run verification suite as needed for the task at hand
