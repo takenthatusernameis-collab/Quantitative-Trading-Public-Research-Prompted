@@ -1,0 +1,56 @@
+# INITIAL TASK — Durable Handoff for Next Agentic Work Session
+
+**Timestamp (UTC):** 2026-12-04T17:16:37Z
+**Repository:** `Quantitative-Trading-Public-Research-Prompted`
+**Branch/HEAD:** `main` — `6ae10483` (`chore(kilo): checkpoint agent session`), in sync with `origin/main`
+**Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+
+## Read this first
+
+This file is the durable handoff record for the next session. It is **not** a substitute for real work and must **not** be used to manufacture a refresh loop. **Await explicit user instructions.** Do real work only if asked, then stop. Do **not** invent experiments, change pre-registered gates/outcomes, run verification unprompted, or modify golden/baseline artifacts without explicit direction.
+
+## Current state (first-hand, 2026-12-04T17:16:37Z)
+
+- `git status --short --branch` → `main...origin/main` in sync; working tree clean (only `__pycache__/*.pyc` bytecode may recompile — ignore).
+- `experiments/`, `ledger/`, `data/` → **clean**; no canonical artifact changed.
+- `.verify_snapshot/` and `.verify_reports/` → **absent**; no interrupted or live verification run; nothing to recover.
+- Research phase complete (**E001–E043**); dispositions in `ledger/RESEARCH_LEDGER.md`. Closed — **do not reopen**: E049/E050 optimizer determinism (exact KKT active-set enumeration) and E041/E042 ill-conditioned-QP residual drift (~1-ulp, ~1e-05). **Do not** re-pin E041/E042 to silence drift — there is no remaining tolerance violation.
+
+## Initial task for the next session (CLEAR, prioritized real work)
+
+**Default: await explicit user instructions.**
+
+Outstanding verified work (small and concrete), only if asked:
+
+1. **Confirm no active verification run** — `.verify_snapshot/` must not exist. If a live `ACTIVE.json` owner exists, recover with `SEED=42 python3 run_all_verification.py --restore-only`; never delete a live snapshot.
+2. **Provision dependencies (if missing)** — `pip install -r requirements.txt`; confirm numpy/pandas/scipy importable.
+3. **Run the extended reproduction** — `SEED=42 python3 run_all_verification.py --extended` (≈21 min) and confirm all 18 extended drivers reproduce with 0 differences (numeric_tol=1e-4). Overwrites `experiments/` while running and restores goldens afterward; never leave it half-finished.
+4. **Report status to the user and stop.** Do **not** write another handoff as a side effect.
+
+## Guardrails (from AGENTS.md + ledger)
+
+- `experiments/*.json` are committed goldens; never commit verification output or leave a run half-finished. Recover with `--restore-only` (or `git checkout <pinned-commit> -- experiments/<file>`, where `<pinned-commit>` is the last one whose SHA-256 matches `ledger/golden_baseline.json`).
+- Always `SEED=42`. Close-to-close is the v1.2.3 primary convention (overnight reported alongside).
+- Optimizer: validate on the problem's constraints, not the solver exit status (`tests/test_portfolio_opt.py`, ledger E049/E050).
+- Do **not** re-pin `ledger/golden_baseline.json` / `ledger/data_baseline.json`, run `*--update*`, overwrite goldens, create `.github/workflows/` CI gates, or commit — unless the user explicitly asks.
+
+## Verification commands (only if explicitly requested)
+
+```bash
+pip install -r requirements.txt                      # first — confirm deps
+SEED=42 bash scripts/check.sh                        # fast offline guards
+SEED=42 python3 scripts/check_golden_baseline.py     # pinned artifacts
+SEED=42 python3 scripts/check_goldens_clean.py       # working tree == HEAD
+SEED=42 python3 scripts/check_data_coverage.py       # pinned inputs
+SEED=42 python3 run_all_verification.py --restore-only
+SEED=42 python3 verify_convention_robustness.py      # reads JSONs, no writes
+SEED=42 python3 run_all_verification.py --extended   # ~21 min, restores goldens
+```
+
+## Handoff provenance
+
+- **Supersedes (most recent prior handoff):** `handoff_2026-12-04T17-15-30Z_INITIAL_TASK.md`.
+- **Durable copy:** this timestamped file in the repo root. `handoff_CURRENT`, `handoff_LATEST`, `handoff_NEXT` (and `.md`/case variants) repointed here; this timestamped file is the durable record.
+- This session created this durable handoff only. No code, experiments, ledgers, baselines, or canonical artifacts were modified.
+
+(End of file)
