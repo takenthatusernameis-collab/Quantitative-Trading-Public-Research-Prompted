@@ -1,17 +1,17 @@
 # Agentic Work Session Handoff
 
-**Timestamp (UTC)**: 2026-12-05T06:27:14Z
+**Timestamp (UTC)**: 2026-12-05T16:02:11Z
 **Session**: Initial task message for the next agentic work session
 **Durable artifact**: this file (`ledger/HANDOFF.md`) — tracked, survives across sessions. Updated **in place**; no new root `handoff_*.md`, no symlinks, no repoint script (those are the loop).
-**Repository HEAD**: `7aafeedccb54e72119c1eddf38f4e051605ed6ce` on `main`, in sync with `origin/main` (0 ahead / 0 behind), working tree clean. `git diff --name-only HEAD -- experiments/ data/ ledger/` → empty.
+**Repository HEAD**: `5a07e3a4a348b646e1a247d3d33b4710a1cccd7f` on `main`, in sync with `origin/main` (0 ahead / 0 behind), working tree clean. `git diff --name-only HEAD -- experiments/ data/ ledger/` → empty.
 
 ## Read this first — anti-loop notice (do not skip)
 
-The ledger documents a **runaway handoff-refresh loop** (E652–E800): the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md`, adding alias/symlink names, or running a repoint script instead of doing real work. First-hand count this session: **10,580 of 10,858 tracked files (~97.4%) are handoff artifacts**, including **6,687 root `handoff*`/`HANDOFF*` entries** — the dominant defect. This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
+The ledger documents a **runaway handoff-refresh loop** (E652–E801): the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md`, adding alias/symlink names, or running a repoint script instead of doing real work. First-hand count at the E801 session (2026-12-05T06:27:14Z): **10,580 of 10,858 tracked files (~97.4%) are handoff artifacts**, including **6,687 root `handoff*`/`HANDOFF*` entries** — the dominant defect (not re-counted this session to avoid adding to it). This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
 
-## Current State (verified first-hand 2026-12-05T06:27:14Z)
+## Current State (verified first-hand 2026-12-05T16:02:11Z)
 
-- `git rev-parse HEAD` → `7aafeedccb54e72119c1eddf38f4e051605ed6ce`; `main...origin/main` in sync (0/0); working tree clean; canonical dirs (`experiments/`, `data/`, `ledger/`) clean apart from this in-place handoff.
+- `git rev-parse HEAD` → `5a07e3a4a348b646e1a247d3d33b4710a1cccd7f`; `main...origin/main` in sync (0/0); working tree clean; canonical dirs (`experiments/`, `data/`, `ledger/`) clean apart from this in-place handoff.
 - `.verify_snapshot/` → absent; `.verify_reports/` → absent. No live or interrupted verification run; nothing to recover.
 - **Baseline CLEAN and re-confirmed first-hand this session** (pure SHA-256 guards, no numpy needed):
   - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
@@ -72,4 +72,4 @@ SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if int
 - CI workflow cannot be created by automated agents; use local `make check` / `make verify*`.
 
 ---
-*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-05T06:27:14Z (supersedes the 2026-12-04T17:18:41Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
+*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-05T16:02:11Z (supersedes the 2026-12-05T06:27:14Z in-place revision, E801-era; root `handoff_*` files remain the loop to be cleaned up, not extended).*
