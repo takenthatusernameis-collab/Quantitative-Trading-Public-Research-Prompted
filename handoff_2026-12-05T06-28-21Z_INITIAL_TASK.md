@@ -1,42 +1,47 @@
-# Durable Handoff — Quantitative-Trading-Public-Research-Prompted
+# Agentic Work Session Handoff
 
-**Created:** 2026-12-05T06:30:20Z
-**Session:** initial task message for the next agentic work session
-**Current handoff:** handoff_2026-12-05T06-30-20Z_INITIAL_TASK.md
-**Working tree:** clean (`git status --short` empty). Verify before starting.
+**Timestamp**: 2026-12-05T06:32:17Z
+**Session ID**: Initial handoff for next agentic session
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Standing task
+## Project Context
 
-Continue supporting the reproducible quantitative-strategy research repo. Canonical commands (per AGENTS.md):
+This is an independent reproducible quantitative-strategy research repository covering 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043).** Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
+
+## Quick Start Commands
 
 ```bash
 # Fast convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
 
-# Quick full verification (~8 min; 8 drivers in the 5a block)
+# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
 SEED=42 python3 run_all_verification.py
-#   or
-make verify-quick
 
-# Extended verification (~21 min; +18 committed drivers, structural match)
+# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
 SEED=42 python3 run_all_verification.py --extended
 
 # Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
 SEED=42 python3 run_all_verification.py --full
 ```
 
-## Critical invariants (read AGENTS.md fully before acting)
+## Key Files to Understand
 
-- `experiments/*.json` are committed golden artifacts. Verification backs them up, re-runs drivers, restores them — **never leave a verification run half-finished**. If interrupted, recover with `SEED=42 python3 run_all_verification.py --restore-only` (or `git checkout -- experiments/`).
-- Never commit verification output into `experiments/`.
-- `scripts/check.sh` runs `check_goldens_clean.py` and `check_golden_baseline.py`; fix any golden mismatch before committing.
-- Cache coverage enforced: every `data.download()` call site must resolve to a git-tracked cache file pinned in `ledger/data_baseline.json`. Suite runs with `QUANT_RESEARCH_OFFLINE=1`.
-- Seed: always `SEED=42`.
-- Research phase complete (E001–E043); surviving strategies in `ledger/RESEARCH_LEDGER.md`.
+- `AGENTS.md` - Project commands, conventions, and verification protocols
+- `ledger/RESEARCH_LEDGER.md` - Documented surviving validated strategies
+- `experiments/*.json` - Canonical research artifacts (golden files)
+- `scripts/check.sh` - Convention robustness check
+- `run_all_verification.py` - Main verification suite
 
-## Suggested next steps for the next session
+## Important Notes
 
-1. Run `SEED=42 bash scripts/check.sh` and confirm green.
-2. If green, run `SEED=42 python3 run_all_verification.py --verify-quick` (or `--extended`).
-3. Address any failures; restore goldens if a run is interrupted.
-4. If a code change is requested: follow conventions (no new comments, mimic existing style), run `python3 -m py_compile` on changed files, do **not** commit unless explicitly asked.
+- **Seed**: Always use `SEED=42` for reproducibility
+- **Golden files**: `experiments/*.json` are committed artifacts. Verification suite backs them up before re-running and restores them afterward.
+- **Do not commit verification output**: If a run is interrupted, restore with `run_all_verification.py --restore-only` or `git checkout -- experiments/`
+- **Data**: Cached parquet in `data/` (gitignored except pinned vintages). Cache coverage is an enforced invariant.
+
+## Next Steps for New Session
+
+1. Run `SEED=42 bash scripts/check.sh` to verify environment
+2. Check `ledger/RESEARCH_LEDGER.md` for current strategy status
+3. Review any open issues or planned experiments
+4. Consider running `SEED=42 python3 run_all_verification.py --skip-slow` for quick validation
