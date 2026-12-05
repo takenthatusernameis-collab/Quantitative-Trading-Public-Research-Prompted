@@ -1,7 +1,8 @@
 # Durable Handoff — Quantitative-Trading-Public-Research-Prompted
 
-**Created:** 2026-12-05T06:28:21Z
+**Created:** 2026-12-05T06:30:20Z
 **Session:** initial task message for the next agentic work session
+**Current handoff:** handoff_2026-12-05T06-30-20Z_INITIAL_TASK.md
 **Working tree:** clean (`git status --short` empty). Verify before starting.
 
 ## Standing task
