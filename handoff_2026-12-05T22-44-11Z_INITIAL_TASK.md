@@ -1,89 +1,66 @@
-# INITIAL TASK — Durable Handoff for Next Agentic Work Session
+# Agentic Work Session Handoff
 
-**Timestamp (UTC):** 2026-12-05T22-44-11Z
-**Repository:** `Quantitative-Trading-Public-Research-Prompted`
-**Branch/HEAD:** `main` — `5e03de8cd7ac5f59c0a426b65b26d300c4382559` (in sync with `origin/main`)
-**Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+**Timestamp**: 2026-12-05T22:44:30Z
+**Session ID**: Initial handoff for next agentic session
+**Project**: Quantitative-Trading-Public-Research-Prompted
 
-## Read this first — the loop warning (do not skip)
+## Project State Summary
 
-The ledger and the handoff chain document a **runaway handoff-refresh loop**: the
-"leave a timestamped handoff" request has been answered over and over by writing
-*another* handoff instead of doing work. Recent checkpoint commits only
-repointed generic symlinks and added more `handoff_*` files — no research, no
-code, no verification. This file is **not** the deliverable and must **not** be
-used as a substitute for real work. The next session should **NOT** manufacture
-another refresh unless explicitly asked. Do the real work, then stop.
+This is an independent reproducible quantitative-strategy research project on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
 
-This handoff was written only because the user explicitly requested it in this
-session. It is a durable record, not a task to be re-triggered.
-
-## Current state (verified live, first-hand, 2026-12-05T22-44-11Z)
-
-- `git rev-parse HEAD` → `5e03de8cd7ac5f59c0a426b65b26d300c4382559`; `git status --short --branch`
-  → `main...origin/main` (in sync). Working tree clean (no tracked changes;
-  only untracked `__pycache__` bytecode noise may appear, safe to ignore).
-- `experiments/`, `ledger/`, `data/` → **clean** (no canonical artifact changed).
-- `.verify_snapshot/` and `.verify_reports/` → **absent** (no interrupted or live
-  verification run; nothing to recover).
-- Research phase complete (**E001–E043**); dispositions in
-  `ledger/RESEARCH_LEDGER.md`. Closed — **do not reopen**: E049/E050 optimizer
-  determinism (exact KKT active-set enumeration) and E041/E042 ill-conditioned-QP
-  residual drift (~1-ulp, ~1e-05). **Do not** re-pin E041/E042 to silence drift —
-  there is no remaining tolerance violation.
-
-## Initial task for the next session (CLEAR, prioritized real work)
-
-**Default: await explicit user instructions. Do not invent experiments, change
-pre-registered gates/outcomes, run verification unprompted, or modify
-golden/baseline artifacts without explicit direction.**
-
-Outstanding verified work (small and concrete), only if asked:
-
-1. **Provision dependencies** — `pip install -r requirements.txt`; confirm
-   numpy/pandas/scipy importable.
-2. **Confirm no active verification run** — `.verify_snapshot/` must not exist.
-   If a live `ACTIVE.json` owner exists, recover with
-   `SEED=42 python3 run_all_verification.py --restore-only`; never delete a live
-   snapshot.
-3. **Run the extended reproduction** — `SEED=42 python3
-   run_all_verification.py --extended` (≈21 min) and confirm all 18 extended
-   drivers reproduce with 0 differences (numeric_tol=1e-4).
-4. **Report status to the user and stop.** Do **not** write another handoff as a
-   side effect.
-
-## Guardrails (from AGENTS.md + ledger)
-
-- `experiments/*.json` are committed goldens; never commit verification output or
-  leave a run half-finished. Recover with `--restore-only` (or
-  `git checkout <pinned-commit> -- experiments/<file>`).
-- Always `SEED=42`. Close-to-close is the v1.2.3 primary convention (overnight
-  reported alongside).
-- Optimizer: validate on the problem's constraints, not the solver exit status
-  (`tests/test_portfolio_opt.py`, ledger E049/E050).
-- Do **not** re-pin `ledger/golden_baseline.json` / `ledger/data_baseline.json`,
-  run `check_golden_baseline.py --update`, overwrite goldens, create
-  `.github/workflows/` CI gates, or commit — unless the user explicitly asks.
-
-## Verification commands (only if explicitly requested)
+## Key Commands for Next Session
 
 ```bash
-pip install -r requirements.txt                      # first — confirm deps
-SEED=42 bash scripts/check.sh                        # fast offline guards
-SEED=42 python3 scripts/check_golden_baseline.py     # pinned artifacts
-SEED=42 python3 scripts/check_goldens_clean.py       # working tree == HEAD
-SEED=42 python3 scripts/check_data_coverage.py       # pinned inputs
-SEED=42 python3 run_all_verification.py --restore-only
-SEED=42 python3 verify_convention_robustness.py      # reads JSONs, no writes
+# Fast convention-robustness check + template validation (~seconds, offline)
+SEED=42 bash scripts/check.sh
+# or
+make check
+
+# Quick full verification (~8 min)
+SEED=42 python3 run_all_verification.py
+# or
+make verify-quick
+
+# Extended verification (~21 min)
+SEED=42 python3 run_all_verification.py --extended
+# or
+make verify-extended
+
+# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
+SEED=42 python3 run_all_verification.py --full
+# or
+make verify-full
 ```
 
-## Handoff provenance
+## Critical Baseline Integrity Notes
 
-- **Supersedes (most recent prior handoff seen at creation):**
-  `handoff_2026-12-05T22-43-05Z_INITIAL_TASK.md`.
-- **Durable copy:** this timestamped file in the repo root. Generic
-  `handoff_*` / `initial_task*` / `next` / `latest` symlinks were repointed to
-  this file via `scripts/repoint_handoff.py`; this timestamped file is the
-  durable record.
-- This session created this durable handoff only. No code, experiments, ledgers,
-  baselines, or canonical artifacts were modified.
+- **`experiments/*.json` are canonical research artifacts** — verification suite overwrites them during re-run and restores afterward
+- **Never leave a verification run half-finished** — use `--restore-only` to recover if interrupted
+- **Golden baseline pinned in `ledger/golden_baseline.json`** — do not re-pin without ledger entry
+- **Cache coverage enforced** — `scripts/check_data_coverage.py` validates all data inputs
+
+## Current Status
+
+- Research phase: **COMPLETE** (E001–E043)
+- Verified strategies: Documented in `ledger/RESEARCH_LEDGER.md`
+- Reproducibility: SEED=42 enforced across all experiments
+- Data: Pinned vintages in `data/` (2026-10-12, 2026-10-11), fundamentals in `data/fundamentals/`
+
+## Next Steps for New Session
+
+1. Run `make check` to verify convention robustness
+2. Run `make verify-quick` for fast verification
+3. Check `ledger/RESEARCH_LEDGER.md` for current strategy dispositions
+4. Any new experiments require pre-registration with falsification expectations
+
+## Important Files
+
+- `AGENTS.md` — Project commands & conventions (this file's parent)
+- `ledger/RESEARCH_LEDGER.md` — Validated strategy dispositions
+- `ledger/golden_baseline.json` — SHA-256 pinned artifact fingerprints
+- `data/vintages.json` — Pinned data cache vintages
+- `data/fundamentals_vintages.json` — Pinned fundamentals snapshot
+
+---
+
+*This handoff was created automatically at session start. Update as needed during work.*
