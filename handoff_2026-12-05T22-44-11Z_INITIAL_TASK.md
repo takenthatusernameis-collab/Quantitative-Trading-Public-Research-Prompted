@@ -1,64 +1,21 @@
-# Agentic Work Session Handoff
+# Handoff — Quantitative-Trading-Public-Research-Prompted
 
-**Timestamp**: 2026-12-06T03:32:36Z
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
+**Created:** 2026-12-06T03:37:02Z
+**Session:** previous agentic work session
+**Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 
-## Project State
+## Task for next session
 
-- **Research Phase**: Complete (E001–E043)
-- **Surviving Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
-- **Golden Artifacts**: `experiments/*.json` (canonical baseline, pinned by SHA-256 in `ledger/golden_baseline.json`)
-- **Data Cache**: Pinned vintages in `data/` (2026-10-12, 2026-10-11) and `data/fundamentals/` per `data/fundamentals_vintages.json`
+No specific task was defined in this initial message. The next agentic work session should:
 
-## Verification Commands
+1. Read `AGENTS.md` for project conventions, commands (`make check`, `make verify-quick`, etc.), and baseline integrity rules.
+2. Confirm the working tree is clean before making changes: `git status` and `git diff`.
+3. If asked to modify code, run `python3 -m py_compile` on changed files (no separate linter configured).
+4. Never commit verification output or experiment goldens; use `run_all_verification.py --restore-only` if a verification run left the tree dirty.
 
-```bash
-# Fast convention-robustness check (~seconds)
-SEED=42 bash scripts/check.sh
-# or
-make check
+## Key conventions
 
-# Quick full verification (~8 min)
-SEED=42 python3 run_all_verification.py
-# or
-make verify-quick
-
-# Extended verification (~21 min, structural match)
-SEED=42 python3 run_all_verification.py --extended
-# or
-make verify-extended
-
-# Full verification (~15 min, E042 n_sim=50 + 96-config grid)
-SEED=42 python3 run_all_verification.py --full
-# or
-make verify-full
-
-# Convention robustness only (reads JSONs, no writes)
-SEED=42 python3 verify_convention_robustness.py
-# or
-make verify
-```
-
-## Critical Integrity Notes
-
-1. **Never leave verification half-finished** — it overwrites `experiments/*.json` and restores after. If interrupted, run `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
-2. **Golden baseline is pinned** — `scripts/check_golden_baseline.py` compares against `ledger/golden_baseline.json` SHA-256s. Never re-pin as side effect of verification.
-3. **Cache coverage enforced** — `scripts/check_data_coverage.py` requires all driver data inputs to be committed and SHA-256 pinned in `ledger/data_baseline.json`
-4. **Optimizer determinism** — `src/portfolio_opt.py` validates on problem constraints, not solver exit status (ledger E049). E050 exact active-set enumeration makes E041/E042 bit-reproducible.
-
-## Key Files to Review
-
-- `AGENTS.md` — Project commands & conventions
-- `ledger/RESEARCH_LEDGER.md` — Experiment outcomes (E001–E043)
-- `ledger/golden_baseline.json` — Pinned SHA-256 of canonical artifacts
-- `ledger/data_baseline.json` — Pinned SHA-256 of data cache files
-- `scripts/check.sh` — Fast validation pipeline
-- `run_all_verification.py` — Full verification suite
-
-## Next Session Suggestions
-
-- Run `make check` to verify baseline integrity
-- Run `make verify-quick` for full reproduction check
-- Review `ledger/RESEARCH_LEDGER.md` for surviving strategy details
-- Check `.verify_reports/VERIFICATION_EXTENDED_SUMMARY.json` if extended run was performed
+- `experiments/*.json` are canonical research artifacts — never overwrite/commit them as a side effect of verification.
+- Use `SEED=42` for reproducibility.
+- `data/` cache inputs are pinned in `ledger/data_baseline.json`; add inputs via `scripts/check_data_coverage.py --update`.
+- CI gate workflow cannot be created by automated agents; template at `.github/workflow-templates/verification-gate.yml`.
