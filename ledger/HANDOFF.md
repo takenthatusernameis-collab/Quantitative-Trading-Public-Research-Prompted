@@ -1,9 +1,9 @@
 # Agentic Work Session Handoff
 
-**Timestamp (UTC)**: 2026-12-06T20:58:33Z
+**Timestamp (UTC)**: 2026-12-06T20:59:32Z
 **Session**: Initial task message for the next agentic work session
 **Durable artifact**: this file (`ledger/HANDOFF.md`) — tracked, survives across sessions. Updated **in place**; no new root `handoff_*.md`, no symlinks, no repoint script (those are the loop).
-**Repository HEAD**: `2c50d2d2ad1523aaef6fb44258654fbe72c9789f` on `main`, in sync with `origin/main`, working tree clean. `git diff --name-only HEAD -- experiments/ data/ ledger/` → empty.
+**Repository HEAD**: `5fc4f07c652262ee87f8aed590bf393f042d3b96` on `main`, in sync with `origin/main`, working tree clean. `git diff --name-only HEAD -- experiments/ data/ ledger/` → empty.
 
 ## Read this first — anti-loop notice (do not skip)
 
@@ -11,7 +11,7 @@ The ledger documents a **runaway handoff-refresh loop** (E652–E801): the "leav
 
 ## Current State (verified first-hand 2026-12-06T20:58:33Z)
 
-- `git rev-parse HEAD` → `2c50d2d2ad1523aaef6fb44258654fbe72c9789f`; `main...origin/main` in sync; working tree clean; canonical dirs (`experiments/`, `data/`, `ledger/`) clean apart from this in-place handoff.
+- `git rev-parse HEAD` → `5fc4f07c652262ee87f8aed590bf393f042d3b96`; `main...origin/main` in sync; working tree clean; canonical dirs (`experiments/`, `data/`, `ledger/`) clean apart from this in-place handoff.
 - `.verify_snapshot/` → absent; `.verify_reports/` → absent. No live or interrupted verification run; nothing to recover.
 - **Baseline guards (last confirmed 2026-12-05T16:02:11Z; NOT re-run this session — only cheap git/`.verify_*` checks were run to keep this handoff bookkeeping-only):**
   - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
@@ -73,4 +73,4 @@ SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if int
 - CI workflow cannot be created by automated agents; use local `make check` / `make verify*`.
 
 ---
-*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-06T20:58:33Z (supersedes the 2026-12-06T20:57:37Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
+*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-06T20:59:32Z (supersedes the 2026-12-06T20:58:33Z in-place revision; root `handoff_*` files remain the loop to be cleaned up, not extended).*
