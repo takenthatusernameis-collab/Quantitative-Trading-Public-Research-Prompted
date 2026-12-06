@@ -1,59 +1,45 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-12-06T03:40:21Z
-**Project**: Quantitative-Trading-Public-Research-Prompted
+**Timestamp**: 2026-12-06T03:41:51Z
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Project Status
+## Project Context
+Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043).** Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
 
-**Research Phase**: Complete (E001–E043)
-**Surviving Validated Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
-
-## Quick Commands Reference
-
+## Quick Start Commands
 ```bash
 # Fast convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
+#   or
+make check
 
 # Quick full verification (~8 min)
 SEED=42 python3 run_all_verification.py
+#   or
+make verify-quick
 
 # Extended verification (~21 min)
 SEED=42 python3 run_all_verification.py --extended
+#   or
+make verify-extended
 
 # Full verification (~15 min)
 SEED=42 python3 run_all_verification.py --full
-
-# Convention robustness only
-SEED=42 python3 verify_convention_robustness.py
-
-# Recover golden artifacts after interrupted verification
-SEED=42 python3 run_all_verification.py --restore-only
+#   or
+make verify-full
 ```
 
-## Key Integrity Notes
+## Key Artifacts
+- `experiments/*.json` - Canonical research artifacts (golden files)
+- `ledger/RESEARCH_LEDGER.md` - Documented surviving validated strategies
+- `ledger/golden_baseline.json` - SHA-256 fingerprints of golden artifacts
+- `data/vintages.json` - Pinned data vintage (2026-10-12)
+- `data/fundamentals_vintages.json` - Pinned fundamentals snapshot for E029
 
-- **Golden files**: `experiments/*.json` are canonical artifacts - verification overwrites and restores them
-- **Never leave verification half-finished** - use `--restore-only` to recover
-- **Baseline integrity**: `scripts/check_golden_baseline.py` compares against SHA-256 in `ledger/golden_baseline.json`
-- **Cache coverage**: Enforced invariant - all data inputs must be pinned per `ledger/data_baseline.json`
-- **Seed**: Always use `SEED=42` for reproducibility
+## Verification Suite Notes
+- The suite backs up golden files to `.verify_snapshot/` before re-running and restores them afterward
+- Never leave a verification run half-finished (use `--restore-only` to recover)
+- `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` are first-class steps in `scripts/check.sh`
 
-## Recent Critical Fixes (Ledger Entries)
-
-- **E049**: Optimizer determinism - SLSQP status-gating removed, validates on constraints not exit status
-- **E050**: Exact KKT active-set enumeration as primary tangency solver - made E041/E042 bit-reproducible
-- **E045/E029**: E029 fundamentals snapshot pinned in `data/fundamentals/` per `data/fundamentals_vintages.json`
-- **E048**: E030 16-ETF input panel committed, golden re-pinned
-
-## Next Session Guidance
-
-1. Run `scripts/check.sh` first to verify baseline integrity
-2. Check `ledger/RESEARCH_LEDGER.md` for current strategy dispositions
-3. If continuing verification: use appropriate `run_all_verification.py` flag
-4. If modifying code: run `python3 -m py_compile` on changed files
-5. Never commit verification output - restore goldens first with `--restore-only`
-
-## Current Git State
-
-Check with: `git status`, `git log --oneline -5`
+## Current State
+No active tasks. Ready for next research or verification work.
