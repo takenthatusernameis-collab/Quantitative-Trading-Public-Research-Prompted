@@ -1,22 +1,23 @@
 # Agentic Work Session Handoff
 
-**Timestamp (UTC)**: 2026-12-05T16:02:11Z
+**Timestamp (UTC)**: 2026-12-06T20:57:37Z
 **Session**: Initial task message for the next agentic work session
 **Durable artifact**: this file (`ledger/HANDOFF.md`) — tracked, survives across sessions. Updated **in place**; no new root `handoff_*.md`, no symlinks, no repoint script (those are the loop).
-**Repository HEAD**: `5a07e3a4a348b646e1a247d3d33b4710a1cccd7f` on `main`, in sync with `origin/main` (0 ahead / 0 behind), working tree clean. `git diff --name-only HEAD -- experiments/ data/ ledger/` → empty.
+**Repository HEAD**: `5419722076664215580dd4d1b8df6c393ee14492` on `main`, in sync with `origin/main`, working tree clean. `git diff --name-only HEAD -- experiments/ data/ ledger/` → empty.
 
 ## Read this first — anti-loop notice (do not skip)
 
 The ledger documents a **runaway handoff-refresh loop** (E652–E801): the "leave a timestamped handoff" request has repeatedly been answered by writing *another* root `handoff_*.md`, adding alias/symlink names, or running a repoint script instead of doing real work. First-hand count at the E801 session (2026-12-05T06:27:14Z): **10,580 of 10,858 tracked files (~97.4%) are handoff artifacts**, including **6,687 root `handoff*`/`HANDOFF*` entries** — the dominant defect (not re-counted this session to avoid adding to it). This in-place update of the canonical tracked `ledger/HANDOFF.md` is the durable handoff, **not** the deliverable. The next session must **NOT** manufacture another root `handoff_*.md` refresh, add alias/symlink names, or run any repoint script. Do the real work below, report, and stop.
 
-## Current State (verified first-hand 2026-12-05T16:02:11Z)
+## Current State (verified first-hand 2026-12-06T20:57:37Z)
 
-- `git rev-parse HEAD` → `5a07e3a4a348b646e1a247d3d33b4710a1cccd7f`; `main...origin/main` in sync (0/0); working tree clean; canonical dirs (`experiments/`, `data/`, `ledger/`) clean apart from this in-place handoff.
+- `git rev-parse HEAD` → `5419722076664215580dd4d1b8df6c393ee14492`; `main...origin/main` in sync; working tree clean; canonical dirs (`experiments/`, `data/`, `ledger/`) clean apart from this in-place handoff.
 - `.verify_snapshot/` → absent; `.verify_reports/` → absent. No live or interrupted verification run; nothing to recover.
-- **Baseline CLEAN and re-confirmed first-hand this session** (pure SHA-256 guards, no numpy needed):
+- **Baseline guards (last confirmed 2026-12-05T16:02:11Z; NOT re-run this session — only cheap git/`.verify_*` checks were run to keep this handoff bookkeeping-only):**
   - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
   - `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
   - `check_data_coverage.py` → ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED
+  - Re-run these (plus `scripts/check.sh`) next session before trusting the baseline.
 - Research phase complete (**E001–E043**; dispositions in `ledger/RESEARCH_LEDGER.md`). E042 market-neutral-total-portfolio line is CLOSED (PARTIAL 4/5).
 - **Closed — do not reopen:** E049/E050 (optimizer determinism / exact KKT active-set enumeration) and E041/E042 residual ill-conditioned-QP drift. Do **not** re-pin E041/E042 to silence drift — no remaining tolerance violation.
 - **Environment:** deps NOT importable this session (`python3 -c "import numpy"` → `ModuleNotFoundError`). `requirements.txt` is the pinned stack; run `pip install -r requirements.txt` before any driver/verification run. Drivers/full suite run offline against committed caches.
@@ -72,4 +73,4 @@ SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if int
 - CI workflow cannot be created by automated agents; use local `make check` / `make verify*`.
 
 ---
-*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-05T16:02:11Z (supersedes the 2026-12-05T06:27:14Z in-place revision, E801-era; root `handoff_*` files remain the loop to be cleaned up, not extended).*
+*Durable across sessions. Bookkeeping, not the deliverable — the deliverable is real work. Updated in place at 2026-12-06T20:57:37Z (supersedes the 2026-12-05T16:02:11Z in-place revision, E801-era; root `handoff_*` files remain the loop to be cleaned up, not extended).*
