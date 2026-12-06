@@ -1,66 +1,55 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-12-05T22:44:30Z
-**Session ID**: Initial handoff for next agentic session
-**Project**: Quantitative-Trading-Public-Research-Prompted
+**Timestamp**: 2026-12-06T03:32:10Z
+**Session ID**: Initial handoff created by user request
+**Working Directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 
-## Project State Summary
+## Project Context
 
-This is an independent reproducible quantitative-strategy research project on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
+This is an independent reproducible quantitative-strategy research project on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043)**. Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
 
-## Key Commands for Next Session
+## Key Verification Commands
 
 ```bash
 # Fast convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
-# or
+#   or
 make check
 
-# Quick full verification (~8 min)
+# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
 SEED=42 python3 run_all_verification.py
-# or
+#   or
 make verify-quick
 
-# Extended verification (~21 min)
+# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
 SEED=42 python3 run_all_verification.py --extended
-# or
+#   or
 make verify-extended
 
 # Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
 SEED=42 python3 run_all_verification.py --full
-# or
+#   or
 make verify-full
 ```
 
-## Critical Baseline Integrity Notes
+## Current State
 
-- **`experiments/*.json` are canonical research artifacts** — verification suite overwrites them during re-run and restores afterward
-- **Never leave a verification run half-finished** — use `--restore-only` to recover if interrupted
-- **Golden baseline pinned in `ledger/golden_baseline.json`** — do not re-pin without ledger entry
-- **Cache coverage enforced** — `scripts/check_data_coverage.py` validates all data inputs
+- **Golden files**: `experiments/*.json` are the canonical research artifacts (committed)
+- **Data**: Cached parquet in `data/` (gitignored except pinned vintages)
+- **Seed**: Always use `SEED=42` for reproducibility
+- **Dependencies**: `pip install -r requirements.txt` (numpy, pandas, scipy, pyarrow, statsmodels, yfinance)
 
-## Current Status
+## Important Notes
 
-- Research phase: **COMPLETE** (E001–E043)
-- Verified strategies: Documented in `ledger/RESEARCH_LEDGER.md`
-- Reproducibility: SEED=42 enforced across all experiments
-- Data: Pinned vintages in `data/` (2026-10-12, 2026-10-11), fundamentals in `data/fundamentals/`
+1. **Never leave verification half-finished** — it overwrites `experiments/*.json` and restores them after. Use `--restore-only` if interrupted.
+2. **Golden baseline integrity** — `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` guard against accidental baseline replacement.
+3. **Data coverage** — `scripts/check_data_coverage.py` enforces all cache files exist and match pinned SHA-256s in `ledger/data_baseline.json`.
 
 ## Next Steps for New Session
 
-1. Run `make check` to verify convention robustness
-2. Run `make verify-quick` for fast verification
-3. Check `ledger/RESEARCH_LEDGER.md` for current strategy dispositions
-4. Any new experiments require pre-registration with falsification expectations
-
-## Important Files
-
-- `AGENTS.md` — Project commands & conventions (this file's parent)
-- `ledger/RESEARCH_LEDGER.md` — Validated strategy dispositions
-- `ledger/golden_baseline.json` — SHA-256 pinned artifact fingerprints
-- `data/vintages.json` — Pinned data cache vintages
-- `data/fundamentals_vintages.json` — Pinned fundamentals snapshot
+1. Run `SEED=42 bash scripts/check.sh` to verify environment integrity
+2. Check `ledger/RESEARCH_LEDGER.md` for current strategy dispositions
+3. Review any open issues or planned experiments in the ledger
 
 ---
-
-*This handoff was created automatically at session start. Update as needed during work.*
+*This handoff was created per user request for durable session continuity.*
