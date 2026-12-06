@@ -1,8 +1,8 @@
 # INITIAL TASK — Durable Handoff for Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-06T20-54-14Z
+**Timestamp (UTC):** 2026-12-06T20-55-22Z
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
-**Branch/HEAD:** `main` — `b95fb8fec30248430cde47017ca4c77fea2ba130` (in sync with `origin/main`)
+**Branch/HEAD:** `main` — `6071f37ce4a0f165424403ca4170ebd69229bac6` (in sync with `origin/main`)
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 
 ## Read this first — the loop warning (do not skip)
@@ -17,9 +17,9 @@ then stop.
 This handoff was written only because the user explicitly requested it in this
 session. It is a durable record, not a task to be re-triggered.
 
-## Current state (verified live, first-hand, 2026-12-06T20-54-14Z)
+## Current state (verified live, first-hand, 2026-12-06T20:55:22Z)
 
-- `git rev-parse HEAD` → `b95fb8fec30248430cde47017ca4c77fea2ba130`; `git status --short --branch`
+- `git rev-parse HEAD` → `6071f37ce4a0f165424403ca4170ebd69229bac6`; `git status --short --branch`
   → `main...origin/main` (in sync). Working tree clean (no tracked changes;
   only untracked `__pycache__` bytecode noise may appear, safe to ignore).
 - `experiments/`, `ledger/`, `data/` → **clean** (no canonical artifact changed).
@@ -45,8 +45,8 @@ Outstanding verified work (small and concrete), only if asked:
    If a live `ACTIVE.json` owner exists, recover with
    `SEED=42 python3 run_all_verification.py --restore-only`; never delete a live
    snapshot.
-3. **Run the extended reproduction** — `SEED=42 python3`
-   `run_all_verification.py --extended` (≈21 min) and confirm all 18 extended
+3. **Run the extended reproduction** — `SEED=42 python3
+   run_all_verification.py --extended` (≈21 min) and confirm all 18 extended
    drivers reproduce with 0 differences (numeric_tol=1e-4).
 4. **Report status to the user and stop.** Do **not** write another handoff as a
    side effect.
@@ -79,7 +79,7 @@ SEED=42 python3 verify_convention_robustness.py      # reads JSONs, no writes
 ## Handoff provenance
 
 - **Supersedes (most recent prior handoff seen at creation):**
-  `handoff_2026-12-06T20-52-52Z_INITIAL_TASK.md`.
+  `handoff_2026-12-06T20-54-31Z_INITIAL_TASK.md`.
 - **Durable copy:** this timestamped file in the repo root. Concurrent agent
   sessions may repoint the `handoff_*` / `initial_task*` symlinks; this
   timestamped file is the durable record.
@@ -87,3 +87,4 @@ SEED=42 python3 verify_convention_robustness.py      # reads JSONs, no writes
   baselines, or canonical artifacts were modified.
 
 (End of file)
+" filePath="/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted/handoff_2026-12-06T20-55-22Z_INITIAL_TASK.md
