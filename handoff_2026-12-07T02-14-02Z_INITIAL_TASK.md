@@ -1,47 +1,73 @@
-# Agentic Work Session Handoff
+# Handoff — Agentic Work Session
 
-**Timestamp**: 2026-12-07T02:17:31Z
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
+**Timestamp**: 2026-12-07T02:18:59Z
+**Session ID**: (auto-generated)
+**Working Directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 
-## Project State
-- **Research Phase**: Complete (E001–E043)
-- **Surviving Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
-- **Golden Artifacts**: `experiments/*.json` (canonical baselines, pinned in `ledger/golden_baseline.json`)
-- **Data**: Cached parquet in `data/` (gitignored except pinned vintages 2026-10-11/2026-10-12)
+---
 
-## Verification Commands (SEED=42)
+## Project Context
+
+**Quantitative Trading Public Research** — Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. All experiments pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043).** Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
+
+---
+
+## Key Commands (from AGENTS.md)
+
 ```bash
-# Fast check (~seconds)
+# Fast convention-robustness check + template validation (~seconds, offline)
+SEED=42 bash scripts/check.sh
+#   or
 make check
 
-# Quick verification (~8 min, 8 drivers + batch + validate + E042 n_sim=2)
+# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
+SEED=42 python3 run_all_verification.py
+#   or
 make verify-quick
 
-# Extended (~21 min, 18 more drivers, structural match)
+# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
+SEED=42 python3 run_all_verification.py --extended
+#   or
 make verify-extended
 
-# Full (~15 min, E042 n_sim=50 + 96-config grid)
+# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
+SEED=42 python3 run_all_verification.py --full
+#   or
 make verify-full
 ```
 
-## Key Conventions
-- **Pre-registration**: Every driver has falsification expectations + gates in docstring
-- **Multiple-testing**: Sensitivity grids reported, not gated
-- **Negative results**: Recorded honestly (REJECTED/PARTIAL)
-- **Golden files**: Never modified by verification (backed up to `.verify_snapshot/`)
-- **Reproducibility**: SEED=42, close-to-close v1.2.3 primary convention
+---
 
-## Recovery
-If verification interrupted:
-```bash
-SEED=42 python3 run_all_verification.py --restore-only
-# or
-git checkout -- experiments/
-```
+## Critical Integrity Notes (READ BEFORE RUNNING)
 
-## Next Session Suggestions
-1. Run `make check` to verify baseline integrity
-2. Run `make verify-quick` for fast regression check
-3. Review `ledger/RESEARCH_LEDGER.md` for surviving strategies
-4. Check `scripts/check_golden_baseline.py` output for any pinned baseline drift
+1. **Golden files**: `experiments/*.json` are canonical research artifacts. Verification overwrites them temporarily and restores after — **never leave a verification run half-finished**.
+
+2. **Recovery**: If interrupted, run `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`.
+
+3. **Baseline protection**: `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` (both in `scripts/check.sh`) guard against accidental baseline replacement. A commit capturing verification output silently replaces the canonical baseline — this has happened 3 times and been reverted. **Fix mismatches before committing.**
+
+4. **Data cache coverage**: Enforced invariant. `scripts/check_data_coverage.py` requires every `data.download()` call site to have a committed, SHA-256-pinned cache file. Unpinned input = live download = non-reproducible.
+
+5. **Optimizer determinacy**: `src/portfolio_opt.py` validates on problem constraints, not solver exit status. E050 fix (exact KKT active-set enumeration) made E041/E042 bit-reproducible. **Do not re-pin to silence tolerance violations** — re-pin only for deliberate code changes recorded in ledger first.
+
+---
+
+## Current State
+
+- Research phase complete (E001–E043)
+- Ledger at `ledger/RESEARCH_LEDGER.md` documents surviving strategies
+- Verification suite passes (last confirmed 2026-11-23T05:17Z: all 18 extended drivers reproduce with 0 differences)
+- No active experiments running
+
+---
+
+## Suggested Next Actions
+
+- [ ] Run `make check` to verify baseline integrity
+- [ ] Run `make verify-quick` for quick regression check
+- [ ] Review `ledger/RESEARCH_LEDGER.md` for promotion candidates
+- [ ] Consider new pre-registered experiments beyond E043
+
+---
+
+*This handoff was created automatically at session start. Update as work progresses.*
