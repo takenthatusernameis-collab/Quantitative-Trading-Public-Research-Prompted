@@ -1,49 +1,49 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-12-07T11:45:01Z
+**Timestamp**: 2026-12-07T11:46:41Z
+**Session ID**: Initial handoff created by Kilo agent
+**Project**: Quantitative-Trading-Public-Research-Prompted
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
 
-## Project State
+## Project Status
 
 - **Research Phase**: Complete (E001–E043)
-- **Surviving Validated Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
-- **Golden Artifacts**: `experiments/*.json` (canonical baseline, pinned by `ledger/golden_baseline.json`)
-- **Data Cache**: `data/` (gitignored except pinned 2026-10-11/2026-10-12 vintages)
+- **Validated Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
+- **Current State**: Ready for verification/reproduction tasks
 
-## Quick Commands
+## Key Commands for Next Session
 
 ```bash
-# Fast convention-robustness check (~seconds)
+# Fast convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
-# or
-make check
 
-# Quick verification (~8 min)
+# Quick full verification (~8 min)
 SEED=42 python3 run_all_verification.py
-# or
-make verify-quick
 
 # Extended verification (~21 min)
 SEED=42 python3 run_all_verification.py --extended
-# or
-make verify-extended
 
 # Full verification (~15 min)
 SEED=42 python3 run_all_verification.py --full
-# or
-make verify-full
+
+# Convention robustness only
+SEED=42 python3 verify_convention_robustness.py
 ```
 
-## Critical Notes
+## Important Notes
 
-1. **Never leave verification half-finished** — it overwrites `experiments/*.json` and restores after. Use `--restore-only` if interrupted.
-2. **Golden baseline integrity**: `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` guard against accidental baseline replacement.
-3. **Data coverage invariant**: All `data.download()` call sites must have committed, SHA-256-pinned cache files (enforced by `scripts/check_data_coverage.py`).
-4. **Optimizer determinacy**: `src/portfolio_opt.py` validates on constraints, not solver exit status (ledger E049/E050).
+1. **Baseline Integrity**: `experiments/*.json` are canonical artifacts. Verification suite overwrites and restores them. Never leave a verification run half-finished.
 
-## Next Session Suggestions
+2. **Reproducibility**: Always use `SEED=42`. Close-to-close is v1.2.3 primary convention.
 
-- Run `SEED=42 make check` to verify current state
-- Review `ledger/RESEARCH_LEDGER.md` for surviving strategies
-- Consider extending sensitivity grids or new pre-registered experiments
+3. **Data**: Cached parquet in `data/` (gitignored except pinned vintages). E029 fundamentals pinned in `data/fundamentals/`.
+
+4. **Golden Files**: Committed artifacts in `experiments/`. Run `run_all_verification.py --restore-only` if interrupted.
+
+5. **CI Gate**: Template at `.github/workflow-templates/verification-gate.yml` - maintainer must create via GitHub UI.
+
+## Next Steps for New Session
+
+- Run `SEED=42 bash scripts/check.sh` to verify environment
+- Check `ledger/RESEARCH_LEDGER.md` for current strategy status
+- Use `make verify-quick` for standard verification workflow
