@@ -1,54 +1,47 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-12-07T02:15:10Z
+**Timestamp**: 2026-12-07T02:17:31Z
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
 
-## Current State
+## Project State
+- **Research Phase**: Complete (E001–E043)
+- **Surviving Strategies**: Documented in `ledger/RESEARCH_LEDGER.md`
+- **Golden Artifacts**: `experiments/*.json` (canonical baselines, pinned in `ledger/golden_baseline.json`)
+- **Data**: Cached parquet in `data/` (gitignored except pinned vintages 2026-10-11/2026-10-12)
 
-- Research phase complete (E001–E043)
-- Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`
-- All experiments pre-registered with falsification expectations and promotion gates
-- Verification suite available via `SEED=42 python3 run_all_verification.py` (quick/extended/full)
-
-## Quick Commands
-
+## Verification Commands (SEED=42)
 ```bash
-# Fast convention-robustness check (~seconds, offline)
-SEED=42 bash scripts/check.sh
+# Fast check (~seconds)
+make check
 
-# Quick full verification (~8 min)
-SEED=42 python3 run_all_verification.py
+# Quick verification (~8 min, 8 drivers + batch + validate + E042 n_sim=2)
+make verify-quick
 
-# Extended verification (~21 min)
-SEED=42 python3 run_all_verification.py --extended
+# Extended (~21 min, 18 more drivers, structural match)
+make verify-extended
 
-# Full verification (~15 min)
-SEED=42 python3 run_all_verification.py --full
+# Full (~15 min, E042 n_sim=50 + 96-config grid)
+make verify-full
 ```
 
-## Key Artifacts
+## Key Conventions
+- **Pre-registration**: Every driver has falsification expectations + gates in docstring
+- **Multiple-testing**: Sensitivity grids reported, not gated
+- **Negative results**: Recorded honestly (REJECTED/PARTIAL)
+- **Golden files**: Never modified by verification (backed up to `.verify_snapshot/`)
+- **Reproducibility**: SEED=42, close-to-close v1.2.3 primary convention
 
-- `experiments/*.json` - Canonical research artifacts (golden files)
-- `ledger/RESEARCH_LEDGER.md` - Documented surviving strategies
-- `ledger/golden_baseline.json` - SHA-256 pinned artifact fingerprints
-- `data/vintages.json` - Pinned data cache vintages (2026-10-12)
-- `data/fundamentals_vintages.json` - E029 fundamentals snapshot
+## Recovery
+If verification interrupted:
+```bash
+SEED=42 python3 run_all_verification.py --restore-only
+# or
+git checkout -- experiments/
+```
 
-## Important Notes
-
-- **Never leave verification half-finished** - it overwrites `experiments/*.json` and restores after
-- Recovery: `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
-- `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` guard baseline integrity
-- Cache coverage is enforced: `scripts/check_data_coverage.py` validates all download call sites
-- Convention: Close-to-close primary (v1.2.3), overnight decomposition reported alongside
-- Seed: Always use `SEED=42` for reproducibility
-
-## Next Steps for New Session
-
-1. Run `SEED=42 bash scripts/check.sh` to verify environment integrity
-2. Check `ledger/RESEARCH_LEDGER.md` for current strategy dispositions
-3. Run verification suite as needed (`verify-quick` recommended for iteration)
-4. Any new experiments must be pre-registered with falsification expectations
-
-(End of file)
+## Next Session Suggestions
+1. Run `make check` to verify baseline integrity
+2. Run `make verify-quick` for fast regression check
+3. Review `ledger/RESEARCH_LEDGER.md` for surviving strategies
+4. Check `scripts/check_golden_baseline.py` output for any pinned baseline drift
