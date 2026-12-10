@@ -3,8 +3,8 @@
 The current initial task message for the next agentic work session is the
 timestamped file:
 
-**`.handoff/handoff_2026-12-10T13:23:57Z_INITIAL_TASK.md`** (2026-12-10T13:23:57Z)
-(identical copy at repo root: `2026-12-10T13-23-57Z_INITIAL_TASK.md`)
+**`.handoff/handoff_2026-12-10T13:45:32Z_INITIAL_TASK.md`** (2026-12-10T13:45:32Z)
+(canonical pointer: root `.handoff.md` symlink -> this file)
 
 Canonical pointers to it: `CURRENT.md`, `CURRENT`, `current.md`, `.handoff.md`,
 `HANDOFF`, `handoff__INITIAL_TASK.md` (repo root) and `.handoff/CURRENT.md`,
