@@ -3,9 +3,9 @@
 The current initial task message for the next agentic work session is the
 timestamped file:
 
-**`.handoff/handoff_2026-12-11T20:23:56Z_INITIAL_TASK.md`** (2026-12-11T20:23:56Z)
+**`.handoff/handoff_2026-12-11T20:25:01Z_INITIAL_TASK.md`** (2026-12-11T20:25:01Z)
 
-Canonical pointers to it (repointed 2026-12-11T20:23:56Z): root `.handoff.md`,
+Canonical pointers to it (repointed 2026-12-11T20:25:01Z): root `.handoff.md`,
 `CURRENT.md`, `CURRENT`, `HANDOFF` (symlinks) and this `AGENT_HANDOFF.md`.
 Ignore all other `handoff_*`/`HANDOFF_*`/`*_INITIAL_TASK*` files and mirror
 symlinks in the root and `.handoff/` — they are stale clutter.
