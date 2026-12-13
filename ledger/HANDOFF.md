@@ -1,21 +1,23 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-13T05:44:00Z
+**Timestamp (UTC):** 2026-12-13T05:49:31Z
 **Requested:** "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `70ac861577219f5dfd5a0b984d1ee13cf13db305` (`70ac8615`), in sync with `origin/main` (0 ahead / 0 behind)
-**Durable artifact:** this file, `handoff_2026-12-13T05-44-00Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`.
-**Supersedes:** `handoff_2026-12-13T05-38-41Z_INITIAL_TASK.md` and the `2026-12-13T05:34:38Z` revision previously in `ledger/HANDOFF.md` (both kept intact in history).
+**Branch / HEAD at handoff:** `main` @ `3971704c69316f26ad6b67d0b8f6765a6de50915` (`3971704c`), in sync with `origin/main` (0 ahead / 0 behind)
+**Durable artifact:** this file, `handoff_2026-12-13T05-49-31Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`.
+**Supersedes:** `handoff_2026-12-13T05-44-00Z_INITIAL_TASK.md` (ledger E803) and the prior `ledger/HANDOFF.md` revision (both kept intact in history).
 
 > **Read this first — the loop warning.** This repo carries a documented runaway
-> handoff-refresh loop (ledger E652–E802): the same request has repeatedly been
-> answered by writing *another* handoff instead of work. First-hand count this
-> session: 11,138 tracked files, 4,119 root `handoff*`/`HANDOFF*` entries.
-> Ignore all stale `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` files and mirror
-> symlinks. This file exists only because the user explicitly asked for it again
-> in this session. The next session must **NOT** manufacture another refresh as
-> a substitute for work — do the task below (or the user's task), report, and stop.
+> handoff-refresh loop (ledger E652–E803): the same request has repeatedly been
+> answered by writing *another* handoff instead of work. The E803 session
+> counted 11,138 tracked files and 4,119 root `handoff*`/`HANDOFF*` entries
+> (not re-counted this session, to avoid adding to the clutter). Ignore all
+> stale `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` files and mirror
+> symlinks. This file exists only because the user explicitly asked for it
+> again in this session. The next session must **NOT** manufacture another
+> refresh as a substitute for work — do the task below (or the user's task),
+> report, and stop.
 
 ## START HERE — clear initial task for the next session
 
@@ -53,9 +55,9 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-13T05:42–05:44Z, not timeless)
+## State verified first-hand this session (2026-12-13T05:50–05:52Z, not timeless)
 
-- HEAD `70ac861577219f5dfd5a0b984d1ee13cf13db305` == `origin/main` (0/0);
+- HEAD `3971704c69316f26ad6b67d0b8f6765a6de50915` == `origin/main` (0/0);
   working tree clean before this handoff was written.
 - **Baseline CLEAN** — all three guards PASS:
   `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT;
@@ -67,7 +69,7 @@
   guards above are pure SHA-256 comparisons and pass without them, but
   `scripts/check.sh` / drivers need `pip install -r requirements.txt` first.
 - `data/panel.parquet` absent from the working tree and not git-tracked
-  (carried forward from the 05:34:38Z handoff; the 35 pinned data inputs above
+  (carried forward from the E803 handoff; the 35 pinned data inputs above
   are unaffected). Any driver needing it would risk a non-reproducible live
   download — surface this rather than silently proceeding.
 
@@ -103,11 +105,11 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request in the 2026-12-13T05:39:06Z session;
+- Written at the user's explicit request in the 2026-12-13T05:49:31Z session;
   state above was verified live in this session before writing (never re-verified
   on trust from prior handoffs).
 - Changes made by this session: this root file, the identical in-place rewrite of
-  `ledger/HANDOFF.md`, one appended ledger entry (E803), in-place repointing of
+  `ledger/HANDOFF.md`, one appended ledger entry (E804), in-place repointing of
   the pre-existing root stable symlinks (`.handoff.md`, `CURRENT.md`,
   `current.md`, `HANDOFF`, `handoff__INITIAL_TASK.md`) to this file, and updating
   the `AGENT_HANDOFF.md` pointer. No new alias names, no mirror directories, no
