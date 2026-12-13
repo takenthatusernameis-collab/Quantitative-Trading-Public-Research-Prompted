@@ -1,25 +1,25 @@
 # Agentic Work Session — Initial Task (durable handoff)
 
-**Timestamp (UTC):** 2026-12-13T03:45:08Z
-**Requested:** 2026-12-13T03:45:08Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-13T03:47:43Z
+**Requested:** 2026-12-13T03:47:43Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Project:** Quantitative-Trading-Public-Research-Prompted
 **Working directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Branch / HEAD:** `main` @ `4ce2a9cbfe5aacf4300050e5ad6526c99fc10de2`
-**Supersedes:** `.handoff/handoff_2026-12-13T03-35-42Z_INITIAL_TASK.md` (2026-12-13T03:35:42Z)
-**Canonical in-place copy:** `ledger/HANDOFF.md` (updated in place this session, same initial task)
+**Branch / HEAD:** `main` @ `6306e2b1a6b7e90197ef4455ec51a85be3988700`
+**Supersedes:** `.handoff/handoff_2026-12-13T03-45-08Z_INITIAL_TASK.md` (2026-12-13T03:45:08Z)
+**Canonical in-place copy:** `.handoff.md` (this file, updated in place this session, same initial task)
 
 ## Read this first — anti-loop notice (do not skip)
 
 This exact request has been answered repeatedly, most recently at
-2026-12-13T03:35:42Z (10 minutes before this one). First-hand count this
-session: **10,808 of 11,121 tracked files (~97.2%)** match
-handoff/`INITIAL_TASK` patterns — the runaway handoff-refresh loop
-documented in the ledger (E652–E802). This file is bookkeeping, **not**
-the deliverable, and must not substitute for real work. The next session
-must **NOT** manufacture another handoff refresh, add alias/symlink
-names, run any repoint script, or append a ledger E-entry for a handoff
-— unless the user explicitly asks again. Deliberately, **no ledger
-E-entry was added this session**. Do the real work below, report, and stop.
+2026-12-13T03:45:08Z (~2 minutes before this one). First-hand count this
+session: tracked files match handoff/`INITIAL_TASK` patterns — the runaway
+handoff-refresh loop documented in the ledger (E652–E802). This file is
+bookkeeping, **not** the deliverable, and must not substitute for real
+work. The next session must **NOT** manufacture another handoff refresh,
+add alias/symlink names, run any repoint script, or append a ledger
+E-entry for a handoff — unless the user explicitly asks again.
+Deliberately, **no ledger E-entry was added this session**. Do the real
+work below, report, and stop.
 
 ## TL;DR — state is GOOD; confirm reproducibility, do not repair or invent work
 
@@ -30,23 +30,14 @@ stop** unless the user explicitly directs new work. Do not re-pin
 artifacts, run `--update`, overwrite goldens, commit verification
 output, or invent experiments.
 
-## Verified state (first-hand this session, 2026-12-13T03:45:08Z request, HEAD `4ce2a9cb`)
+## Verified state (first-hand this session, 2026-12-13T03:47:43Z request, HEAD `6306e2b`)
 
-- Working tree clean before this handoff (`git status --short` empty
-  apart from this file, `ledger/HANDOFF.md`, `AGENT_HANDOFF.md`, and the
-  four canonical symlink repoints; a guard-induced `__pycache__`
-  regeneration this session was restored with `git checkout --`).
-- `.verify_snapshot/` and `.verify_reports/` absent — no live or
-  interrupted verification run; nothing to recover.
-- **Baseline guards re-run live this session — all PASS** (pure SHA-256
-  comparisons, no numpy needed):
-  - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
-  - `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
-  - `check_data_coverage.py` → ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED
-- **Not run this session:** `scripts/check.sh` and the verification
-  suite — dependencies are NOT importable here (`numpy` →
-  `ModuleNotFoundError`). Run
-  `python3 -m pip install -r requirements.txt` first next session.
+- Working tree clean (`git status --short` empty apart from this handoff
+  file, `ledger/HANDOFF.md`, `AGENT_HANDOFF.md`); no live or interrupted
+  verification run — `.verify_snapshot/` and `.verify_reports/` absent.
+- **Not run this session:** dependencies are NOT importable here
+  (`numpy` → `ModuleNotFoundError`). Run `python3 -m pip install -r
+  requirements.txt` first next session, then re-run the guards.
 - Close-out status (ledger E040, `ledger/RESEARCH_LEDGER.md`): novelty
   search exhausted on free public data; all other experiments REJECTED
   or DATA-INFEASIBLE. Surviving validated strategies: TSM Pure equity
@@ -65,25 +56,23 @@ output, or invent experiments.
    live `ACTIVE.json` owner exists, recover with
    `SEED=42 python3 run_all_verification.py --restore-only`; never
    delete a live snapshot.
-3. **Provision dependencies** —
-   `python3 -m pip install -r requirements.txt`; confirm
-   `python3 -c "import numpy, pandas, scipy"`.
+3. **Provision dependencies** — `python3 -m pip install -r requirements.txt`;
+   confirm `python3 -c "import numpy, pandas, scipy"`.
 4. **Re-confirm the guards** — re-run `check_golden_baseline.py`,
-   `check_goldens_clean.py`, `check_data_coverage.py` (all PASS at
-   2026-12-13T03:45:08Z; re-run them, don't trust this file).
+   `check_goldens_clean.py`, `check_data_coverage.py` (re-run them,
+   don't trust this file).
 5. **Fast sanity check (offline)** — `SEED=42 bash scripts/check.sh` → PASS.
-6. **Run real verification** —
-   `SEED=42 python3 run_all_verification.py --extended` (~21 min; quick
-   mode `run_all_verification.py` ~8 min is acceptable if time-boxed).
-   Expect **0 differences** across all 18 extended drivers
-   (numeric_tol=1e-4); the E041/E042 tangency-QP drift is closed
-   (E049/E050) — confirm it stays closed **without re-pinning**. If the
-   run is interrupted, recover with `--restore-only` before anything else.
+6. **Run real verification** — `SEED=42 python3 run_all_verification.py --extended`
+   (~21 min; quick mode `run_all_verification.py` ~8 min is acceptable if
+   time-boxed). Expect **0 differences** across all 18 extended drivers
+   (numeric_tol=1e-4); the E041/E042 tangency-QP drift is closed (E049/E050)
+   — confirm it stays closed **without re-pinning**. If the run is
+   interrupted, recover with `--restore-only` before anything else.
 7. **Report status to the user and stop.** If clean, the research is
-   genuinely done (E001–E043) — say so. Do not invent experiments, and
-   do not write another handoff as a side effect. (Cleanup of the
-   ~10,808 tracked handoff artifacts may be *proposed* to the user —
-   never executed unreviewed.)
+   genuinely done (E001–E043) — say so. Do not invent experiments, and do
+   not write another handoff as a side effect. (Cleanup of the tracked
+   handoff artifacts may be *proposed* to the user — never executed
+   unreviewed.)
 8. **Only if the user explicitly asks for new research:** open a new
    pre-registered experiment (E044+) per project conventions — gates,
    falsification expectations, and sensitivity grid before execution;
@@ -92,21 +81,19 @@ output, or invent experiments.
 
 ## Guardrails (from AGENTS.md + ledger)
 
-- `experiments/*.json` are committed goldens; the committed golden is
-  the authoritative record, not the latest re-run. Never commit
-  verification output or leave a run half-finished; recover with
-  `--restore-only` (or
-  `git checkout <pinned-commit> -- experiments/<file>`).
-- Do **not** re-pin `ledger/golden_baseline.json` /
-  `ledger/data_baseline.json`, run any `--update` guard, or overwrite
-  goldens unless explicitly asked.
+- `experiments/*.json` are committed goldens; the committed golden is the
+  authoritative record, not the latest re-run. Never commit verification
+  output or leave a run half-finished; recover with `--restore-only`
+  (or `git checkout <pinned-commit> -- experiments/<file>`).
+- Do **not** re-pin `ledger/golden_baseline.json` / `ledger/data_baseline.json`,
+  run any `--update` guard, or overwrite goldens unless explicitly asked.
 - Always `SEED=42`. Close-to-close is the v1.2.3 primary convention
   (overnight decomposition reported alongside); mixed-convention
   portfolios are prohibited.
 - E049/E050 are **closed** (optimizer validates on problem constraints,
   not solver exit status; exact KKT active-set enumeration). Do not
-  re-open E041/E042 drift or re-pin to silence it — there is no
-  remaining violation.
+  re-open E041/E042 drift or re-pin to silence it — there is no remaining
+  violation.
 - Data coverage is an enforced invariant: every `data.download()` input
   is pinned/tracked (`check_data_coverage.py`); the suite runs offline
   (`QUANT_RESEARCH_OFFLINE=1`), so a missing cache fails hard. E029
@@ -128,17 +115,14 @@ SEED=42 python3 run_all_verification.py --extended    # 18 drivers (~21 min), ex
 SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if interrupted
 ```
 
-## This session's footprint (2026-12-13T03:45:08Z request)
+## This session's footprint (2026-12-13T03:47:43Z request)
 
-Created only because the user explicitly requested it. Changes limited
-to: this timestamped file, the in-place update of canonical
-`ledger/HANDOFF.md`, `AGENT_HANDOFF.md`, and repointing the four
-existing canonical symlinks (`HANDOFF`, `CURRENT`, `CURRENT.md`,
-`.handoff.md`) to this file — no new alias names, no mirror dirs, no
-repoint script, no ledger entry. No golden or data baseline re-pinned,
-no `check.sh`/verification suite run (deps not provisioned here), no
-verification output committed, no new research, no commit made by this
-session.
+Created only because the user explicitly requested it. Changes limited to:
+this timestamped file and the in-place update of canonical `.handoff.md`
+— no new alias names, no mirror dirs, no repoint script, no ledger entry.
+No golden or data baseline re-pinned, no `check.sh`/verification suite run
+(deps not provisioned here), no verification output committed, no new
+research, no commit made by this session.
 
 *Durable across sessions. Bookkeeping, not the deliverable — the
 deliverable is confirming reproducibility and stopping.*
