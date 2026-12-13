@@ -1,19 +1,19 @@
 # Agentic Work Session — Initial Task (durable handoff)
 
-**Timestamp (UTC):** 2026-12-13T04:58:13Z
-**Requested:** 2026-12-13T04:54:37Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-13T05:07:07Z
+**Requested:** 2026-12-13T05:07:07Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Project:** Quantitative-Trading-Public-Research-Prompted
 **Working directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Branch / HEAD:** `main` @ `315264ef956113f1e2642c6f97d8f6655a2f8ccd`
-**Supersedes:** `.handoff/handoff_2026-12-13T04-43-27Z_INITIAL_TASK.md` (2026-12-13T04:43:27Z)
+**Branch / HEAD:** `main` @ `baaca0d27e6dd7cc0d1a4121f307fe95f05a2cb5`
+**Supersedes:** `.handoff/handoff_2026-12-13T04-58-13Z_INITIAL_TASK.md` (2026-12-13T04:58:13Z)
 **Canonical in-place copy:** `ledger/HANDOFF.md` (updated in place this session, same initial task)
 
 ## Read this first — anti-loop notice (do not skip)
 
 This exact request has been answered repeatedly, most recently at
-2026-12-13T04:43:27Z. First-hand count this session:
-`git ls-files | grep -ciE 'handoff|INITIAL_TASK'` → **10813** tracked
-files match handoff/`INITIAL_TASK` patterns — the runaway
+2026-12-13T04:58:13Z (only minutes before this one). First-hand count this
+session: `git ls-files | grep -ciE 'handoff|INITIAL_TASK'` → **10816**
+tracked files match handoff/`INITIAL_TASK` patterns — the runaway
 handoff-refresh loop documented in the ledger (E652–E802). This file is
 bookkeeping, **not** the deliverable, and must not substitute for real
 work. The next session must **NOT** manufacture another handoff refresh,
@@ -31,7 +31,7 @@ stop** unless the user explicitly directs new work. Do not re-pin
 artifacts, run `--update`, overwrite goldens, commit verification
 output, or invent experiments.
 
-## Verified state (first-hand this session, 2026-12-13T04:58:13Z request, HEAD `315264ef`)
+## Verified state (first-hand this session, 2026-12-13T05:07:07Z request, HEAD `baaca0d2`)
 
 - Working tree clean (`git status --porcelain` empty) before this handoff;
   no live or interrupted verification run — `.verify_snapshot/` and
@@ -123,11 +123,11 @@ SEED=42 python3 run_all_verification.py --extended    # 18 drivers (~21 min), ex
 SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if interrupted
 ```
 
-## This session's footprint (2026-12-13T04:58:13Z request)
+## This session's footprint (2026-12-13T05:07:07Z request)
 
 Created only because the user explicitly requested it. Changes limited
 to: this timestamped file (at
-`.handoff/handoff_2026-12-13T04-58-13Z_INITIAL_TASK.md`), the in-place
+`.handoff/handoff_2026-12-13T05-07-07Z_INITIAL_TASK.md`), the in-place
 update of canonical `ledger/HANDOFF.md`, `AGENT_HANDOFF.md`, and
 repointing the four existing canonical symlinks (`HANDOFF`, `CURRENT`,
 `CURRENT.md`, `.handoff.md`) to this file — no new alias names, no
