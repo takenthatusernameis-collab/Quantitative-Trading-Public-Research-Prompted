@@ -1,18 +1,18 @@
 # Agentic Work Session — Initial Task (durable handoff)
 
-**Timestamp (UTC):** 2026-12-13T03:35:42Z
-**Requested:** 2026-12-13T03:35:42Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-13T03:45:08Z
+**Requested:** 2026-12-13T03:45:08Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Project:** Quantitative-Trading-Public-Research-Prompted
 **Working directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Branch / HEAD:** `main` @ `7bbf471b440f02ba2848cb2065c5832d0955ec2d`, in sync with `origin/main` (0 ahead / 0 behind)
-**Supersedes:** `.handoff/handoff_2026-12-13T03-31-29Z_INITIAL_TASK.md` (2026-12-13T03:31:29Z)
+**Branch / HEAD:** `main` @ `4ce2a9cbfe5aacf4300050e5ad6526c99fc10de2`
+**Supersedes:** `.handoff/handoff_2026-12-13T03-35-42Z_INITIAL_TASK.md` (2026-12-13T03:35:42Z)
 **Canonical in-place copy:** `ledger/HANDOFF.md` (updated in place this session, same initial task)
 
 ## Read this first — anti-loop notice (do not skip)
 
 This exact request has been answered repeatedly, most recently at
-2026-12-13T03:31:29Z (4 minutes before this one). First-hand count this
-session: **10,806 of 11,119 tracked files (~97.2%)** match
+2026-12-13T03:35:42Z (10 minutes before this one). First-hand count this
+session: **10,808 of 11,121 tracked files (~97.2%)** match
 handoff/`INITIAL_TASK` patterns — the runaway handoff-refresh loop
 documented in the ledger (E652–E802). This file is bookkeeping, **not**
 the deliverable, and must not substitute for real work. The next session
@@ -30,11 +30,12 @@ stop** unless the user explicitly directs new work. Do not re-pin
 artifacts, run `--update`, overwrite goldens, commit verification
 output, or invent experiments.
 
-## Verified state (first-hand this session, 2026-12-13T03:35:42Z request, HEAD `7bbf471b`)
+## Verified state (first-hand this session, 2026-12-13T03:45:08Z request, HEAD `4ce2a9cb`)
 
 - Working tree clean before this handoff (`git status --short` empty
   apart from this file, `ledger/HANDOFF.md`, `AGENT_HANDOFF.md`, and the
-  four canonical symlink repoints); `main...origin/main` in sync (0/0).
+  four canonical symlink repoints; a guard-induced `__pycache__`
+  regeneration this session was restored with `git checkout --`).
 - `.verify_snapshot/` and `.verify_reports/` absent — no live or
   interrupted verification run; nothing to recover.
 - **Baseline guards re-run live this session — all PASS** (pure SHA-256
@@ -46,13 +47,13 @@ output, or invent experiments.
   suite — dependencies are NOT importable here (`numpy` →
   `ModuleNotFoundError`). Run
   `python3 -m pip install -r requirements.txt` first next session.
-- Close-out status (ledger E040, `ledger/RESEARCH_LEDGER.md:3821`):
-  novelty search exhausted on free public data; all other experiments
-  REJECTED or DATA-INFEASIBLE. Surviving validated strategies: TSM Pure
-  equity flagship (E010/E015, c2c Sharpe 1.724), Dollar-Neutral Low-Beta
-  Sort (E012/E013, 1.053, β≈0), Futures TSM 18m (E018, 0.841), Futures
-  Carry / realized roll yield (E017/E018, 0.523, near-significant),
-  Macro Momentum Brooks 2017 (E022, 0.006 c2c / 0.428 overnight, crisis
+- Close-out status (ledger E040, `ledger/RESEARCH_LEDGER.md`): novelty
+  search exhausted on free public data; all other experiments REJECTED
+  or DATA-INFEASIBLE. Surviving validated strategies: TSM Pure equity
+  flagship (E010/E015, c2c Sharpe 1.724), Dollar-Neutral Low-Beta Sort
+  (E012/E013, 1.053, β≈0), Futures TSM 18m (E018, 0.841), Futures Carry /
+  realized roll yield (E017/E018, 0.523, near-significant), Macro
+  Momentum Brooks 2017 (E022, 0.006 c2c / 0.428 overnight, crisis
   diversifier).
 
 ## Initial Task for the next session (do these in order, then stop)
@@ -69,7 +70,7 @@ output, or invent experiments.
    `python3 -c "import numpy, pandas, scipy"`.
 4. **Re-confirm the guards** — re-run `check_golden_baseline.py`,
    `check_goldens_clean.py`, `check_data_coverage.py` (all PASS at
-   2026-12-13T03:35:42Z; re-run them, don't trust this file).
+   2026-12-13T03:45:08Z; re-run them, don't trust this file).
 5. **Fast sanity check (offline)** — `SEED=42 bash scripts/check.sh` → PASS.
 6. **Run real verification** —
    `SEED=42 python3 run_all_verification.py --extended` (~21 min; quick
@@ -81,7 +82,7 @@ output, or invent experiments.
 7. **Report status to the user and stop.** If clean, the research is
    genuinely done (E001–E043) — say so. Do not invent experiments, and
    do not write another handoff as a side effect. (Cleanup of the
-   ~10,806 tracked handoff artifacts may be *proposed* to the user —
+   ~10,808 tracked handoff artifacts may be *proposed* to the user —
    never executed unreviewed.)
 8. **Only if the user explicitly asks for new research:** open a new
    pre-registered experiment (E044+) per project conventions — gates,
@@ -127,7 +128,7 @@ SEED=42 python3 run_all_verification.py --extended    # 18 drivers (~21 min), ex
 SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if interrupted
 ```
 
-## This session's footprint (2026-12-13T03:35:42Z request)
+## This session's footprint (2026-12-13T03:45:08Z request)
 
 Created only because the user explicitly requested it. Changes limited
 to: this timestamped file, the in-place update of canonical
