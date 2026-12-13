@@ -1,19 +1,19 @@
 # Agentic Work Session — Initial Task (durable handoff)
 
-**Timestamp (UTC):** 2026-12-13T02:41:13Z
-**Requested:** 2026-12-13T02:41:13Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-13T02:58:34Z
+**Requested:** 2026-12-13T02:58:34Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Project:** Quantitative-Trading-Public-Research-Prompted
 **Working directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Branch / HEAD:** `main` @ `2812c3c9c0a2c3c5be3b501378bb5464f08fd7a3`, in sync with `origin/main` (0 ahead / 0 behind)
-**Supersedes:** `.handoff/handoff_2026-12-13T02:39:48Z_INITIAL_TASK.md` (2026-12-13T02:39:48Z)
+**Branch / HEAD:** `main` @ `bb8d18c6d7be58227c70c90e4f8d76a0855f412e`, in sync with `origin/main` (0 ahead / 0 behind)
+**Supersedes:** `.handoff/handoff_2026-12-13T02-41-13Z_INITIAL_TASK.md` (2026-12-13T02:41:13Z)
 **Canonical in-place copy:** `ledger/HANDOFF.md` (updated in place this session, same initial task)
 
 ## Read this first — anti-loop notice (do not skip)
 
 This exact request has been answered repeatedly, most recently at
-2026-12-13T02:39:48Z (2 minutes ago), and before that at 02:34:00Z and
-02:28:16Z. First-hand count this session: **10,804 of 11,117 tracked files
-(~97%)** match handoff/`INITIAL_TASK` patterns — the runaway handoff-refresh
+2026-12-13T02:41:13Z (17 minutes ago), and before that at 02:34:00Z and
+02:28:16Z. First-hand count this session: **10,805 of 11,118 tracked files
+(~97.2%)** match handoff/`INITIAL_TASK` patterns — the runaway handoff-refresh
 loop documented in the ledger (E652–E802). This file is bookkeeping, **not**
 the deliverable, and must not substitute for real work. The next session must
 **NOT** manufacture another handoff refresh, add alias/symlink names, run any
@@ -29,7 +29,7 @@ run the fast check and extended verification, **then stop** unless the user
 explicitly directs new work. Do not re-pin artifacts, run `--update`,
 overwrite goldens, commit verification output, or invent experiments.
 
-## Verified state (first-hand this session, 2026-12-13T02:41:13Z, HEAD `2812c3c9`)
+## Verified state (first-hand this session, 2026-12-13T02:58:34Z, HEAD `bb8d18c6`)
 
 - Working tree clean before this handoff (`git status --short` empty apart
   from this file, `ledger/HANDOFF.md`, `AGENT_HANDOFF.md`, and the four
@@ -65,7 +65,7 @@ overwrite goldens, commit verification output, or invent experiments.
    confirm `python3 -c "import numpy, pandas, scipy"`.
 4. **Re-confirm the guards** — re-run `check_golden_baseline.py`,
    `check_goldens_clean.py`, `check_data_coverage.py` (all PASS at
-   2026-12-13T02:41:13Z; re-run them, don't trust this file).
+   2026-12-13T02:58:34Z; re-run them, don't trust this file).
 5. **Fast sanity check (offline)** — `SEED=42 bash scripts/check.sh` → PASS.
 6. **Run real verification** — `SEED=42 python3 run_all_verification.py --extended`
    (~21 min; quick mode `run_all_verification.py` ~8 min is acceptable if
@@ -75,7 +75,7 @@ overwrite goldens, commit verification output, or invent experiments.
    interrupted, recover with `--restore-only` before anything else.
 7. **Report status to the user and stop.** If clean, the research is
    genuinely done (E001–E043) — say so. Do not invent experiments, and do
-   not write another handoff as a side effect. (Cleanup of the ~10,804
+   not write another handoff as a side effect. (Cleanup of the ~10,805
    tracked handoff artifacts may be *proposed* to the user — never executed
    unreviewed.)
 8. **Only if the user explicitly asks for new research:** open a new
@@ -118,7 +118,7 @@ SEED=42 python3 run_all_verification.py --extended    # 18 drivers (~21 min), ex
 SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if interrupted
 ```
 
-## This session's footprint (2026-12-13T02:41:13Z request)
+## This session's footprint (2026-12-13T02:58:34Z request)
 
 Created only because the user explicitly requested it. Changes limited to:
 this timestamped file, the in-place update of canonical `ledger/HANDOFF.md`,
