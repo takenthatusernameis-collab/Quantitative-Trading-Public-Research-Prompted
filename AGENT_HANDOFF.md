@@ -3,9 +3,9 @@
 The current initial task message for the next agentic work session is the
 timestamped file:
 
-**`.handoff/handoff_2026-12-13T04-19-58Z_INITIAL_TASK.md`** (2026-12-13T04:19:58Z)
+**`.handoff/handoff_2026-12-13T04-43-27Z_INITIAL_TASK.md`** (2026-12-13T04:43:27Z)
 
-Canonical copies/pointers (updated 2026-12-13T04:19:58Z): `ledger/HANDOFF.md`
+Canonical copies/pointers (updated 2026-12-13T04:43:27Z): `ledger/HANDOFF.md`
 (tracked copy, updated in place), root `.handoff.md`, `CURRENT.md`, `CURRENT`,
 `HANDOFF` (symlinks), and this `AGENT_HANDOFF.md`.
 Ignore all other `handoff_*`/`HANDOFF_*`/`*_INITIAL_TASK*` files and mirror

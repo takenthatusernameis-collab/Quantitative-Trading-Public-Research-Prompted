@@ -1,23 +1,24 @@
 # Agentic Work Session — Initial Task (durable handoff)
 
-**Timestamp (UTC):** 2026-12-13T04:19:58Z
-**Requested:** 2026-12-13T04:19:58Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-13T04:43:27Z
+**Requested:** 2026-12-13T04:43:27Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Project:** Quantitative-Trading-Public-Research-Prompted
 **Working directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Branch / HEAD:** `main` @ `65f12af2a4e1e53557bab0e1953005b9718bd603`
-**Supersedes:** `.handoff/handoff_2026-12-13T03-45-08Z_INITIAL_TASK.md` (2026-12-13T03:45:08Z)
+**Branch / HEAD:** `main` @ `b01fcbe7ca5742b640cce6953776dc5779f11815`
+**Supersedes:** `.handoff/handoff_2026-12-13T04-19-58Z_INITIAL_TASK.md` (2026-12-13T04:19:58Z)
 **Canonical in-place copy:** `ledger/HANDOFF.md` (updated in place this session, same initial task)
 
 ## Read this first — anti-loop notice (do not skip)
 
 This exact request has been answered repeatedly, most recently at
-2026-12-13T03:45:08Z. First-hand count this
-session: tracked files match handoff/`INITIAL_TASK` patterns — the runaway
-handoff-refresh loop documented in the ledger (E652–E802). This file is
-bookkeeping, **not** the deliverable, and must not substitute for real
-work. The next session must **NOT** manufacture another handoff refresh,
-add alias/symlink names, run any repoint script, or append a ledger
-E-entry for a handoff — unless the user explicitly asks again.
+2026-12-13T04:19:58Z. First-hand count this session:
+`git ls-files | grep -ciE 'handoff|INITIAL_TASK'` → **10811** tracked
+files match handoff/`INITIAL_TASK` patterns (1467 under `.handoff/` alone)
+— the runaway handoff-refresh loop documented in the ledger (E652–E802).
+This file is bookkeeping, **not** the deliverable, and must not substitute
+for real work. The next session must **NOT** manufacture another handoff
+refresh, add alias/symlink names, run any repoint script, or append a
+ledger E-entry for a handoff — unless the user explicitly asks again.
 Deliberately, **no ledger E-entry was added this session**. Do the real
 work below, report, and stop.
 
@@ -30,15 +31,16 @@ stop** unless the user explicitly directs new work. Do not re-pin
 artifacts, run `--update`, overwrite goldens, commit verification
 output, or invent experiments.
 
-## Verified state (first-hand this session, 2026-12-13T04:19:58Z request, HEAD `65f12af2`)
+## Verified state (first-hand this session, 2026-12-13T04:43:27Z request, HEAD `b01fcbe7`)
 
 - Working tree clean (`git status --porcelain` empty) before this handoff;
   no live or interrupted verification run — `.verify_snapshot/` and
   `.verify_reports/` absent.
 - **Not run this session:** `scripts/check.sh` and the verification
   suite — dependencies are NOT importable here
-  (`numpy` → `ModuleNotFoundError`). Run `python3 -m pip install -r
-  requirements.txt` first next session, then re-run the guards.
+  (`numpy` → `ModuleNotFoundError`, re-confirmed this session). Run
+  `python3 -m pip install -r requirements.txt` first next session, then
+  re-run the guards.
 - **Baseline guards re-run live this session — all PASS** (pure SHA-256
   comparisons, no numpy needed):
   - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
@@ -121,11 +123,11 @@ SEED=42 python3 run_all_verification.py --extended    # 18 drivers (~21 min), ex
 SEED=42 python3 run_all_verification.py --restore-only  # recover goldens if interrupted
 ```
 
-## This session's footprint (2026-12-13T04:19:58Z request)
+## This session's footprint (2026-12-13T04:43:27Z request)
 
 Created only because the user explicitly requested it. Changes limited
 to: this timestamped file (at
-`.handoff/handoff_2026-12-13T04-19-58Z_INITIAL_TASK.md`), the in-place
+`.handoff/handoff_2026-12-13T04-43-27Z_INITIAL_TASK.md`), the in-place
 update of canonical `ledger/HANDOFF.md`, `AGENT_HANDOFF.md`, and
 repointing the four existing canonical symlinks (`HANDOFF`, `CURRENT`,
 `CURRENT.md`, `.handoff.md`) to this file — no new alias names, no
