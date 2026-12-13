@@ -1,15 +1,15 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-13T18:04:48Z
+**Timestamp (UTC):** 2026-12-13T18:08:42Z
 **Requested:** "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `7016a823086c546e9ff69854f711dade00db2139`, in sync with `origin/main` (0 ahead / 0 behind)
-**Durable artifact:** this file, `handoff_2026-12-13T18-04-48Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`.
-**Supersedes:** `handoff_2026-12-13T17-04-15Z_INITIAL_TASK.md` (ledger E807, the previously canonical revision).
+**Branch / HEAD at handoff:** `main` @ `bde015066867466a2f734081fda0dc0355bec769`, in sync with `origin/main` (0 ahead / 0 behind)
+**Durable artifact:** this file, `handoff_2026-12-13T18-08-42Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`.
+**Supersedes:** `handoff_2026-12-13T18-04-48Z_INITIAL_TASK.md` (ledger E808, the previously canonical revision).
 
 > **Read this first — the loop warning.** This repo carries a documented runaway
-> handoff-refresh loop (ledger E652–E807): the same request has repeatedly been
+> handoff-refresh loop (ledger E652–E808): the same request has repeatedly been
 > answered by writing *another* handoff instead of work. The E803 session
 > counted 11,138 tracked files and 4,119 root `handoff*`/`HANDOFF*` entries
 > (not re-counted this session, to avoid adding to the clutter). Ignore all
@@ -57,12 +57,12 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-13T18:04Z, not timeless)
+## State verified first-hand this session (2026-12-13T18:08Z, not timeless)
 
-- HEAD `7016a823086c546e9ff69854f711dade00db2139` == `origin/main` (0/0);
+- HEAD `bde015066867466a2f734081fda0dc0355bec769` == `origin/main` (0/0);
   working tree clean apart from this handoff's own changes (a stray modified
-  `src/__pycache__/cache_keys.cpython-312.pyc` was restored to HEAD before this
-  handoff was written).
+  `src/__pycache__/cache_keys.cpython-312.pyc` from running the guards was
+  restored to HEAD before this handoff was written).
 - **Baseline CLEAN** — all three guards PASS (re-confirmed just now, this session):
   `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT;
   `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD;
@@ -73,7 +73,7 @@
   the guards above are pure SHA-256 comparisons and pass without them, but
   `scripts/check.sh` / drivers need `pip install -r requirements.txt` first.
 - `data/panel.parquet` absent from the working tree and not git-tracked
-  (carried forward from the E803–E807 handoffs; the 35 pinned data inputs above
+  (carried forward from the E803–E808 handoffs; the 35 pinned data inputs above
   are unaffected). Any driver needing it would risk a non-reproducible live
   download — surface this rather than silently proceeding.
 
@@ -109,14 +109,12 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request in the 2026-12-13T18:04:48Z session;
-  state above was verified live in this session before writing (never re-verified
-  on trust from prior handoffs).
+- Written at the user's explicit request in the 2026-12-13T18:08:42Z session
+  (request received 2026-12-13T18:07:58Z); state above was verified live in
+  this session before writing (never re-verified on trust from prior handoffs).
 - Changes made by this session: this root file, the identical in-place rewrite of
-  `ledger/HANDOFF.md`, one appended ledger entry (E808), in-place repointing of
+  `ledger/HANDOFF.md`, one appended ledger entry (E809), in-place repointing of
   the pre-existing root stable symlinks (`.handoff.md`, `CURRENT.md`,
   `current.md`, `HANDOFF`, `handoff__INITIAL_TASK.md`) to this file, and updating
   the `AGENT_HANDOFF.md` pointer. No new alias names, no mirror directories, no
   `scripts/repoint_handoff.py` run.
-- No code, experiments, goldens, baselines, or data were modified; no verification
-  suite was run; no commit was made (left for the checkpoint process / explicit direction).
