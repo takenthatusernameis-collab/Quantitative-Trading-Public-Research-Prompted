@@ -3,14 +3,14 @@
 The current initial task message for the next agentic work session is the
 timestamped file:
 
-**`handoff_2026-12-13T20-21-53Z_INITIAL_TASK.md`** (2026-12-13T20:21:53Z)
+**`handoff_2026-12-13T20-44-14Z_INITIAL_TASK.md`** (2026-12-13T20:44:14Z)
 
 Canonical copy: `ledger/HANDOFF.md` (identical tracked copy). Root stable
 symlinks `.handoff.md`, `CURRENT.md`, `current.md`, `HANDOFF`,
 `handoff__INITIAL_TASK.md` have been repointed in place to the same file.
 Ignore all other `handoff_*`/`HANDOFF*`/`*_INITIAL_TASK*` files and mirror
 symlinks in the root and `.handoff/` — they are stale clutter from the
-E652–E815 handoff-refresh loop. Do not create more of them; do not manufacture
+E652–E816 handoff-refresh loop. Do not create more of them; do not manufacture
 another refresh unless the user explicitly asks again.
 
 Read that file (or `ledger/HANDOFF.md`) and `AGENTS.md` first; provision
