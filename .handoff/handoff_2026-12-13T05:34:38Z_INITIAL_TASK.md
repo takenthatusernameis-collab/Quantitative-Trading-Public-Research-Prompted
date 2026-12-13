@@ -1,17 +1,17 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-12-13T19:30:52Z
-**Session ID**: Initial handoff for next agentic session
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Timestamp**: 2026-12-13T19:47:54Z
+**Session ID**: Initial handoff created by user request
+**Project**: Quantitative-Trading-Public-Research-Prompted
 
-## Project Context
+## Project Status
 
-This is a quantitative trading research repository covering 2014–2026 US equities, futures, and macro data. Research phase is complete (E001–E043). Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
+Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
 
-## Key Commands
+## Verification Commands
 
 ```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
+# Fast convention-robustness check (~seconds)
 SEED=42 bash scripts/check.sh
 
 # Quick full verification (~8 min)
@@ -24,15 +24,22 @@ SEED=42 python3 run_all_verification.py --extended
 SEED=42 python3 run_all_verification.py --full
 ```
 
-## Critical Notes
+## Key Artifacts
 
-1. **Golden files**: `experiments/*.json` are committed artifacts. Verification suite backs them up before re-running and restores afterward.
-2. **Never leave verification half-finished**: Use `SEED=42 python3 run_all_verification.py --restore-only` to recover if interrupted.
-3. **Data**: Cached parquet in `data/` (gitignored except pinned vintages). Cache coverage is enforced invariant.
-4. **Dependencies**: `pip install -r requirements.txt` (numpy, pandas, scipy, pyarrow, statsmodels, yfinance)
+- **Golden baselines**: `experiments/*.json` (canonical research artifacts)
+- **Ledger**: `ledger/RESEARCH_LEDGER.md` (validated strategies)
+- **Data cache**: `data/` (gitignored except pinned vintages)
+- **Golden baseline SHA-256s**: `ledger/golden_baseline.json`
+- **Data baseline SHA-256s**: `ledger/data_baseline.json`
 
-## Next Steps for New Session
+## Important Notes
 
-- Run `SEED=42 bash scripts/check.sh` to verify environment
-- Check `ledger/RESEARCH_LEDGER.md` for current strategy status
-- Review any open issues or TODOs in the codebase
+- Verification suite backs up golden files before re-running and restores them afterward
+- Never commit verification output — restore with `--restore-only` if interrupted
+- `SEED=42` required for reproducibility
+- `QUANT_RESEARCH_OFFLINE=1` enforced during verification
+- CI workflow template at `.github/workflow-templates/verification-gate.yml` (maintainer must create actual workflow)
+
+## Next Steps
+
+Run `SEED=42 bash scripts/check.sh` to verify environment integrity before proceeding.
