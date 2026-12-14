@@ -1,38 +1,36 @@
 # Initial Task for the Next Agentic Work Session
 
-**Timestamp**: 2026-12-14T07:07:07Z (UTC; message time for this handoff request)
-**Requested**: "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
-**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Branch / HEAD at handoff**: `main` @ `f35803ec` ("chore(kilo): checkpoint agent session")
+**Timestamp**: 2026-12-14T07:08:23Z (UTC)
+**Requested**: 2026-12-14T07:07:47Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Working directory**: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+**Branch / HEAD at handoff**: `main` @ `1affb5211219656b621909435fad519123b47af3` == `origin/main`
 **Project**: Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase is **complete (E001–E043)**; surviving validated strategies are in `ledger/RESEARCH_LEDGER.md`.
-**Supersedes**: `.handoff/handoff_2026-12-14T06:38:19Z_INITIAL_TASK.md` (kept intact). Identical copy: `ledger/HANDOFF.md`.
+**Supersedes**: `handoff_2026-12-14T07:07:07Z_INITIAL_TASK.md` (kept intact in `.handoff/`). Identical canonical copy: `ledger/HANDOFF.md`.
 
-> **Clutter warning — read before searching for handoffs:** this repo carries thousands of stale `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` files and mirror symlinks. Ignore all of them. The authoritative handoff is this timestamped file (and its `ledger/HANDOFF.md` copy). Do **not** create more alias names or run repoint scripts.
+> **Clutter warning — read first:** this repo carries thousands of stale `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` files and mirror symlinks (many dangling). Ignore all of them. The authoritative handoff is this timestamped file and its identical copy at `ledger/HANDOFF.md`. Do **not** create new alias names, mirror dirs, or repoint scripts, and do not manufacture another handoff-refresh entry as a substitute for work.
 
 ## START HERE — paste-ready initial task
 
 > Work in `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`.
 >
 > 1. Read `AGENTS.md` in full before touching anything. It is authoritative for commands, golden-file integrity, and reproducibility rules.
-> 2. Establish a trustworthy baseline before doing substantive work:
->    - Confirm `git status` is clean (apart from this handoff's own alias repoint) and note the current HEAD.
->    - If `python3 -c "import pandas"` fails, create/activate a venv and run `pip install -r requirements.txt` first. Do not draw conclusions from checks run without dependencies installed.
->    - Run `SEED=42 bash scripts/check.sh` and record the result verbatim (pass, or the exact failures).
-> 3. Report the baseline status to the user. If no substantive task was given with this handoff, **stop there** — the research phase is complete; do not invent or launch new experiments on your own.
-> 4. If a substantive task follows, any new experiment must be pre-registered (gates, falsification expectations, sensitivity grid) before execution, per `AGENTS.md`. Goalposts are never moved post-hoc.
+> 2. Confirm `git status` is clean apart from this handoff's own changes, and note the current HEAD.
+> 3. If `python3 -c "import numpy"` fails, create/activate a venv and run `pip install -r requirements.txt` first. Do not draw conclusions from dep-less checks (`scripts/check.sh` needs numpy/pandas).
+> 4. Run the pure guards, then `SEED=42 bash scripts/check.sh`; record results verbatim.
+> 5. Report the baseline status to the user. If no substantive task accompanies this handoff, **stop there** — research is complete; do not invent or launch new experiments.
+> 6. If a substantive task follows, any new experiment must be pre-registered (gates, falsification expectations, sensitivity grid) before execution, per `AGENTS.md`. Goalposts are never moved post-hoc.
 
-## Observed state at handoff (verified 2026-12-14T07:06Z, do not treat as timeless)
+## Observed state at handoff (verified 2026-12-14T07:08Z — re-verify, do not treat as timeless)
 
-- Working tree was **clean** at HEAD `f35803ec` on branch `main` before this handoff file was written (`git status --short` empty).
-- No substantive task was given with this handoff; the research phase is complete. The next session's first job is environment setup + a re-run of `check.sh` for a trustworthy baseline. Do not re-pin any baseline to make errors disappear.
-- Dependencies still not installed in system Python (`ModuleNotFoundError: No module named 'pandas'`); environment setup is the first priority.
+- Working tree clean at HEAD `1affb521` (= `origin/main`) before this handoff was written; `.verify_snapshot/` and `.verify_reports/` absent.
+- **Baseline CLEAN, re-confirmed first-hand this session** (`PYTHONDONTWRITEBYTECODE=1`, no numpy needed): `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH; `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD; `check_data_coverage.py` → ALL 35 PINNED DATA INPUTS PRESENT, TRACKED AND UNCHANGED; `git diff HEAD -- experiments/ data/` empty.
+- Dependencies NOT importable in system Python this session (`numpy` → `ModuleNotFoundError`); provisioning is the next session's first step before `check.sh`.
+- No substantive task was given with this handoff, and no new research was performed here.
 
-## Invariants — do not violate (see `AGENTS.md` for the full text)
+## Invariants — do not violate (full text in `AGENTS.md`)
 
-- **Seed**: always `SEED=42` (walk-forward + placebo RNG).
-- **Goldens**: `experiments/*.json` are the canonical committed artifacts (SHA-256 pinned in `ledger/golden_baseline.json`). Never commit verification output. Replacing a golden requires deliberate re-pinning recorded in the ledger first.
-- **Data**: offline reproduction is enforced (`QUANT_RESEARCH_OFFLINE=1` in the suite; pinned vintages in `ledger/data_baseline.json` / `data/vintages.json`). A cache miss silently becomes a live yfinance download, which is **not** bit-reproducible.
-- **Convention**: close-to-close is the v1.2.3 primary convention; overnight decomposition is reported alongside for every strategy.
-- **Pre-registration**: every experiment driver carries a `pre_registered` block and a docstring with gates/falsification expectations before execution.
-- **CI**: the GitHub workflow file cannot be created by automated agents; `make check` / `make verify*` are the local equivalents.
-filePath: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted/.handoff/handoff_2026-12-14T07:06:48Z_INITIAL_TASK.md
+- **Seed**: always `SEED=42`.
+- **Goldens**: `experiments/*.json` are canonical, SHA-256-pinned in `ledger/golden_baseline.json`. Never commit verification output; never re-pin to silence a mismatch — restore with `SEED=42 python3 run_all_verification.py --restore-only` / `git checkout -- experiments/` instead.
+- **Data**: offline reproduction enforced (`QUANT_RESEARCH_OFFLINE=1`; pinned vintages). A cache miss becomes a non-bit-reproducible live yfinance download.
+- **Convention**: close-to-close primary (v1.2.3); overnight decomposition reported alongside.
+- **CI**: workflow file cannot be created by automated agents; `make check` / `make verify*` are the local equivalents.
