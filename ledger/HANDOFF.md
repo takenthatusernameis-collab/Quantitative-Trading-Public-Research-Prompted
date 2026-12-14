@@ -1,6 +1,6 @@
 # Initial Task for the Next Agentic Work Session
 
-**Timestamp**: 2026-12-14T07:06:19Z (UTC; message time for this handoff request)
+**Timestamp**: 2026-12-14T07:07:07Z (UTC; message time for this handoff request)
 **Requested**: "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 **Branch / HEAD at handoff**: `main` @ `f35803ec` ("chore(kilo): checkpoint agent session")
@@ -35,4 +35,4 @@
 - **Convention**: close-to-close is the v1.2.3 primary convention; overnight decomposition is reported alongside for every strategy.
 - **Pre-registration**: every experiment driver carries a `pre_registered` block and a docstring with gates/falsification expectations before execution.
 - **CI**: the GitHub workflow file cannot be created by automated agents; `make check` / `make verify*` are the local equivalents.
-filePath: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted/.handoff/handoff_2026-12-14T07:06:19Z_INITIAL_TASK.md
+filePath: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted/.handoff/handoff_2026-12-14T07:06:48Z_INITIAL_TASK.md
