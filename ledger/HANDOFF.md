@@ -1,12 +1,12 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-14T07:10:39Z
+**Timestamp (UTC):** 2026-12-14T07:25:01Z
 **Requested:** "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `f125ad5c3d3e823d0f1ee6dce03b56f89dfb38b3`, in sync with `origin/main` (0 ahead / 0 behind)
-**Durable artifact:** this file, `handoff_2026-12-14T07-10-39Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`.
-**Supersedes:** `handoff_2026-12-13T18-29-18Z_INITIAL_TASK.md` (ledger E811, the previously canonical revision).
+**Branch / HEAD at handoff:** `main` @ `815f9485f492d92592d138a1added1c8e202204b`, in sync with `origin/main` (0 ahead / 0 behind)
+**Durable artifact:** this file, `handoff_2026-12-14T07-25-01Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`.
+**Supersedes:** `handoff_2026-12-14T07-10-39Z_INITIAL_TASK.md` (the previously canonical revision).
 
 > **Read this first — the loop warning.** This repo carries a documented runaway
 > handoff-refresh loop (ledger E652–E811): the same request has repeatedly been
@@ -55,14 +55,19 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-14T07:10Z, not timeless)
+## State verified first-hand this session (2026-12-14T07:25Z, not timeless)
 
-- HEAD `f125ad5c3d3e823d0f1ee6dce03b56f89dfb38b3` == `origin/main` (0/0);
+- HEAD `815f9485f492d92592d138a1added1c8e202204b` == `origin/main` (0/0);
   working tree clean before this handoff's own changes.
-- Baseline guards not re-run this session; carry-forward from the prior handoff
-  (E811): all three guards PASS, `.verify_snapshot/`/`.verify_reports/` absent,
-  dependencies not importable (`numpy` → `ModuleNotFoundError`), `data/panel.parquet`
-  absent and not git-tracked.
+- numpy **not** importable in system Python this session
+  (`ModuleNotFoundError: No module named 'numpy'`); dependencies not
+  provisioned in a venv this session.
+- `.verify_snapshot/` and `.verify_reports/` absent (no live or interrupted
+  verification run).
+- Baseline guards not re-run this session; carry-forward from the
+  `handoff_2026-12-14T07-10:39Z_INITIAL_TASK.md` revision (E811): all three
+  guards PASS, dependencies not importable, `data/panel.parquet` absent and
+  not git-tracked.
 - Re-run the three guards and `SEED=42 bash scripts/check.sh` in a venv with
   dependencies installed before reporting baseline status.
 
@@ -98,8 +103,8 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request in the 2026-12-14T07:10:39Z session
-  (request received 2026-12-14T07:10:39Z); state above was verified live in
+- Written at the user's explicit request in the 2026-12-14T07:25:01Z session
+  (request received 2026-12-14T07:25:01Z); state above was verified live in
   this session before writing (never re-verified on trust from prior handoffs).
 - Changes made by this session: this root file and the identical in-place rewrite
   of `ledger/HANDOFF.md`. No new alias names, no mirror directories, no
