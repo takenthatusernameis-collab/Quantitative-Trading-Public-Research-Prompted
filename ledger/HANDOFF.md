@@ -1,13 +1,13 @@
 # Initial Task for the Next Agentic Work Session
 
-**Timestamp**: 2026-12-14T06:38:19Z (UTC; message time for this handoff request)
+**Timestamp**: 2026-12-14T07:01:09Z (UTC; message time for this handoff request)
 **Requested**: "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Branch / HEAD at handoff**: `main` @ `ad4ad91d` ("chore(kilo): checkpoint agent session")
+**Branch / HEAD at handoff**: `main` @ `2ba77414` ("chore(kilo): checkpoint agent session")
 **Project**: Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase is **complete (E001–E043)**; surviving validated strategies are in `ledger/RESEARCH_LEDGER.md`.
-**Supersedes**: `.handoff/handoff_2026-12-14T06:34:16Z_INITIAL_TASK.md` (kept intact). Identical copy: `ledger/HANDOFF.md`. Root stable aliases (`.handoff.md`, `CURRENT.md`, `current.md`, `HANDOFF`, `HANDOFF.md`, `CURRENT`, `INITIAL_TASK.md`, etc. — root-level symlinks formerly pointing at the 05:23:53 file) have been repointed to this file; `AGENT_HANDOFF.md` points here too.
+**Supersedes**: `.handoff/handoff_2026-12-14T06:38:19Z_INITIAL_TASK.md` (kept intact). Identical copy: `ledger/HANDOFF.md`. Existing root stable aliases (`.handoff.md`, `CURRENT.md`, `current.md`, `HANDOFF`, `HANDOFF.md`, `CURRENT`, `INITIAL_TASK.md`, `AGENT_HANDOFF.md`) have been repointed to this file. No new alias names were created.
 
-> **Clutter warning — read before searching for handoffs:** this repo carries thousands of stale `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` files and mirror symlinks (root, `.handoff/`, `.kilo/handoff/`, `HANDOFFS/`, `handoff/`), many still pointing at the 05:12:20 handoff. Ignore all of them. The authoritative handoff is this timestamped file (and its `ledger/HANDOFF.md` copy). Do **not** create more alias names or run repoint scripts.
+> **Clutter warning — read before searching for handoffs:** this repo carries thousands of stale `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` files and mirror symlinks (root, `.handoff/`, `.kilo/handoff/`, `HANDOFFS/`, `handoff/`), many still pointing at older handoffs. Ignore all of them. The authoritative handoff is this timestamped file (and its `ledger/HANDOFF.md` copy). Do **not** create more alias names or run repoint scripts beyond repointing the existing stable aliases listed above.
 
 ## START HERE — paste-ready initial task
 
@@ -15,17 +15,17 @@
 >
 > 1. Read `AGENTS.md` in full before touching anything. It is authoritative for commands, golden-file integrity, and reproducibility rules.
 > 2. Establish a trustworthy baseline before doing substantive work:
->    - Confirm `git status` is clean (apart from this handoff's own alias repoint) and note the current HEAD.
->    - If `python3 -c "import pandas"` fails (verified failing again at 2026-12-13T05:26Z), create/activate a venv and run `pip install -r requirements.txt` first. Do not draw conclusions from checks run without dependencies installed.
+>    - Confirm `git status` is clean (apart from this handoff's own changes) and note the current HEAD.
+>    - If `python3 -c "import pandas"` fails (re-verified failing at 2026-12-14T07:01Z), create/activate a venv and run `pip install -r requirements.txt` first. Do not draw conclusions from checks run without dependencies installed.
 >    - Run `SEED=42 bash scripts/check.sh` and record the result verbatim (pass, or the exact failures).
 > 3. Report the baseline status to the user. If no substantive task was given with this handoff, **stop there** — the research phase is complete; do not invent or launch new experiments on your own.
 > 4. If a substantive task follows, any new experiment must be pre-registered (gates, falsification expectations, sensitivity grid) before execution, per `AGENTS.md`. Goalposts are never moved post-hoc.
 
-## Observed state at handoff (verified 2026-12-14T06:38Z, do not treat as timeless)
+## Observed state at handoff (verified 2026-12-14T07:01Z, do not treat as timeless)
 
-- Working tree was **clean** at HEAD `ad4ad91d` on branch `main` before this handoff file was written (`git status --short` empty).
+- Working tree was **clean** at HEAD `2ba77414` on branch `main` before this handoff file was written (`git status --short` empty).
 - `python3 -c "import pandas"` still fails in this environment (`ModuleNotFoundError: No module named 'pandas'`) — dependencies are not installed in system Python. Re-confirmed this session; therefore **no trustworthy `check.sh` result exists yet in this environment**.
-- `data/panel.parquet` is absent from the working tree and not git-tracked (pinned in `ledger/data_baseline.json`); a driver needing it would fall back to a live download. Carried forward from the 05:23:53 handoff's `check.sh` run, which also reported `tests.test_data_coverage` erroring (3 errors / 13 tests) for the missing dependency.
+- `data/panel.parquet` is absent from the working tree and not git-tracked (pinned in `ledger/data_baseline.json`); a driver needing it would fall back to a live download. Carried forward from earlier handoffs, which also reported `tests.test_data_coverage` erroring for the missing dependency.
 - First job of the next session is therefore environment setup (START HERE step 2), then a re-run of `check.sh` for a trustworthy baseline. Do not re-pin any baseline to make errors disappear.
 
 ## Invariants — do not violate (see `AGENTS.md` for the full text)
@@ -63,5 +63,3 @@ SEED=42 python3 run_all_verification.py --restore-only
 3. `git status` clean apart from intended changes; `experiments/` goldens byte-identical to HEAD (golden guards pass). If `.pyc` noise appears from running checks, restore it (`git checkout -- <__pycache__ dirs>`) rather than committing it.
 4. Any failure beyond missing dependencies / the missing `data/panel.parquet` input is **reported, not hidden**: no re-pinning, no `--update` flags, no hand-editing goldens or baselines to force green. Stop and surface it.
 5. Only then proceed to the user's substantive task, if one was provided.
-
-(End of file - total 65 lines)
