@@ -1,12 +1,12 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-15T02:38:53Z
-**Requested:** 2026-12-15T02:38:25Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-15T02:39:45Z
+**Requested:** 2026-12-15T02:39:22Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `1fb525fcd2895955e35cad7800164332c695f028`, in sync with `origin/main` (0 ahead / 0 behind)
-**Durable artifacts:** this file, `handoff_2026-12-15T02-38-53Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Existing top-level pointers (`.handoff.md`, `CURRENT.md`, `current.md`, `AGENT_HANDOFF.md`, `HANDOFF`, `handoff__INITIAL_TASK.md`) are symlinks repointed to this file.
-**Supersedes:** `ledger/HANDOFF.md` revision `handoff_2026-12-14T07-34-37Z_INITIAL_TASK.md`.
+**Branch / HEAD at handoff:** `main` @ `ae87121f8b4ec4dc178fa6bb99ada4275d4a7d83`, in sync with `origin/main` (0 ahead / 0 behind)
+**Durable artifacts:** this file, `handoff_2026-12-15T02-39-45Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Existing top-level pointers (`.handoff.md`, `CURRENT.md`, `current.md`, `AGENT_HANDOFF.md`, `HANDOFF`, `handoff__INITIAL_TASK.md`) are symlinks repointed to this file.
+**Supersedes:** `handoff_2026-12-15T02-38-53Z_INITIAL_TASK.md` (and its identical copy at `ledger/HANDOFF.md`).
 
 > **Read this first — the loop warning.** This repo carries a documented runaway
 > handoff-refresh loop (ledger E652–E811): the same request has repeatedly been
@@ -58,9 +58,9 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-15T02:38Z, not timeless)
+## State verified first-hand this session (2026-12-15T02:39Z, not timeless)
 
-- HEAD `1fb525fcd2895955e35cad7800164332c695f028` == `origin/main` (0/0);
+- HEAD `ae87121f8b4ec4dc178fa6bb99ada4275d4a7d83` == `origin/main` (0/0);
   `git status --short --branch` clean (`## main...origin/main`) before this
   handoff's own changes.
 - Baseline CLEAN, re-confirmed first-hand this session
@@ -68,7 +68,7 @@
   `check_golden_baseline.py` → `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT` (exit 0);
   `check_goldens_clean.py` → `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD` (exit 0);
   `check_data_coverage.py` → `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED` (exit 0);
-  `git diff HEAD -- experiments/ data/` empty.
+  `git diff HEAD -- experiments/ data/` empty (0 lines).
 - numpy **not** importable in system Python this session
   (`ModuleNotFoundError: No module named 'numpy'`, Python 3.12.3);
   dependencies not provisioned in a venv this session. `scripts/check.sh`
@@ -114,9 +114,10 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request in the 2026-12-15T02:38:25Z session
-  (this file timestamped 2026-12-15T02:38:53Z); state above was verified live in
-  this session before writing (never re-verified on trust from prior handoffs).
+- Written at the user's explicit request in the 2026-12-15T02:39:22Z session
+  (this file timestamped 2026-12-15T02:39:45Z); state above was verified live in
+  this session before writing (never re-verified on trust from prior handoffs,
+  including the superseded 2026-12-15T02:38:53Z handoff one minute earlier).
 - Changes made by this session: this root file, the identical in-place rewrite
   of `ledger/HANDOFF.md`, and repointing the pre-existing top-level handoff
   symlinks listed above to this file. No new alias names, no mirror directories,
