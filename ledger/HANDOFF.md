@@ -1,21 +1,23 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-15T22:16:51Z
-**Requested:** 2026-12-15T22:16:51Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-15T22:18:04Z
+**Requested:** 2026-12-15T22:17:38Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `9e8cf747b7b9e6b2231eeb698c50fbeb3994f840`, in sync with `origin/main` (0 ahead / 0 behind), working tree clean apart from this handoff's own changes.
-**Durable artifacts:** this file at repo root; identical canonical copy at `ledger/HANDOFF.md`.
-**Supersedes:** `handoff_2026-12-15T22-15-41Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
+**Branch / HEAD at handoff:** `main` @ `28fd0a45c1568c5d236fb98c841b4015ead19a5d`, in sync with `origin/main` (0 ahead / 0 behind), working tree clean apart from this handoff's own changes.
+**Durable artifacts:** this file, `handoff_2026-12-15T22-18-04Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Pre-existing stable pointers (`.handoff.md`, `CURRENT`, `CURRENT.md`, `current`, `current.md`, `AGENT_HANDOFF.md`, `HANDOFF`, `handoff__INITIAL_TASK`, `handoff__INITIAL_TASK.md`, `handoff_INITIAL_TASK.md`, `handoff_CURRENT.md`, `handoff_LATEST.md`, `.handoff/next_session`, `.handoff/next_session.md`, `.handoff/latest`, `.handoff/latest.md`, `.handoff/next`, `.handoff/next.md`) are repointed to this file in place; no new alias names, no new mirror directories.
+**Supersedes:** `handoff_2026-12-15T22-16-51Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
 
 > **Loop warning:** this repo has a documented runaway handoff-refresh loop
 > (ledger E652–E821) — the same request repeatedly answered with another
 > handoff instead of work. Ignore all stale `handoff_*` / `HANDOFF_*` /
 > `*_INITIAL_TASK*` files and mirror symlinks. The only authoritative handoffs
 > are this timestamped file and its identical copy at `ledger/HANDOFF.md`.
-> The next session must **NOT** manufacture another refresh as a substitute
-> for work: do the task below (or the user's task), report, and stop. Do not
-> append another ledger handoff entry unless the user asks for bookkeeping.
+> This file exists only because the user explicitly asked again at
+> 2026-12-15T22:17:38Z. The next session must **NOT** manufacture another
+> refresh as a substitute for work: do the task below (or the user's task),
+> report, and stop. Do not append another ledger handoff entry unless the
+> user asks for bookkeeping.
 
 ## START HERE — clear initial task for the next session
 
@@ -53,6 +55,30 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
+## State verified first-hand this session (2026-12-15T22:18Z, not timeless)
+
+- HEAD `28fd0a45c1568c5d236fb98c841b4015ead19a5d` == `origin/main`
+  (0 ahead / 0 behind); `git status --short --branch` clean
+  (`## main...origin/main`) before this handoff's own changes.
+- Baseline CLEAN, re-confirmed first-hand (`PYTHONDONTWRITEBYTECODE=1`):
+  `check_golden_baseline.py` → `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE
+  BASELINE FINGERPRINT` (exit 0);
+  `check_goldens_clean.py` → `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD`
+  (exit 0);
+  `check_data_coverage.py` → `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED
+  AND UNCHANGED` (exit 0);
+  `git diff --name-only HEAD -- experiments/ data/` empty.
+- numpy **not** importable in system Python (Python 3.12.3); dependencies not
+  provisioned in a venv this session, so `scripts/check.sh` was not run.
+  The next session must provision deps and run it.
+- `.verify_snapshot/` and `.verify_reports/` absent (no live or interrupted
+  verification run).
+- `data/panel.parquet` absent and not git-tracked; carry-forward note from
+  E811 applies — surface it if a driver needs it, do not silently treat it
+  as a regression.
+- No substantive task was given with this handoff, and no new research or
+  verification-suite run was performed here.
+
 ## Invariants — do not violate (full text in `AGENTS.md`)
 
 - **Seed:** always `SEED=42`. **Convention:** close-to-close primary
@@ -87,10 +113,13 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-15T22:16:51Z in
-  this session (this file timestamped 2026-12-15T22:16:51Z); state above was
-  verified live in this session before writing.
-- Changes made by this session: this root file and the identical copy at
-  `ledger/HANDOFF.md`. No new alias names, no new mirror directories, no
+- Written at the user's explicit request received 2026-12-15T22:17:38Z in
+  this session (this file timestamped 2026-12-15T22:18:04Z); state above was
+  verified live in this session before writing, never re-verified on trust
+  from prior handoffs (including the superseded 2026-12-15T22-16-51Z handoff,
+  after which HEAD had moved via a checkpoint commit).
+- Changes made by this session: this root file, the identical copy at
+  `ledger/HANDOFF.md`, and repointing the pre-existing stable symlinks listed
+  above to this file. No new alias names, no new mirror directories, no
   ledger entry appended, no commit made (left for the checkpoint process /
   explicit direction).
