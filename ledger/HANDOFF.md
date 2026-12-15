@@ -1,24 +1,24 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-15T02:41:16Z
-**Requested:** 2026-12-15T02:41:02Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-15T02:42:14Z
+**Requested:** 2026-12-15T02:41:48Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `1bbe9d9cafb292d1bc0b17ab7a316799461839a9`, in sync with `origin/main` (0 ahead / 0 behind)
-**Durable artifacts:** this file, `handoff_2026-12-15T02-41-16Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Existing top-level pointers (`.handoff.md`, `CURRENT.md`, `current.md`, `AGENT_HANDOFF.md`, `HANDOFF`, `handoff__INITIAL_TASK.md`) are symlinks repointed to this file.
-**Supersedes:** `handoff_2026-12-15T02-40-29Z_INITIAL_TASK.md` (and its identical copy formerly at `ledger/HANDOFF.md`).
+**Branch / HEAD at handoff:** `main` @ `42037c97da0e6a657c108fcbf536123f185f7411`, in sync with `origin/main` (0 ahead / 0 behind)
+**Durable artifacts:** this file, `handoff_2026-12-15T02-42-14Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Existing top-level pointers (`.handoff.md`, `CURRENT.md`, `current.md`, `AGENT_HANDOFF.md`, `HANDOFF`, `handoff__INITIAL_TASK.md`) and `.handoff/next_session.md` are symlinks repointed to this file.
+**Supersedes:** `handoff_2026-12-15T02-41-16Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write) and `handoff_2026-12-15T02-40-29Z_INITIAL_TASK.md`.
 
 > **Read this first — the loop warning.** This repo carries a documented runaway
 > handoff-refresh loop (ledger E652–E811): the same request has repeatedly been
-> answered by writing *another* handoff instead of work. Ignore all stale
-> `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` files, the `.handoff/` mirror
-> directory, and every other mirror symlink (many dangling or pointing at
-> older revisions). The only authoritative handoffs are this timestamped file
-> and its identical copy at `ledger/HANDOFF.md`. This file exists only because
-> the user explicitly asked for it again in this session. The next session must
-> **NOT** manufacture another refresh as a substitute for work — do the task
-> below (or the user's task), report, and stop. Do not create new alias names
-> or mirror dirs.
+> answered by writing *another* handoff instead of work — including several
+> handoffs within minutes today (02:39Z, 02:40Z, 02:41Z, and this one).
+> Ignore all stale `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` files and every
+> other mirror symlink (many dangling or pointing at older revisions). The only
+> authoritative handoffs are this timestamped file and its identical copy at
+> `ledger/HANDOFF.md`. This file exists only because the user explicitly asked
+> for it again in this session. The next session must **NOT** manufacture
+> another refresh as a substitute for work — do the task below (or the user's
+> task), report, and stop. Do not create new alias names or mirror dirs.
 
 ## START HERE — clear initial task for the next session
 
@@ -58,9 +58,9 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-15T02:41Z, not timeless)
+## State verified first-hand this session (2026-12-15T02:41–02:42Z, not timeless)
 
-- HEAD `1bbe9d9cafb292d1bc0b17ab7a316799461839a9` == `origin/main` (0 ahead /
+- HEAD `42037c97da0e6a657c108fcbf536123f185f7411` == `origin/main` (0 ahead /
   0 behind); `git status --short --branch` clean (`## main...origin/main`)
   before this handoff's own changes.
 - Baseline CLEAN, re-confirmed first-hand this session
@@ -115,12 +115,12 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request in the 2026-12-15T02:41:02Z session
-  (this file timestamped 2026-12-15T02:41:16Z); state above was verified live in
+- Written at the user's explicit request in the 2026-12-15T02:41:48Z session
+  (this file timestamped 2026-12-15T02:42:14Z); state above was verified live in
   this session before writing (never re-verified on trust from prior handoffs,
-  including the superseded 2026-12-15T02:40:29Z handoff one minute earlier,
-  and HEAD had since moved to `1bbe9d9c...` via a checkpoint commit).
+  including the superseded 2026-12-15T02:41:16Z handoff one minute earlier,
+  and HEAD had since moved to `42037c97...` via a checkpoint commit).
 - Changes made by this session: this root file, the identical in-place rewrite
   of `ledger/HANDOFF.md`, and repointing the pre-existing top-level handoff
-  symlinks listed above to this file. No new alias names, no mirror directories,
-  no `scripts/repoint_handoff.py` run.
+  symlinks listed above (plus `.handoff/next_session.md`) to this file. No new
+  alias names, no new mirror directories.
