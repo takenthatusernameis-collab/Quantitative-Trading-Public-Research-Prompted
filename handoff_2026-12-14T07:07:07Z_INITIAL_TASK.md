@@ -1,42 +1,55 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-12-15T22:12:54Z
-**Workspace**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
-**Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
+**Timestamp**: 2026-12-15T22:13:22Z
+**Project**: Quantitative-Trading-Public-Research-Prompted
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Project State
-- Research phase complete (E001–E043)
-- Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`
-- Golden artifacts in `experiments/*.json` are canonical baselines
+## Project Status
 
-## Verification Commands
+Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
+
+## Quick Commands Reference
+
 ```bash
-# Fast convention-robustness check (~seconds)
+# Fast convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
-# Quick full verification (~8 min)
+#   or
+make check
+
+# Quick full verification (~8 min; 8 experiment drivers + batch_run + validate + E042 n_sim=2)
 SEED=42 python3 run_all_verification.py
-# Extended verification (~21 min)
+#   or
+make verify-quick
+
+# Extended verification (~21 min; quick + 18 more committed drivers, structural match)
 SEED=42 python3 run_all_verification.py --extended
-# Full verification (~15 min)
+#   or
+make verify-extended
+
+# Full verification (~15 min; E042 n_sim=50 + 96-config sensitivity grid)
 SEED=42 python3 run_all_verification.py --full
+#   or
+make verify-full
 ```
 
-## Key Conventions
-- **Seed**: Always use `SEED=42` for reproducibility
-- **Convention**: Close-to-close primary (v1.2.3), overnight decomposition reported
-- **Data**: Cached parquet in `data/` (gitignored except pinned vintages)
-- **Cache coverage**: Enforced invariant — all `data.download()` calls must have pinned cache files
-- **Golden files**: `experiments/*.json` are committed artifacts; verification backs up and restores them
+## Key Integrity Notes
 
-## Critical Notes
-- Never leave a verification run half-finished (goldens get overwritten during run)
-- If interrupted: `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
-- Never re-pin golden artifacts to "silence" tolerance violations — only deliberate code changes recorded in ledger warrant re-pinning
-- E041/E042 optimizer determinism fixed via E050 exact active-set enumeration (bit-reproducible)
-- E029 fundamentals pinned in `data/fundamentals/` per `data/fundamentals_vintages.json` (offline-reproducible)
-- E030 16-ETF panel committed (was unpinned, caused yfinance non-reproducibility)
+- **Golden files**: `experiments/*.json` are canonical artifacts. Verification suite backs them up before re-running and restores afterward.
+- **Recovery**: If interrupted, run `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
+- **Baseline**: Compare tracked artifacts with SHA-256 in `ledger/golden_baseline.json` using `scripts/check_golden_baseline.py`
+- **Data cache**: Pinned vintages in `data/vintages.json` and `data/fundamentals_vintages.json`. Cache coverage enforced via `scripts/check_data_coverage.py`
 
-## Next Session Suggestions
-1. Run `SEED=42 bash scripts/check.sh` to verify baseline integrity
-2. Check `ledger/RESEARCH_LEDGER.md` for current strategy dispositions
-3. Review any open items in the ledger (E043+)
+## Current State
+
+No active verification run detected. Repository is at a clean baseline ready for next task.
+
+## Next Session Guidance
+
+1. Run `make check` to verify convention robustness before any changes
+2. Use `SEED=42` for all reproducible runs
+3. Never commit verification output — restore goldens first if interrupted
+4. Pre-register any new experiments with falsification expectations and sensitivity grids
+5. Record negative results honestly (REJECTED / PARTIAL) with evidence
+
+---
+*Generated for durable handoff to next agentic session*
