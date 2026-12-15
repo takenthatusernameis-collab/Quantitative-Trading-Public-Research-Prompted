@@ -1,14 +1,17 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-12-14T07:11:13Z
+**Timestamp**: 2026-12-15T02:44:46Z
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
 
-## Project Context
-Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
+## Project State
+- Research phase complete (E001–E043)
+- Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`
+- All experiments pre-registered with falsification expectations and promotion gates
 
-## Quick Start Commands
+## Quick Commands
 ```bash
-# Fast convention-robustness check + template validation (~seconds, offline)
+# Fast convention-robustness check + template validation
 SEED=42 bash scripts/check.sh
 
 # Quick full verification (~8 min)
@@ -21,19 +24,12 @@ SEED=42 python3 run_all_verification.py --extended
 SEED=42 python3 run_all_verification.py --full
 ```
 
-## Key Notes for Next Session
-- Baseline integrity: `experiments/*.json` are canonical artifacts; verification overwrites and restores them
-- Seed: Always use `SEED=42` for reproducibility
-- Data: Cached parquet in `data/` (gitignored except pinned vintages)
-- Dependencies: `pip install -r requirements.txt`
-- No separate linter; use `python3 -m py_compile` on changed files
+## Key Integrity Notes
+- `experiments/*.json` are canonical research artifacts
+- Verification suite backs up goldens before re-running and restores after
+- Never leave a verification run half-finished
+- Recovery: `SEED=42 python3 run_all_verification.py --restore-only`
+- Golden baseline pinned in `ledger/golden_baseline.json` — do not re-pin without ledger entry
 
-## Verification Status
-- Last verification: Not run in this session
-- Golden baseline: `ledger/golden_baseline.json` contains SHA-256 fingerprints
-- Snapshot recovery: `.verify_snapshot/` with `ACTIVE.json` marker if interrupted
-
-## Next Steps
-1. Run `SEED=42 bash scripts/check.sh` for quick health check
-2. Run `SEED=42 python3 run_all_verification.py` for full verification if needed
-3. Check `ledger/RESEARCH_LEDGER.md` for current strategy status
+## Current Context
+No active task. Ready for next agentic work session.
