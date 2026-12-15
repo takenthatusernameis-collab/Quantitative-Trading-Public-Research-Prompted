@@ -1,23 +1,24 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-14T07:34:37Z
-**Requested:** 2026-12-14T07:32:13Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-15T02:38:53Z
+**Requested:** 2026-12-15T02:38:25Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `ff9e22fb4f760a69215e10e62d4322959f102fb0`, in sync with `origin/main` (0 ahead / 0 behind)
-**Durable artifacts:** this file, `handoff_2026-12-14T07-34-37Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Existing top-level pointers (`.handoff.md`, `CURRENT.md`, `current.md`, `AGENT_HANDOFF.md`, `HANDOFF`, `handoff__INITIAL_TASK.md`) are symlinks repointed to this file.
-**Supersedes:** `ledger/HANDOFF.md` revision `handoff_2026-12-14T07-25-01Z_INITIAL_TASK.md`. Note: at the start of this session those top-level symlinks still pointed at the older `handoff_2026-12-14T07:08:23Z_INITIAL_TASK.md`; they have now been repointed here.
+**Branch / HEAD at handoff:** `main` @ `1fb525fcd2895955e35cad7800164332c695f028`, in sync with `origin/main` (0 ahead / 0 behind)
+**Durable artifacts:** this file, `handoff_2026-12-15T02-38-53Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Existing top-level pointers (`.handoff.md`, `CURRENT.md`, `current.md`, `AGENT_HANDOFF.md`, `HANDOFF`, `handoff__INITIAL_TASK.md`) are symlinks repointed to this file.
+**Supersedes:** `ledger/HANDOFF.md` revision `handoff_2026-12-14T07-34-37Z_INITIAL_TASK.md`.
 
 > **Read this first — the loop warning.** This repo carries a documented runaway
 > handoff-refresh loop (ledger E652–E811): the same request has repeatedly been
 > answered by writing *another* handoff instead of work. Ignore all stale
 > `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` files, the `.handoff/` mirror
-> directory, and every other mirror symlink (many dangling). The only
-> authoritative handoffs are this timestamped file and its identical copy at
-> `ledger/HANDOFF.md`. This file exists only because the user explicitly asked
-> for it again in this session. The next session must **NOT** manufacture
-> another refresh as a substitute for work — do the task below (or the user's
-> task), report, and stop. Do not create new alias names or mirror dirs.
+> directory, and every other mirror symlink (many dangling or pointing at
+> older revisions). The only authoritative handoffs are this timestamped file
+> and its identical copy at `ledger/HANDOFF.md`. This file exists only because
+> the user explicitly asked for it again in this session. The next session must
+> **NOT** manufacture another refresh as a substitute for work — do the task
+> below (or the user's task), report, and stop. Do not create new alias names
+> or mirror dirs.
 
 ## START HERE — clear initial task for the next session
 
@@ -33,9 +34,10 @@
      interrupted verification run to recover). If `.verify_snapshot/ACTIVE.json`
      exists, check whether its pid is live before deciding anything.
    - Provision dependencies in a venv first: numpy was **not** importable in
-     system Python this session (`ModuleNotFoundError: No module named 'numpy'`),
-     so `pip install -r requirements.txt` is required before any driver/`check.sh`
-     run. Do not draw conclusions from checks run without dependencies.
+     system Python this session (`ModuleNotFoundError: No module named 'numpy'`,
+     Python 3.12.3), so `pip install -r requirements.txt` is required before
+     any driver/`check.sh` run. Do not draw conclusions from checks run without
+     dependencies.
    - Re-run the three pure-SHA-256 guards and record results verbatim:
      `python3 scripts/check_golden_baseline.py`,
      `python3 scripts/check_goldens_clean.py`,
@@ -56,11 +58,11 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-14T07:34Z, not timeless)
+## State verified first-hand this session (2026-12-15T02:38Z, not timeless)
 
-- HEAD `ff9e22fb4f760a69215e10e62d4322959f102fb0` == `origin/main`;
-  `git status --short --branch` clean (`## main...origin/main`, nothing to commit)
-  before this handoff's own changes.
+- HEAD `1fb525fcd2895955e35cad7800164332c695f028` == `origin/main` (0/0);
+  `git status --short --branch` clean (`## main...origin/main`) before this
+  handoff's own changes.
 - Baseline CLEAN, re-confirmed first-hand this session
   (`PYTHONDONTWRITEBYTECODE=1`, no numpy needed):
   `check_golden_baseline.py` → `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT` (exit 0);
@@ -68,9 +70,10 @@
   `check_data_coverage.py` → `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED` (exit 0);
   `git diff HEAD -- experiments/ data/` empty.
 - numpy **not** importable in system Python this session
-  (`ModuleNotFoundError: No module named 'numpy'`, exit 1); dependencies not
-  provisioned in a venv this session. `scripts/check.sh` was therefore not run
-  this session — the next session must provision deps and run it.
+  (`ModuleNotFoundError: No module named 'numpy'`, Python 3.12.3);
+  dependencies not provisioned in a venv this session. `scripts/check.sh`
+  was therefore not run this session — the next session must provision deps
+  and run it.
 - `.verify_snapshot/` and `.verify_reports/` absent (no live or interrupted
   verification run).
 - `data/panel.parquet` absent and not git-tracked (re-confirmed this session);
@@ -111,8 +114,8 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request in the 2026-12-14T07:32:13Z session
-  (this file timestamped 2026-12-14T07:34:37Z); state above was verified live in
+- Written at the user's explicit request in the 2026-12-15T02:38:25Z session
+  (this file timestamped 2026-12-15T02:38:53Z); state above was verified live in
   this session before writing (never re-verified on trust from prior handoffs).
 - Changes made by this session: this root file, the identical in-place rewrite
   of `ledger/HANDOFF.md`, and repointing the pre-existing top-level handoff
