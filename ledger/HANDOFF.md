@@ -1,12 +1,12 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-16T19:47:13Z
-**Requested:** 2026-12-16T19:47:13Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-16T19:48:16Z
+**Requested:** 2026-12-16T19:48:16Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `cca342b38c1f3590d57aa36e914ebbd8e89ff1eb` (`chore(kilo): checkpoint agent session`), in sync with `origin/main` (`## main...origin/main`, `git status --short --branch` clean apart from this handoff's own changes). HEAD moved (`19e405f0` -> `cca342b3` via checkpoint commit) since the prior handoff.
-**Durable artifacts:** this file, `handoff_2026-12-16T19-47-13Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Stable pointers (`.handoff.md`, `AGENT_HANDOFF.md`, `CURRENT`, `CURRENT.md`, `HANDOFF`, `handoff__INITIAL_TASK`, `handoff__INITIAL_TASK.md`, `handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `.handoff/next_session`, `.handoff/next_session.md`, `.handoff/latest`, `.handoff/latest.md`, `.handoff/next`, `.handoff/next.md`) are repointed to this file. No new alias names, no new mirror directories.
-**Supersedes:** `handoff_2026-12-16T19-44-45Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
+**Branch / HEAD at handoff:** `main` @ `ecffd14d7b6c6b9fa0057f7249e4c509308ca954` (`chore(kilo): checkpoint agent session`), in sync with `origin/main` (`## main...origin/main`, `git status --short --branch` clean apart from this handoff's own changes). HEAD moved (`cca342b3` -> `ecffd14d` via checkpoint commit) since the prior handoff.
+**Durable artifacts:** this file, `handoff_2026-12-16T19-48-16Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Stable pointers (`.handoff.md`, `AGENT_HANDOFF.md`, `CURRENT`, `CURRENT.md`, `HANDOFF`, `handoff__INITIAL_TASK`, `handoff__INITIAL_TASK.md`, `handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `.handoff/next_session`, `.handoff/next_session.md`, `.handoff/latest`, `.handoff/latest.md`, `.handoff/next`, `.handoff/next.md`) are repointed to this file. No new alias names, no new mirror directories.
+**Supersedes:** `handoff_2026-12-16T19-47-13Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
 
 > **Read this first — the loop warning.** This repo carries a documented runaway
 > handoff-refresh loop (ledger E652–E821): the same request has repeatedly been
@@ -58,9 +58,9 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-16T19:47Z, not timeless)
+## State verified first-hand this session (2026-12-16T19:48Z, not timeless)
 
-- HEAD `cca342b38c1f3590d57aa36e914ebbd8e89ff1eb` == `origin/main` (`## main...origin/main`) before
+- HEAD `ecffd14d7b6c6b9fa0057f7249e4c509308ca954` == `origin/main` (`## main...origin/main`) before
   this handoff's own changes; `git status --short --branch` clean.
 - `.verify_snapshot/` absent; `.verify_reports/` absent — no live or interrupted
   verification run to recover.
@@ -103,8 +103,8 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-16T19:47:13Z in this
-  session (this file timestamped 2026-12-16T19:47:13Z); state above was verified
+- Written at the user's explicit request received 2026-12-16T19:48:16Z in this
+  session (this file timestamped 2026-12-16T19:48:16Z); state above was verified
   live in this session before writing (never re-verified on trust from prior
   handoffs).
 - Changes made by this session: this root file, the identical copy at
