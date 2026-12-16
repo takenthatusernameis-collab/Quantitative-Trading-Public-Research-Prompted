@@ -1,12 +1,12 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-16T19:52:12Z
-**Requested:** 2026-12-16T19:52:12Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-16T19:55:51Z
+**Requested:** 2026-12-16T19:53:22Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `11eeab1268acbd4aa98797ce9c41ef067536e8b7` (`chore(kilo): checkpoint agent session`), in sync with `origin/main` (`## main...origin/main`, `git status --short --branch` clean apart from this handoff's own changes). HEAD moved (`ecffd14d` -> `11eeab12` via `chore(kilo): checkpoint agent session` commit) since the prior handoff.
-**Durable artifacts:** this file, `handoff_2026-12-16T19-52-12Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Stable pointers (`.handoff.md`, `AGENT_HANDOFF.md`, `CURRENT`, `CURRENT.md`, `HANDOFF`, `handoff__INITIAL_TASK`, `handoff__INITIAL_TASK.md`, `handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `.handoff/next_session`, `.handoff/next_session.md`, `.handoff/latest`, `.handoff/latest.md`, `.handoff/next`, `.handoff/next.md`) are repointed to this file. No new alias names, no new mirror directories.
-**Supersedes:** `handoff_2026-12-16T19-49-30Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
+**Branch / HEAD at handoff:** `main` @ `a7662bff168908d8609dcf750e20ff2652917d48` (`chore(kilo): checkpoint agent session`), in sync with `origin/main` (`## main...origin/main`). HEAD moved (`11eeab12` -> `a7662bff` via another `chore(kilo): checkpoint agent session` commit) since the prior handoff.
+**Durable artifacts:** this file, `handoff_2026-12-16T19-55-51Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. The pre-existing stable pointers (`.handoff.md`, `AGENT_HANDOFF.md`, `CURRENT`, `CURRENT.md`, `HANDOFF`, `handoff__INITIAL_TASK`, `handoff__INITIAL_TASK.md`, `handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, and the six under `.handoff/`) are repointed to this file. No new alias names, no new mirror directories.
+**Supersedes:** `handoff_2026-12-16T19-52-12Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
 
 > **Read this first — the loop warning.** This repo carries a documented runaway
 > handoff-refresh loop (ledger E652–E821): the same request has repeatedly been
@@ -14,9 +14,10 @@
 > `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` files and every other mirror
 > symlink. The only authoritative handoffs are this timestamped file and its
 > identical copy at `ledger/HANDOFF.md`. This refresh is warranted because HEAD
-> moved via a checkpoint commit since the prior handoff and the user explicitly
-> asked for it. The next session must **NOT** manufacture another refresh as a
-> substitute for work — do the task below (or the user's task), report, and
+> moved via a checkpoint commit and the user explicitly asked for it, and this
+> session additionally performed the real baseline verification that the prior
+> handoff had deferred. The next session must **NOT** manufacture another refresh
+> as a substitute for work — do the task below (or the user's task), report, and
 > stop. Do not create new alias names or mirror dirs, and do not append another
 > ledger handoff entry unless the user asks for bookkeeping.
 
@@ -25,24 +26,28 @@
 1. Read `AGENTS.md` in full before touching anything. It is authoritative for
    commands, golden-file integrity, and reproducibility rules. Then read
    `ledger/HANDOFF.md` (identical to this file) — ignore every other handoff.
-2. Establish a trustworthy baseline:
+2. Establish a trustworthy baseline (this session already did — see
+   "State verified first-hand" below, but re-verify if HEAD or the tree moved):
    - Confirm `git status --short --branch` shows `main...origin/main` and is
-     clean apart from this handoff's own changes; note the current HEAD (HEAD
+     clean apart from intended handoff changes; note the current HEAD (HEAD
      moves via `chore(kilo): checkpoint agent session` commits — do not trust
      the hash above blindly).
    - Confirm `.verify_snapshot/` and `.verify_reports/` are absent (no live or
      interrupted verification run to recover). If `.verify_snapshot/ACTIVE.json`
      exists, check whether its pid is live before deciding anything.
-   - Provision dependencies in a venv first: numpy was **not** importable in
-     system Python in prior sessions (`ModuleNotFoundError: No module named 'numpy'`,
-     Python 3.12.3), so `pip install -r requirements.txt` is required before
-     any driver/`check.sh` run. Do not draw conclusions from checks run without
-     dependencies.
+   - Provision dependencies in a venv (`.venv/` exists and is gitignored):
+     `.venv/bin/pip install -r requirements.txt` if it is missing/stale.
    - Re-run the three pure-SHA-256 guards and record results verbatim:
      `python3 scripts/check_golden_baseline.py`,
      `python3 scripts/check_goldens_clean.py`,
      `python3 scripts/check_data_coverage.py`.
-   - Run `SEED=42 bash scripts/check.sh` (or `make check`) and record the outcome.
+   - Run `PATH="$PWD/.venv/bin:$PATH" SEED=42 bash scripts/check.sh` (or
+     `make check`) and record the outcome. Expect exit 0 / "All checks passed".
+     Note: check.sh output includes `FAIL experiments/<fixture>.json` lines and
+     "verification run in progress"/"interrupted verification run" lines — those
+     come from unittest fixtures that simulate malformed artifacts and a stale
+     snapshot; they are not real failures. Judge by exit code and the real
+     standalone guards above, not by those simulated lines.
 3. **Report the baseline status to the user and stop** if no substantive task
    accompanies this handoff. The research phase is complete (E001–E043;
    surviving validated strategies in `ledger/RESEARCH_LEDGER.md`). Do not invent
@@ -58,17 +63,35 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-16T19:52Z, not timeless)
+## State verified first-hand this session (2026-12-16T19:55Z, not timeless)
 
-- HEAD `11eeab1268acbd4aa98797ce9c41ef067536e8b7` == `origin/main` (`## main...origin/main`) before
-  this handoff's own changes; `git status --short --branch` clean.
-- `.verify_snapshot/` and `.verify_reports/` are absent — no live or interrupted
-  verification run to recover.
-- The three SHA-256 guards and `SEED=42 bash scripts/check.sh` were **not** run
-  this session; dependencies were not provisioned in a venv this session. The
-  next session must provision deps and run them before drawing conclusions.
-- No substantive task beyond this handoff refresh was given; no new research or
-  verification-suite run was performed here.
+- HEAD `a7662bff168908d8609dcf750e20ff2652917d48` == `origin/main`
+  (`## main...origin/main`); `git status --short --branch` clean after restoring
+  `__pycache__` noise. (HEAD advanced via a checkpoint commit after the prior
+  handoff; no research-content changes.)
+- `.verify_snapshot/` and `.verify_reports/` are absent; no live or stray
+  `run_all_verification` / `verify_convention` processes.
+- Dependencies were missing from system Python (`ModuleNotFoundError: numpy`,
+  Python 3.12.3). A `.venv` was created and `requirements.txt` installed
+  successfully (numpy 2.5.4 / pandas 3.0.6 / scipy 1.18.1 pins).
+- Three standalone guards PASS:
+  - `check_golden_baseline.py`: ALL 107 pinned golden artifacts match the baseline fingerprint.
+  - `check_goldens_clean.py`: ALL committed golden artifacts match HEAD.
+  - `check_data_coverage.py`: ALL 35 pinned data inputs are present, tracked and unchanged.
+- `PATH="$PWD/.venv/bin:$PATH" SEED=42 bash scripts/check.sh` exits 0 and ends
+  with `=== All checks passed ===`; the JSON unittest suite (8/5/9/22/13 tests)
+  passes and convention-robustness reports all strategies PASS (E042 PARTIAL 4/5
+  as recorded, not promoted). The embedded `FAIL experiments/*.json` lines and
+  the "verification run in progress (pid ...)" / "interrupted verification run:
+  snapshot owned by pid 999999" lines are unittest fixture simulations, not
+  real failures.
+- Known, non-blocking input gap: `data/panel.parquet` is not present in the
+  working tree and is not git-tracked (it is the dynamically regenerated panel
+  noted by `verify_convention_robustness.py` / `check_data_coverage.py`);
+  drivers re-download it. It is not a committed-golden drift and is not a
+  reason to re-pin anything.
+- No substantive task beyond this handoff refresh was given; no new research,
+  no full verification suite, and no commit were performed here.
 
 ## Invariants — do not violate (full text in `AGENTS.md`)
 
@@ -90,9 +113,10 @@
 
 ## "Done" criteria for the next session's baseline task
 
-1. Dependencies import cleanly in an isolated venv.
-2. The three guards and `SEED=42 bash scripts/check.sh` run to completion; outcome
-   reported verbatim (pass, or exact failures).
+1. Dependencies import cleanly in an isolated venv (`.venv/` present and installed).
+2. The three guards and `SEED=42 bash scripts/check.sh` run to completion; exit
+   code 0 / "All checks passed" recorded verbatim, with the simulated-fixture
+   FAIL lines distinguished from real failures.
 3. `git status` clean apart from intended changes; `experiments/` goldens
    byte-identical to HEAD. Restore any `__pycache__` noise instead of committing it.
 4. Any failure beyond missing dependencies / the missing `data/panel.parquet`
@@ -102,12 +126,14 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-16T19:52:12Z in this
-  session (this file timestamped 2026-12-16T19:52:12Z); state above was verified
+- Written at the user's explicit request received 2026-12-16T19:53:22Z in this
+  session (this file timestamped 2026-12-16T19:55:51Z); state above was verified
   live in this session before writing (never re-verified on trust from prior
   handoffs).
-- Changes made by this session: this root file, the identical copy at
-  `ledger/HANDOFF.md`, and repointing the pre-existing stable symlinks listed
-  above to this file. No new alias names, no new mirror directories, no ledger
+- Changes made by this session: created this root file, the identical copy at
+  `ledger/HANDOFF.md`, repointed the pre-existing stable symlinks listed above
+  to this file, created `.venv/` (gitignored) and installed pinned dependencies,
+  ran the three guards and the full `scripts/check.sh`, and restored
+  `__pycache__` noise. No new alias names, no new mirror directories, no ledger
   entry appended, no commit made (left for the checkpoint process / explicit
   direction).
