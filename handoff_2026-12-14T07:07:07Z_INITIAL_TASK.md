@@ -1,15 +1,12 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-12-15T22:13:22Z
-**Project**: Quantitative-Trading-Public-Research-Prompted
+**Timestamp**: 2026-12-16T09:58:19Z
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Project Status
+## Project Context
+Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043).** Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
 
-Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
-
-## Quick Commands Reference
-
+## Quick Start Commands
 ```bash
 # Fast convention-robustness check + template validation (~seconds, offline)
 SEED=42 bash scripts/check.sh
@@ -32,24 +29,17 @@ SEED=42 python3 run_all_verification.py --full
 make verify-full
 ```
 
-## Key Integrity Notes
+## Key Notes
+- **Seed**: Always use `SEED=42` (walk-forward + placebo RNG)
+- **Golden files**: `experiments/*.json` are committed artifacts. Verification suite backs them up before re-running and restores them afterward.
+- **Do not commit verification output**: If a run is interrupted, restore before committing (`run_all_verification.py --restore-only` or `git checkout -- experiments/`)
+- **Data**: Cached parquet in `data/` (gitignored except pinned 2026-10-12 and 2026-10-11 vintages)
+- **Dependencies**: `pip install -r requirements.txt` (numpy, pandas, scipy, pyarrow, statsmodels, yfinance)
 
-- **Golden files**: `experiments/*.json` are canonical artifacts. Verification suite backs them up before re-running and restores afterward.
-- **Recovery**: If interrupted, run `SEED=42 python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
-- **Baseline**: Compare tracked artifacts with SHA-256 in `ledger/golden_baseline.json` using `scripts/check_golden_baseline.py`
-- **Data cache**: Pinned vintages in `data/vintages.json` and `data/fundamentals_vintages.json`. Cache coverage enforced via `scripts/check_data_coverage.py`
+## Baseline Integrity
+- `scripts/check_goldens_clean.py` and `scripts/check_golden_baseline.py` are first-class steps in `scripts/check.sh`
+- Golden baseline is pinned in `ledger/golden_baseline.json` — never re-pin as side effect of verification
+- Cache coverage is enforced invariant via `scripts/check_data_coverage.py`
 
-## Current State
-
-No active verification run detected. Repository is at a clean baseline ready for next task.
-
-## Next Session Guidance
-
-1. Run `make check` to verify convention robustness before any changes
-2. Use `SEED=42` for all reproducible runs
-3. Never commit verification output — restore goldens first if interrupted
-4. Pre-register any new experiments with falsification expectations and sensitivity grids
-5. Record negative results honestly (REJECTED / PARTIAL) with evidence
-
----
-*Generated for durable handoff to next agentic session*
+## Next Session Starting Point
+No active task. Ready for new research, verification runs, or code changes.
