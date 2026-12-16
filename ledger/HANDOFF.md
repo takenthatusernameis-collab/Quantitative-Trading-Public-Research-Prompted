@@ -1,12 +1,12 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-16T09:53:18Z
-**Requested:** 2026-12-16T09:53:18Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-16T09:56:45Z
+**Requested:** 2026-12-16T09:56:45Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 **Branch / HEAD at handoff:** `main` @ `c4765c56aec777666d5222b7a98980d52407d265`, in sync with `origin/main` (`git status --short --branch` clean apart from this handoff's own changes). HEAD moved (`149ded84` -> `c4765c56` via a checkpoint commit) since the prior handoff.
-**Durable artifacts:** this file, `handoff_2026-12-16T09-53-18Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Stable pointers (`handoff_CURRENT`, `handoff_LATEST`, `handoff_NEXT`, `initial_task`, `latest`, `next` and their `.md` variants) are repointed to this file.
-**Supersedes:** `handoff_2026-12-16T09-51-38Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
+**Durable artifacts:** this file, `handoff_2026-12-16T09-56-45Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Stable pointers (`handoff_CURRENT`, `handoff_LATEST`, `handoff_NEXT`, `initial_task`, `latest`, `next` and their `.md` variants) are repointed to this file.
+**Supersedes:** `handoff_2026-12-16T09-53-18Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
 
 > **Read this first — the loop warning.** This repo carries a documented runaway
 > handoff-refresh loop (ledger E652–E821): the same request has repeatedly been
@@ -59,7 +59,7 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-16T09:53:18Z, not timeless)
+## State verified first-hand this session (2026-12-16T09:56:45Z, not timeless)
 
 - HEAD `c4765c56aec777666d5222b7a98980d52407d265` == `origin/main` (0 ahead / 0
   behind); `git status --short --branch` clean (`## main...origin/main`) before
@@ -67,7 +67,7 @@
 - `.verify_snapshot/` and `.verify_reports/` are absent — no live or interrupted
   verification run to recover.
 - `ledger/HANDOFF.md` still holds the superseded
-  `handoff_2026-12-16T09-51-38Z_INITIAL_TASK.md` content until this write.
+  `handoff_2026-12-16T09-53-18Z_INITIAL_TASK.md` content until this write.
 - The three SHA-256 guards and `SEED=42 bash scripts/check.sh` were **not** run
   this session; dependencies were not provisioned in a venv this session. The
   next session must provision deps and run them before drawing conclusions.
@@ -106,8 +106,8 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-16T09:53:18Z in this
-  session (this file timestamped 2026-12-16T09:53:18Z); state above was verified
+- Written at the user's explicit request received 2026-12-16T09:56:45Z in this
+  session (this file timestamped 2026-12-16T09:56:45Z); state above was verified
   live in this session before writing (never re-verified on trust from prior
   handoffs).
 - Changes made by this session: this root file, the identical copy at
@@ -115,3 +115,5 @@
   above to this file. No new alias names, no new mirror directories, no ledger
   entry appended, no commit made (left for the checkpoint process / explicit
   direction).
+
+(End of file - total 117 lines)
