@@ -1,12 +1,12 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-16T10:09:42Z
-**Requested:** 2026-12-16T10:09:42Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-16T19:44:45Z
+**Requested:** 2026-12-16T19:44:45Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `5858179a7df55f4d04672d59a4b173a045002898`, in sync with `origin/main` (`git status --short --branch` clean apart from this handoff's own changes). HEAD moved (`5285528b` -> `5858179a` via a `chore(kilo): checkpoint agent session` commit) since the prior handoff.
-**Durable artifacts:** this file, `handoff_2026-12-16T10-09-42Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Stable pointers (`.handoff.md`, `AGENT_HANDOFF.md`, `CURRENT`, `CURRENT.md`, `HANDOFF`, `handoff__INITIAL_TASK`, `handoff__INITIAL_TASK.md`, `handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `.handoff/next_session`, `.handoff/next_session.md`, `.handoff/latest`, `.handoff/latest.md`, `.handoff/next`, `.handoff/next.md`) are repointed to this file. No new alias names, no new mirror directories.
-**Supersedes:** `handoff_2026-12-16T10-05-53Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
+**Branch / HEAD at handoff:** `main` @ `19e405f067a0e9151892c8e597f52195aa70ccc9`, in sync with `origin/main` (`git status --short --branch` clean apart from this handoff's own changes). HEAD moved (`5858179a` -> `19e405f0` via a `chore: capture completed workflow run diagnostics` commit) since the prior handoff.
+**Durable artifacts:** this file, `handoff_2026-12-16T19-44-45Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Stable pointers (`.handoff.md`, `AGENT_HANDOFF.md`, `CURRENT`, `CURRENT.md`, `HANDOFF`, `handoff__INITIAL_TASK`, `handoff__INITIAL_TASK.md`, `handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `.handoff/next_session`, `.handoff/next_session.md`, `.handoff/latest`, `.handoff/latest.md`, `.handoff/next`, `.handoff/next.md`) are repointed to this file. No new alias names, no new mirror directories.
+**Supersedes:** `handoff_2026-12-16T10-09-42Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
 
 > **Read this first — the loop warning.** This repo carries a documented runaway
 > handoff-refresh loop (ledger E652–E821): the same request has repeatedly been
@@ -34,7 +34,7 @@
      interrupted verification run to recover). If `.verify_snapshot/ACTIVE.json`
      exists, check whether its pid is live before deciding anything.
    - Provision dependencies in a venv first: numpy was **not** importable in
-     system Python in prior sessions (`ModuleNotFoundError: No module named 'numpy'`,
+     system Python this session (`ModuleNotFoundError: No module named 'numpy'`,
      Python 3.12.3), so `pip install -r requirements.txt` is required before
      any driver/`check.sh` run. Do not draw conclusions from checks run without
      dependencies.
@@ -58,15 +58,16 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-16T10:09Z, not timeless)
+## State verified first-hand this session (2026-12-16T19:44Z, not timeless)
 
-- HEAD `5858179a7df55f4d04672d59a4b173a045002898` == `origin/main` (`## main...origin/main`) before
+- HEAD `19e405f067a0e9151892c8e597f52195aa70ccc9` == `origin/main` (`## main...origin/main`) before
   this handoff's own changes; `git status --short --branch` clean.
-- `.verify_snapshot/` and `.verify_reports/` are absent — no live or interrupted
+- `.verify_snapshot/` absent; `.verify_reports/` absent — no live or interrupted
   verification run to recover.
 - The three SHA-256 guards and `SEED=42 bash scripts/check.sh` were **not** run
-  this session; dependencies were not provisioned in a venv this session. The
-  next session must provision deps and run them before drawing conclusions.
+  this session; dependencies were not provisioned in a venv this session (numpy
+  not importable in system Python). The next session must provision deps and run
+  them before drawing conclusions.
 - No substantive task beyond this handoff refresh was given; no new research or
   verification-suite run was performed here.
 
@@ -81,8 +82,8 @@
   active-set enumeration in `src/portfolio_opt.py`) and the E041/E042
   ill-conditioned-QP drift. Artifacts reproduce with 0 differences; there is no
   tolerance violation to silence by re-pinning.
-- **Data:** offline reproduction is enforced (`QUANT_RESEARCH_OFFLINE=1` in the
-  suite; `scripts/check_data_coverage.py`). An unpinned input becomes a live
+- **Data:** offline reproduction is enforced (`QUANT_RESEARCH_OFFLINE=1` in
+  the suite; `scripts/check_data_coverage.py`). An unpinned input is a live
   yfinance download, which is not bit-reproducible.
 - **CI:** `.github/workflows/verification-gate.yml` cannot be created by agents
   (token lacks `workflows` scope); a maintainer must create it from
@@ -102,8 +103,8 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-16T10:09:42Z in this
-  session (this file timestamped 2026-12-16T10:09:42Z); state above was verified
+- Written at the user's explicit request received 2026-12-16T19:44:45Z in this
+  session (this file timestamped 2026-12-16T19:44:45Z); state above was verified
   live in this session before writing (never re-verified on trust from prior
   handoffs).
 - Changes made by this session: this root file, the identical copy at
