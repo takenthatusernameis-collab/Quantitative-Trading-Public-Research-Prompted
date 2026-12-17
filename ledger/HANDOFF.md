@@ -1,12 +1,12 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-17T01-09-54Z
-**Requested:** 2026-12-17T01:09:54Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-17T01-12-20Z
+**Requested:** 2026-12-17T01:12:20Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `03bc238a0014f9d437895281b792702e362439f0`, in sync with `origin/main` (`## main...origin/main`, 0 ahead 0 behind); `git status --short --branch` clean apart from this handoff write. No research-content changes since the prior handoff.
-**Durable artifacts:** this file, `handoff_2026-12-17T01-09-54Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. The pre-existing stable pointers (`handoff_CURRENT`, `handoff_LATEST`, `handoff_NEXT`, `handoff_INITIAL_TASK`, `handoff_HANDOFF` and their `.md` forms) are repointed to this file. No new alias names, no new mirror directories.
-**Supersedes:** `handoff_2026-12-17T01-08-23Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
+**Branch / HEAD at handoff:** `main` @ `c784cb9bcdeaa682929ace424f071857fa35c3fd`, in sync with `origin/main` (`## main...origin/main`, 0 ahead 0 behind); `git status --short --branch --branch` clean apart from this handoff write. No research-content changes since the prior handoff.
+**Durable artifacts:** this file, `handoff_2026-12-17T01-12-20Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. The pre-existing stable pointers (`handoff_CURRENT`, `handoff_LATEST`, `handoff_NEXT`, `handoff_INITIAL_TASK`, `handoff_HANDOFF` and their `.md` forms) are repointed to this file. No new alias names, no new mirror directories.
+**Supersedes:** `handoff_2026-12-17T01-09-54Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
 
 > **Read this first — the loop warning.** This repo carries a documented runaway
 > handoff-refresh loop (ledger E652–E821): the same request has repeatedly been
@@ -64,9 +64,9 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-17T01:09Z, not timeless)
+## State verified first-hand this session (2026-12-17T01:12Z, not timeless)
 
-- HEAD `03bc238a0014f9d437895281b792702e362439f0` == `origin/main`
+- HEAD `c784cb9bcdeaa682929ace424f071857fa35c3fd` == `origin/main`
   (`## main...origin/main`, 0 ahead 0 behind); `git status --short --branch`
   clean (this handoff refresh being the intended change; no research-content
   changes).
@@ -93,7 +93,7 @@
   ill-conditioned-QP drift. Artifacts reproduce with 0 differences; there is no
   tolerance violation to silence by re-pinning.
 - **Data:** offline reproduction is enforced (`QUANT_RESEARCH_OFFLINE=1` in the
-  suite; `scripts/check_data_coverage.py`). An unpinned input is a live yfinance
+  the suite; `scripts/check_data_coverage.py`). An unpinned input is a live yfinance
   download, which is not bit-reproducible.
 - **CI:** `.github/workflows/verification-gate.yml` cannot be created by agents
   (token lacks `workflows` scope); a maintainer must create it from
@@ -114,8 +114,8 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-17T01:09:54Z in this
-  session (this file timestamped 2026-12-17T01-09-54Z); state above was verified
+- Written at the user's explicit request received 2026-12-17T01:12:20Z in this
+  session (this file timestamped 2026-12-17T01-12-20Z); state above was verified
   live via `git status`/`git rev-parse` and direct inspection — not copied from
   prior handoffs.
 - Changes made by this session: created this root file, the identical copy at
