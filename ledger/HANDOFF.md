@@ -1,12 +1,12 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-17T14:37:04Z
-**Requested:** 2026-12-17T14:37:04Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-17T14:39:50Z
+**Requested:** 2026-12-17T14:39:50Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `680fb045736a5bb53f546129522479835590f4ca` (`main...origin/main`, `git status --short --branch` clean apart from this handoff's own changes). HEAD moved (`f19bd6c4` -> `680fb045` via `chore(kilo): checkpoint agent session` commits) since the prior handoff.
-**Durable artifacts:** this file, `handoff_2026-12-17T14-37-04Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Stable pointers (`.handoff.md`, `AGENT_HANDOFF.md`, `CURRENT`, `CURRENT.md`, `HANDOFF`, `handoff__INITIAL_TASK`, `handoff__INITIAL_TASK.md`, `handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `.handoff/next_session`, `.handoff/next_session.md`, `.handoff/latest`, `.handoff/latest.md`, `.handoff/next`, `.handoff/next.md`) are repointed to this file. No new alias names, no new mirror directories.
-**Supersedes:** `handoff_2026-12-17T07-28-48Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
+**Branch / HEAD at handoff:** `main` @ `3c6e0d4be0dd7a3fdc49d09107264627575e6cb1` (`main...origin/main`, `git status --short --branch` clean apart from this handoff's own changes). HEAD moved (`de9343b0` -> `3c6e0d4b` via `chore(kilo): checkpoint agent session` commits) since the prior handoff.
+**Durable artifacts:** this file, `handoff_2026-12-17T14-39-50Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. Stable pointers (`.handoff.md`, `AGENT_HANDOFF.md`, `CURRENT`, `CURRENT.md`, `HANDOFF`, `HANDOFF.md`, `INITIAL_TASK`, `INITIAL_TASK.md`, `LATEST`, `LATEST.md`, `NEXT`, `NEXT.md`, `current`, `current.md`, `handoff.md`, `handoff.md.md`, `handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `.handoff/next_session`, `.handoff/next_session.md`, `.handoff/latest`, `.handoff/latest.md`, `.handoff/next`, `.handoff/next.md`) are repointed to this file. No new alias names, no new mirror directories.
+**Supersedes:** `handoff_2026-12-17T14-32-08Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write; that copy previously read `2026-12-17T14:37:04Z`). All earlier handoffs are kept intact.
 
 > **Read this first — the loop warning.** This repo carries a documented runaway
 > handoff-refresh loop (ledger E652–E821): the same request has repeatedly been
@@ -58,9 +58,9 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-17T14:37Z, not timeless)
+## State verified first-hand this session (2026-12-17T14:39Z, not timeless)
 
-- HEAD `680fb045736a5bb53f546129522479835590f4ca` == `origin/main` (`## main...origin/main`) before
+- HEAD `3c6e0d4be0dd7a3fdc49d09107264627575e6cb1` == `origin/main` (`## main...origin/main`) before
   this handoff's own changes; `git status --short --branch` clean.
 - `.verify_snapshot/` and `.verify_reports/` are absent — no live or interrupted
   verification run to recover.
@@ -102,8 +102,8 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-17T14:37:04Z in this
-  session (this file timestamped 2026-12-17T14:37:04Z); state above was verified
+- Written at the user's explicit request received 2026-12-17T14:39:50Z in this
+  session (this file timestamped 2026-12-17T14:39:50Z); state above was verified
   live in this session before writing (never re-verified on trust from prior
   handoffs).
 - Changes made by this session: this root file, the identical copy at
