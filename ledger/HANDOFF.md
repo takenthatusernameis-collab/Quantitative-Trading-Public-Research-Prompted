@@ -1,12 +1,12 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-17T20:29:45Z
-**Requested:** 2026-12-17T20:29:45Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-17T20:31:29Z
+**Requested:** 2026-12-17T20:31:29Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 **Branch / HEAD at handoff:** `main` @ `02c90d30` (confirm with `git status --short --branch`; in sync with `origin/main`, clean apart from this handoff's own changes). HEAD unchanged since prior handoff (`02c90d30`).
-**Durable artifacts:** this file, `handoff_2026-12-17T20-29-45Z_INITIAL_TASK.md` (repo root), with an identical copy at `ledger/HANDOFF.md`. Stable pointers (`.handoff.md`, `AGENT_HANDOFF.md`, `CURRENT`, `CURRENT.md`, `HANDOFF`, `handoff__INITIAL_TASK`, `handoff__INITIAL_TASK.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `.handoff/next_session`, `.handoff/next_session.md`, `.handoff/latest`, `.handoff/latest.md`, `.handoff/next`, `.handoff/next.md`) are repointed to this file. No new alias names, no new mirror directories.
-**Supersedes:** `handoff_2026-12-17T20-27-12Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
+**Durable artifacts:** this file, `handoff_2026-12-17T20-31-29Z_INITIAL_TASK.md` (repo root), with an identical copy at `ledger/HANDOFF.md`. Stable pointers (`.handoff.md`, `AGENT_HANDOFF.md`, `CURRENT`, `CURRENT.md`, `HANDOFF`, `handoff__INITIAL_TASK`, `handoff__INITIAL_TASK.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `.handoff/next_session`, `.handoff/next_session.md`, `.handoff/latest`, `.handoff/latest.md`, `.handoff/next`, `.handoff/next.md`) are repointed to this file. No new alias names, no new mirror directories.
+**Supersedes:** `handoff_2026-12-17T20-29-45Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
 
 > **Read this first — the loop warning.** This repo carries a documented runaway
 > handoff-refresh loop (ledger E652–E821): the same request has repeatedly been
@@ -23,7 +23,7 @@
 
 1. Read `AGENTS.md` in full before touching anything. It is authoritative for
    commands, golden-file integrity, and reproducibility rules. Then read
-   `handoff_2026-12-17T20-29-45Z_INITIAL_TASK.md` (identical to this file) —
+   `handoff_2026-12-17T20-31-29Z_INITIAL_TASK.md` (identical to this file) —
    ignore every other handoff.
 2. Establish a trustworthy baseline:
    - Confirm `git status --short --branch` shows `main...origin/main` and is
@@ -58,7 +58,7 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-17T20:29Z, not timeless)
+## State verified first-hand this session (2026-12-17T20:31Z, not timeless)
 
 - HEAD `02c90d30` == `origin/main` (`## main...origin/main`) before
   this handoff's own changes; `git status --short --branch` clean.
@@ -102,8 +102,8 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-17T20:29:45Z in this
-  session (this file timestamped 2026-12-17T20:29:45Z); state above was verified
+- Written at the user's explicit request received 2026-12-17T20:31:29Z in this
+  session (this file timestamped 2026-12-17T20:31:29Z); state above was verified
   live in this session before writing (never re-verified on trust from prior
   handoffs).
 - Changes made by this session: this root file, the identical copy at
