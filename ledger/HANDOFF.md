@@ -1,12 +1,12 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-16T19-59-25Z
-**Requested:** 2026-12-16T19:59:25Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-17T01-08-23Z
+**Requested:** 2026-12-17T01:08:23Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `156dbce65629b67430fe69fee50b56c4752568d2` (`chore(kilo): checkpoint agent session`), in sync with `origin/main` (`## main...origin/main`). HEAD moved again via a checkpoint commit since the prior handoff; no research-content changes (only `__pycache__/*.pyc` noise, which should be restored, not committed).
-**Durable artifacts:** this file, `handoff_2026-12-16T19-59-25Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. The pre-existing stable pointers are repointed to this file. No new alias names, no new mirror directories.
-**Supersedes:** `handoff_2026-12-16T19-58-35Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
+**Branch / HEAD at handoff:** `main` @ `57098aea9d987096253586efe5664410ae750fbf` (`chore: capture completed workflow run diagnostics`), in sync with `origin/main` (`## main...origin/main`); `git status --short --branch` clean apart from this handoff write. HEAD advanced via a `chore(kilo): checkpoint agent session` commit since the prior handoff; no research-content changes.
+**Durable artifacts:** this file, `handoff_2026-12-17T01-08-23Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. The pre-existing stable pointers (`handoff_CURRENT`, `handoff_LATEST`, `handoff_NEXT`, `handoff_INITIAL_TASK`, `handoff_HANDOFF` and their `.md` forms) are repointed to this file. No new alias names, no new mirror directories.
+**Supersedes:** `handoff_2026-12-16T19-59-25Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
 
 > **Read this first — the loop warning.** This repo carries a documented runaway
 > handoff-refresh loop (ledger E652–E821): the same request has repeatedly been
@@ -30,13 +30,12 @@
    - Confirm `git status --short --branch` shows `main...origin/main` and is
      clean apart from intended changes; note the current HEAD (HEAD moves via
      `chore(kilo): checkpoint agent session` commits — do not trust the hash
-     above blindly).
-   - Restore `__pycache__/*.pyc` noise (`git checkout -- scripts/__pycache__ src/__pycache__ tests/__pycache__`) rather than committing it.
+     above blindly). Restore `__pycache__/*.pyc` noise rather than committing it.
    - Confirm `.verify_snapshot/` and `.verify_reports/` are absent (no live or
      interrupted verification run to recover). If `.verify_snapshot/ACTIVE.json`
      exists, check whether its pid is live before deciding anything.
-   - Provision dependencies in a venv (`.venv/` exists and is gitignored):
-     `.venv/bin/pip install -r requirements.txt` if it is missing/stale.
+   - Provision dependencies in a venv (`.venv/` does NOT exist here — create it):
+     `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
    - Re-run the three pure-SHA-256 guards and record results verbatim:
      `python3 scripts/check_golden_baseline.py`,
      `python3 scripts/check_goldens_clean.py`,
@@ -64,22 +63,21 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-16T19:59Z, not timeless)
+## State verified first-hand this session (2026-12-17T01:08Z, not timeless)
 
-- HEAD `156dbce65629b67430fe69fee50b56c4752568d2` == `origin/main`
-  (`## main...origin/main`); `git status --short --branch` shows only
-  `__pycache__/*.pyc` modifications (noise, intended to be restored, not
-  committed; HEAD advanced via a checkpoint commit after the prior handoff;
-  no research-content changes).
+- HEAD `57098aea9d987096253586efe5664410ae750fbf` == `origin/main`
+  (`## main...origin/main`); `git status --short --branch` clean (this handoff
+  refresh being the intended change; HEAD advanced via a checkpoint commit after
+  the prior handoff; no research-content changes).
 - `.verify_snapshot/` and `.verify_reports/` are absent; no live or stray
   `run_all_verification` / `verify_convention` processes.
-- `.venv/` is present (gitignored) with pinned dependencies installed by the
-  prior session (numpy 2.5.4 / pandas 3.0.6 / scipy 1.18.1).
+- `.venv/` is NOT present in this environment and system python lacks
+  numpy/pandas/scipy — provision a venv before running anything.
 - Known, non-blocking input gap: `data/panel.parquet` is not present in the
   working tree and is not git-tracked (dynamically regenerated panel; drivers
   re-download it). Not a committed-golden drift and not a reason to re-pin.
 - No substantive task beyond this handoff refresh was given; no new research,
-  no full verification suite, and no commit were performed here.
+  no full verification suite, and no commit were performed in this session.
 
 ## Invariants — do not violate (full text in `AGENTS.md`)
 
@@ -114,9 +112,10 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-16T19:59:25Z in this
-  session (this file timestamped 2026-12-16T19-59-25Z); state above was verified
-  live via `git status`/`git rev-parse`.
+- Written at the user's explicit request received 2026-12-17T01:08:23Z in this
+  session (this file timestamped 2026-12-17T01-08-23Z); state above was verified
+  live via `git status`/`git rev-parse` and direct inspection — not copied from
+  prior handoffs.
 - Changes made by this session: created this root file, the identical copy at
   `ledger/HANDOFF.md`, repointed the pre-existing stable symlinks listed above
   to this file. No new alias names, no new mirror directories, no ledger entry
