@@ -1,15 +1,12 @@
 # Agentic Work Session Handoff
 
-**Timestamp:** 2026-12-17T23:00:43Z
-**Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Timestamp**: 2026-12-17T23:01:20Z
+**Session ID**: Initial handoff for next session
+**Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
----
+## Project Context
 
-## Project Overview
-
-Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043).** Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
-
----
+This is an independent reproducible quantitative-strategy research repository on 2014–2026 US equities, futures, and macro data. All experiments are pre-registered with falsification expectations and promotion gates. **Research phase complete (E001–E043)**. Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
 
 ## Key Commands
 
@@ -33,44 +30,35 @@ make verify-extended
 SEED=42 python3 run_all_verification.py --full
 #   or
 make verify-full
-
-# Convention robustness only (reads JSONs, no writes)
-SEED=42 python3 verify_convention_robustness.py
-#   or
-make verify
-
-# Skip slow batch/regression steps (convention only)
-SEED=42 python3 run_all_verification.py --skip-slow
-
-# Recover the golden artifacts after an interrupted verification run
-SEED=42 python3 run_all_verification.py --restore-only
 ```
 
----
+## Current State
 
-## Critical Integrity Notes
+- All experiments (E001-E043) are complete
+- Verification suite is fully operational
+- Golden baselines are pinned in `ledger/golden_baseline.json`
+- Data cache coverage is enforced via `scripts/check_data_coverage.py`
+- Portfolio optimizer uses exact KKT active-set enumeration (E050 fix)
 
-1. **Golden files** in `experiments/*.json` are canonical artifacts. Verification overwrites them temporarily and restores after.
-2. **Never leave a verification run half-finished** - use `--restore-only` or `git checkout -- experiments/` to recover.
-3. **Golden baseline** is pinned in `ledger/golden_baseline.json` (SHA-256 fingerprints). Re-pinning requires deliberate action via `scripts/check_golden_baseline.py --update`.
-4. **Data cache coverage** is enforced - all inputs must be pinned in `ledger/data_baseline.json`.
-5. **Seed**: Always use `SEED=42` for reproducibility.
+## Next Steps for New Session
 
----
+1. Run `make check` to verify baseline integrity
+2. Run `make verify-quick` for quick verification
+3. Check `ledger/RESEARCH_LEDGER.md` for current strategy dispositions
+4. Review any open issues or planned experiments
 
-## Recent Context (Ledger Entries)
+## Important Notes
 
-- **E049**: Optimizer determinism fix - SLSQP status gating removed, validation now on constraints only
-- **E050**: Exact KKT active-set enumeration as primary tangency solver - made E041/E042 bit-reproducible
-- **E048**: E030 panel pinned (16-ETF input committed), E029 fundamentals pinned offline
-- **E045**: E029 offline-reproducible since 2026-10-20
+- **Never leave a verification run half-finished** - it overwrites `experiments/*.json` and restores them afterward
+- Use `SEED=42` for all runs (walk-forward + placebo RNG)
+- If interrupted, recover with `python3 run_all_verification.py --restore-only` or `git checkout -- experiments/`
+- Golden files are committed artifacts - do not commit verification output
+- The CI gate template is at `.github/workflow-templates/verification-gate.yml` (maintainer must create actual workflow)
 
----
+## Files to Review
 
-## Next Session Starting Point
-
-Run `SEED=42 bash scripts/check.sh` to verify environment integrity before any work.
-
----
-
-*This handoff was created automatically at session end. Update as needed for the next session.*
+- `AGENTS.md` - Project commands & conventions
+- `ledger/RESEARCH_LEDGER.md` - Validated strategies
+- `ledger/golden_baseline.json` - Pinned SHA-256 fingerprints
+- `scripts/check.sh` - Convention robustness check
+- `run_all_verification.py` - Main verification suite
