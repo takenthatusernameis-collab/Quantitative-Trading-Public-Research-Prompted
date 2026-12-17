@@ -1,36 +1,37 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-17T01-08-23Z
-**Requested:** 2026-12-17T01:08:23Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-17T01-09-54Z
+**Requested:** 2026-12-17T01:09:54Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `57098aea9d987096253586efe5664410ae750fbf` (`chore: capture completed workflow run diagnostics`), in sync with `origin/main` (`## main...origin/main`); `git status --short --branch` clean apart from this handoff write. HEAD advanced via a `chore(kilo): checkpoint agent session` commit since the prior handoff; no research-content changes.
-**Durable artifacts:** this file, `handoff_2026-12-17T01-08-23Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. The pre-existing stable pointers (`handoff_CURRENT`, `handoff_LATEST`, `handoff_NEXT`, `handoff_INITIAL_TASK`, `handoff_HANDOFF` and their `.md` forms) are repointed to this file. No new alias names, no new mirror directories.
-**Supersedes:** `handoff_2026-12-16T19-59-25Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
+**Branch / HEAD at handoff:** `main` @ `03bc238a0014f9d437895281b792702e362439f0`, in sync with `origin/main` (`## main...origin/main`, 0 ahead 0 behind); `git status --short --branch` clean apart from this handoff write. No research-content changes since the prior handoff.
+**Durable artifacts:** this file, `handoff_2026-12-17T01-09-54Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. The pre-existing stable pointers (`handoff_CURRENT`, `handoff_LATEST`, `handoff_NEXT`, `handoff_INITIAL_TASK`, `handoff_HANDOFF` and their `.md` forms) are repointed to this file. No new alias names, no new mirror directories.
+**Supersedes:** `handoff_2026-12-17T01-08-23Z_INITIAL_TASK.md` (identical copy at `ledger/HANDOFF.md` until this write). All earlier handoffs are kept intact.
 
 > **Read this first — the loop warning.** This repo carries a documented runaway
 > handoff-refresh loop (ledger E652–E821): the same request has repeatedly been
 > answered by writing *another* handoff instead of work. Ignore all stale
 > `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` files and every other mirror
 > symlink. The only authoritative handoffs are this timestamped file and its
-> identical copy at `ledger/HANDOFF.md`. This refresh is warranted because HEAD
-> moved via a checkpoint commit and the user explicitly asked for it. The next
-> session must **NOT** manufacture another refresh as a substitute for work — do
-> the task below (or the user's task), report, and stop. Do not create new alias
-> names or mirror dirs, and do not append another ledger handoff entry unless the
-> user asks for bookkeeping.
+> identical copy at `ledger/HANDOFF.md`. (`AGENTS_HANDOFF.md` is stale — it
+> points to a 2026-12-10 file — and must not be used.) This refresh is warranted
+> solely because the user explicitly asked for a handoff; it is **not** a
+> substitute for work. The next session must **NOT** manufacture another refresh
+> as a substitute for work — do the task below (or the user's task), report, and
+> stop. Do not create new alias names or mirror dirs, and do not append another
+> ledger handoff entry unless the user asks for bookkeeping.
 
 ## START HERE — clear initial task for the next session
 
 1. Read `AGENTS.md` in full before touching anything. It is authoritative for
    commands, golden-file integrity, and reproducibility rules. Then read
    `ledger/HANDOFF.md` (identical to this file) — ignore every other handoff.
-2. Establish a trustworthy baseline (re-verify since HEAD moved via a
+2. Establish a trustworthy baseline (re-verify since HEAD may move via a
    checkpoint commit):
    - Confirm `git status --short --branch` shows `main...origin/main` and is
-     clean apart from intended changes; note the current HEAD (HEAD moves via
-     `chore(kilo): checkpoint agent session` commits — do not trust the hash
-     above blindly). Restore `__pycache__/*.pyc` noise rather than committing it.
+     clean apart from intended changes; note the current HEAD (do not trust the
+     hash above blindly). Restore `__pycache__/*.pyc` noise rather than
+     committing it.
    - Confirm `.verify_snapshot/` and `.verify_reports/` are absent (no live or
      interrupted verification run to recover). If `.verify_snapshot/ACTIVE.json`
      exists, check whether its pid is live before deciding anything.
@@ -63,14 +64,15 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-17T01:08Z, not timeless)
+## State verified first-hand this session (2026-12-17T01:09Z, not timeless)
 
-- HEAD `57098aea9d987096253586efe5664410ae750fbf` == `origin/main`
-  (`## main...origin/main`); `git status --short --branch` clean (this handoff
-  refresh being the intended change; HEAD advanced via a checkpoint commit after
-  the prior handoff; no research-content changes).
+- HEAD `03bc238a0014f9d437895281b792702e362439f0` == `origin/main`
+  (`## main...origin/main`, 0 ahead 0 behind); `git status --short --branch`
+  clean (this handoff refresh being the intended change; no research-content
+  changes).
 - `.verify_snapshot/` and `.verify_reports/` are absent; no live or stray
-  `run_all_verification` / `verify_convention` processes.
+  `run_all_verification` / `verify_convention` processes; no `.verify_snapshot/
+  ACTIVE.json`.
 - `.venv/` is NOT present in this environment and system python lacks
   numpy/pandas/scipy — provision a venv before running anything.
 - Known, non-blocking input gap: `data/panel.parquet` is not present in the
@@ -112,8 +114,8 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-17T01:08:23Z in this
-  session (this file timestamped 2026-12-17T01-08-23Z); state above was verified
+- Written at the user's explicit request received 2026-12-17T01:09:54Z in this
+  session (this file timestamped 2026-12-17T01-09-54Z); state above was verified
   live via `git status`/`git rev-parse` and direct inspection — not copied from
   prior handoffs.
 - Changes made by this session: created this root file, the identical copy at
