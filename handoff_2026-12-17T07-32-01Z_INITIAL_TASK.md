@@ -1,8 +1,9 @@
 # Agentic Work Session Handoff
 
-**Timestamp**: 2026-12-17T14:29:23Z
+**Timestamp**: 2026-12-17T14:42:21Z
 **Project**: Quantitative-Trading-Public-Research-Prompted
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
+**Branch**: main (clean, no uncommitted changes)
 
 ---
 
@@ -42,6 +43,7 @@ make verify-full
 - **Never leave a verification run half-finished** — use `--restore-only` to recover
 - **Baseline pinned in**: `ledger/golden_baseline.json` (SHA-256 fingerprints)
 - **Data cache coverage enforced**: `scripts/check_data_coverage.py` validates all download call sites
+- **Offline**: verification suite runs with `QUANT_RESEARCH_OFFLINE=1`
 
 ## Reproducibility Requirements
 
@@ -61,7 +63,6 @@ make verify-full
 ```
 experiments/run_e011.py  # momentum factor
 experiments/run_e012.py  # mean reversion
-experiments/run_e013.py  # ...
 ...
 experiments/run_e042.py  # min-var confirmatory (PARTIAL)
 experiments/run_e043.py  # final synthesis
@@ -73,7 +74,8 @@ experiments/run_e043.py  # final synthesis
 2. **Check `ledger/RESEARCH_LEDGER.md`** for current strategy dispositions
 3. **Any new experiment** requires pre-registration with falsification expectations
 4. **Never commit verification output** — restore goldens with `--restore-only` if interrupted
-5. **CI workflow** must be created manually via GitHub UI (template at `.github/workflow-templates/verification-gate.yml`)
+5. **No active task assigned in this session** — pick up from the existing baseline above
+6. **CI workflow** must be created manually via GitHub UI (template at `.github/workflow-templates/verification-gate.yml`)
 
 ---
 
