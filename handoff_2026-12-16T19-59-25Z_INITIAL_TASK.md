@@ -1,30 +1,17 @@
-# Agentic Work Session Handoff
+# Durable Handoff — Initial Task Message
 
 ## Timestamp
-Created: 2026-12-17T01:14:25Z
+Created: 2026-12-17T01:21:22Z
 
-## Repo State
-- Working tree: clean (git status empty)
-- HEAD: 1d9bbe6b chore(kilo): checkpoint agent session
+## Summary
+Pending review and continuity note for the next agentic work session. No code changes have been requested; this is a handoff placeholder.
 
-## Task
-Leave a timestamped clear initial task message for the next agentic work session in a durable handoff.
+## Instructions for Next Session
+1. Read `AGENTS.md` at the repo root for project commands and conventions (verification suite, golden files, seed `SEED=42`, offline mode `QUANT_RESEARCH_OFFLINE=1`).
+2. Before running the verification suite, confirm no live run owns `.verify_snapshot/ACTIVE.json`; if a prior run was interrupted, recover with `SEED=42 python3 run_all_verification.py --restore-only` (or `git checkout -- experiments/`).
+3. Never commit verification output or experiment `.json` artifacts under `experiments/` unless explicitly asked; restoring goldens takes priority.
+4. Preferred quick checks: `SEED=42 bash scripts/check.sh` or `make check`.
+5. Use `python3 -m py_compile` on any changed Python file.
 
-## Status
-- DONE: This handoff file (HANDOFF.md) is written and durable.
-
-## Context for Next Session
-This is a quantitative-strategy research repo (2014–2026 US equities, futures, macro).
-- Canonical artifacts: `experiments/*.json` (committed goldens; verification suite overwrites/restores).
-- Research phase complete (E001–E043). See `ledger/RESEARCH_LEDGER.md`.
-- Key commands (AGENTS.md):
-  - `SEED=42 bash scripts/check.sh` — convention-robustness check + template validation
-  - `SEED=42 python3 run_all_verification.py` (~8 min, verify-quick)
-  - `SEED=42 python3 run_all_verification.py --extended`
-  - `SEED=42 python3 run_all_verification.py --full`
-- Rules: never commit verification output; restore goldens with `--restore-only` if interrupted.
-- `QUANT_RESEARCH_OFFLINE=1` during verification — missing cache entries fail hard.
-- No separate linter; use `python3 -m py_compile` on changed files.
-
-## Next Steps (undefined)
-No specific pending work was defined at handoff time. The next session should pick up from here with a concrete task, or run `SEED=42 bash scripts/check.sh` as a baseline health check.
+## Open Items
+None explicitly requested by user.
