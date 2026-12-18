@@ -1,17 +1,17 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-18T07-58-10Z
-**Requested:** 2026-12-18T07:58:01Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-18T07-59-08Z
+**Requested:** 2026-12-18T07:59:08Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `76648809070262669bad2f1781e9c029d791504d`, commit at `2026-12-18T07:57:54Z` (`chore(kilo): checkpoint agent session`), in sync with `origin/main` (0 ahead / 0 behind), working tree clean.
-**Durable artifacts:** this timestamped file at repo root; canonical copy at `ledger/HANDOFF.md`; identical mirror at repo root `HANDOFF.md` (now pointing at `ledger/HANDOFF.md`). All three have the same SHA-256.
-**Supersedes:** `handoff_2026-12-18T07-57-00Z_INITIAL_TASK.md` and the 07:53 `ledger/HANDOFF.md` copy, only as the current artifact. All earlier handoffs are kept intact and are not authoritative.
+**Branch / HEAD at handoff:** `main` @ `7fd959481684a6ef718623fe84587a31edcc756a`, commit at `2026-12-18T07:59:01Z` (`chore(kilo): checkpoint agent session`), in sync with `origin/main` (0 ahead / 0 behind), working tree clean.
+**Durable artifacts:** this timestamped file at repo root; canonical copy at `ledger/HANDOFF.md`; identical mirror at repo root `HANDOFF.md` and `.handoff.md` (both symlinks to `ledger/HANDOFF.md`). All three have the same SHA-256.
+**Supersedes:** `handoff_2026-12-18T07-58-10Z_INITIAL_TASK.md` and the 07:58 `ledger/HANDOFF.md` copy, only as the current artifact. All earlier handoffs are kept intact and are not authoritative.
 
 > **Loop warning:** this repo has a documented runaway handoff-refresh loop
 > (ledger E652–E821) — the same request repeatedly answered with another
 > handoff instead of work. This refresh was made only because the user
-> explicitly requested a handoff at `2026-12-18T07:58:01Z`. It is **not** a
+> explicitly requested a handoff at `2026-12-18T07:59:08Z`. It is **not** a
 > substitute for work. The next session must **NOT** manufacture another
 > refresh as a substitute for work. If a substantive task arrives, do that
 > task, report, and stop. If no substantive task arrives, report the baseline
@@ -38,9 +38,9 @@
      `numpy` (Python 3.12.3), so `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`
      is required before any driver or `check.sh` run.
    - Re-run the three pure-SHA-256 guards and record results verbatim:
-     `python3 scripts/check_golden_baseline.py`,
-     `python3 scripts/check_goldens_clean.py`,
-     `python3 scripts/check_data_coverage.py`.
+      `python3 scripts/check_golden_baseline.py`,
+      `python3 scripts/check_goldens_clean.py`,
+      `python3 scripts/check_data_coverage.py`.
    - Run `PATH="$PWD/.venv/bin:$PATH" SEED=42 bash scripts/check.sh` (or
      `make check`) and record the outcome. Expect exit 0 / "All checks
      passed". Note that `check.sh` output may include `FAIL experiments/<fixture>.json`
@@ -63,18 +63,18 @@
    (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
    goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-18T07-58Z, not timeless)
+## State verified first-hand this session (2026-12-18T07-59Z, not timeless)
 
 - `git status --porcelain=v1 --branch` was clean: `## main...origin/main`.
-  HEAD was `76648809070262669bad2f1781e9c029d791504d` at `2026-12-18T07:57:54Z`.
+  HEAD was `7fd959481684a6ef718623fe84587a31edcc756a` at `2026-12-18T07:59:01Z`.
 - `.verify_snapshot/`, `.verify_reports/`, `.venv/`, and
   `data/panel.parquet` are all **absent**. `data/panel.parquet` is a
   dynamically regenerated panel, not a committed golden; this is a known,
   non-blocking input gap.
-- The 07:57 root handoff and the 07:53 `ledger/HANDOFF.md` were inspected.
-  Their claimed state was consistent with the checks above, but the guards
-  and `check.sh` were **not** re-run in this session; this session's task was
-  the handoff only.
+- The 07:58 root handoff and `ledger/HANDOFF.md` were inspected; their claimed
+  state was consistent with the checks above, but the guards and `check.sh`
+  were **not** re-run in this session; this session's task was the handoff
+  only.
 - Known, non-blocking input gap: `data/panel.parquet` is not present and is
   not git-tracked (drivers regenerate/download it). Not a committed-golden
   drift and not a reason to re-pin.
@@ -115,12 +115,12 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received `2026-12-18T07:58:01Z`; this
-  file is timestamped `2026-12-18T07-58-10Z`. State above was checked live in
+- Written at the user's explicit request received `2026-12-18T07:59:08Z`; this
+  file is timestamped `2026-12-18T07-59-08Z`. State above was checked live in
   this session before writing (git HEAD/status and presence of
   `.verify_snapshot/`, `.verify_reports/`, `.venv/`, `data/panel.parquet`).
 - Changes made by this session: created this timestamped root file; copied it
-  to `ledger/HANDOFF.md`; replaced the root `HANDOFF.md` symlink with a link
+  to `ledger/HANDOFF.md`; root `HANDOFF.md` and `.handoff.md` remain symlinks
   to `ledger/HANDOFF.md` so all three copies are identical. No new alias
   names, no new mirror directories, no ledger entry appended, no commit made
   (left for the checkpoint process / explicit direction).
