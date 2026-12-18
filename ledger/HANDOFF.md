@@ -1,14 +1,14 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-18T19:19:30Z
-**Requested:** 2026-12-18T19:19:30Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-18T19:22:57Z
+**Requested:** 2026-12-18T19:22:57Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `cfdb007c` (`0` ahead / `0` behind `origin/main`; working tree clean apart from this handoff's own changes). HEAD moves via `chore(kilo): checkpoint agent session` commits — do not trust the hash above blindly.
-**Durable artifacts:** this file, `handoff_2026-12-18T19-19-30Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md`. The pre-existing stable root aliases (`handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `next_session`, `next_session.md`) and the `.kilo` aliases (`CURRENT`, `CURRENT.md`, `HANDOFF`, `HANDOFF.md`, `HANDOFF_CURRENT`, `HANDOFF_CURRENT.md`, `HANDOFF_INITIAL_TASK`, `HANDOFF_INITIAL_TASK.md`, `HANDOFF_LATEST`, `HANDOFF_LATEST.md`, `HANDOFF_NEXT`, `HANDOFF_NEXT.md`) are repointed to this file. No new alias names, no new mirror directories.
-**Supersedes:** `handoff_2026-12-18T19-17-28Z_INITIAL_TASK.md` (retained but stale); all earlier handoffs are kept intact.
+**Branch / HEAD at handoff:** `main` @ `d96f6fde` (`0` ahead / `0` behind `origin/main`; working tree clean apart from this handoff's own changes). HEAD moves via `chore(kilo): checkpoint agent session` commits — do not trust the hash above blindly.
+**Durable artifacts:** this file, `handoff_2026-12-18T19-22-57Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md` (also reachable via the `.handoff.md` symlink). The pre-existing stable root aliases (`handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `next_session`, `next_session.md`) and the `.kilo` aliases (`CURRENT`, `CURRENT.md`, `HANDOFF`, `HANDOFF.md`, `HANDOFF_CURRENT`, `HANDOFF_CURRENT.md`, `HANDOFF_INITIAL_TASK`, `HANDOFF_INITIAL_TASK.md`, `HANDOFF_LATEST`, `HANDOFF_LATEST.md`, `HANDOFF_NEXT`, `HANDOFF_NEXT.md`) are repointed to this file. No new alias names, no new mirror directories.
+**Supersedes:** `handoff_2026-12-18T19-19-30Z_INITIAL_TASK.md` (retained but stale) and `handoff_2026-12-18T19-17-28Z_INITIAL_TASK.md` (retained but stale); all earlier handoffs are kept intact.
 
-> **Read this first — loop warning.** This repo carries a documented runaway handoff-refresh loop (ledger E652–E821). This is a one-off refresh at the user's explicit request (2026-12-18T19:19:30Z), made to replace the prior handoff after HEAD moved via checkpoint commit `cfdb007c`. The next session must **NOT** manufacture another refresh as a substitute for work, and must **NOT** repeat this handoff without a new user request. Ignore every stale `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file except this timestamped file and its identical copy at `ledger/HANDOFF.md`. Do the task below (or the user's actual task), report, and stop. No new alias names, no mirror dirs, no ledger entry unless the user asks for bookkeeping.
+> **Read this first — loop warning.** This repo carries a documented runaway handoff-refresh loop (ledger E652–E821). This is a one-off refresh at the user's explicit request (2026-12-18T19:22:57Z), made to replace the prior handoff after HEAD moved via checkpoint commit `d96f6fde`. The next session must **NOT** manufacture another refresh as a substitute for work, and must **NOT** repeat this handoff without a new user request. Ignore every stale `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file except this timestamped file and its identical copy at `ledger/HANDOFF.md`. Do the task below (or the user's actual task), report, and stop. No new alias names, no mirror dirs, no ledger entry unless the user asks for bookkeeping.
 
 ## START HERE — clear initial task for the next session
 
@@ -23,9 +23,9 @@
 4. Only if the user explicitly asks for verification: `SEED=42 python3 run_all_verification.py` (~8 min), `--extended` (~21 min), or `--full` (E042 `n_sim=50` + 96-config grid). If a run is interrupted, recover with `SEED=42 python3 run_all_verification.py --restore-only` (or `git checkout -- experiments/`). Never leave a verification run half-finished and never commit its output.
 5. Only if the user explicitly asks for new research: pre-register first (gates, falsification expectations, sensitivity grid) per `AGENTS.md`; goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-18T19:19Z, not timeless)
+## State verified first-hand this session (2026-12-18T19:22Z, not timeless)
 
-- HEAD `cfdb007c` with `git status --short --branch` clean (`## main...origin/main`, in sync) before this handoff's own changes.
+- HEAD `d96f6fde` with `git status --short --branch` clean (`## main...origin/main`, in sync) before this handoff's own changes. HEAD advanced from `cfdb007c` via checkpoint commit since the 19:19:30Z handoff.
 - `.verify_snapshot/` and `.verify_reports/` are absent — no live or interrupted verification run to recover.
 - Dependencies were **not** provisioned this session: `python3 -c "import numpy"` raises `ModuleNotFoundError: No module named 'numpy'`; `data/panel.parquet` is absent. The three SHA-256 guards and `SEED=42 bash scripts/check.sh` were **not** run this session, and no venv was created. The next session must provision deps and run them before drawing conclusions.
 - No substantive task beyond this handoff refresh was given; no new research or verification-suite run was performed here. No code, experiments, ledgers, baselines, or canonical artifacts were modified; no commit was made (left for the checkpoint process / explicit direction).
@@ -49,5 +49,5 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-18T19:19:30Z (this file timestamped 2026-12-18T19:19:30Z); state above was verified live in this session before writing (never re-verified on trust from prior handoffs). Supersedes the 19:17:28Z handoff.
+- Written at the user's explicit request received 2026-12-18T19:22:57Z (this file timestamped 2026-12-18T19:22:57Z); state above was verified live in this session before writing (never re-verified on trust from prior handoffs). Supersedes the 19:19:30Z handoff.
 - Changes made by this session: this root file, the identical copy at `ledger/HANDOFF.md`, and repointing the pre-existing stable root and `.kilo` aliases listed above to this file. No new alias names, no new mirror directories, no ledger entry appended, no commit made (left for the checkpoint process / explicit direction).
