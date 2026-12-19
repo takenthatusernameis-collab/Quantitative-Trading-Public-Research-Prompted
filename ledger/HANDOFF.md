@@ -1,21 +1,22 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-18T23:13:21Z
-**Requested:** 2026-12-18T23:13:21Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-19T01:55:47Z
+**Requested:** 2026-12-19T01:55:47Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `94a894d757ccd36e7845fb18aa0a153b33786527`, in sync with `origin/main` (0 ahead / 0 behind); working tree clean apart from `src/__pycache__/cache_keys.cpython-312.pyc` (restore noise, do not commit).
-**Durable artifacts:** this canonical copy at `ledger/HANDOFF.md`; identical mirror at repo root `HANDOFF.md` (symlink -> `ledger/HANDOFF.md`).
-**Supersedes:** `HANDOFF_NEXT_SESSION_2026-12-17T23-04-15Z.md` (its copy at `ledger/HANDOFF.md` until this write). All earlier handoffs kept intact.
+**Branch / HEAD at handoff:** `main` @ `503fde5e725c0ce78cbf83d72483812da731312a`, in sync with `origin/main` (0 ahead / 0 behind); working tree clean.
+**Durable artifacts:** this canonical copy at `ledger/HANDOFF.md`; identical mirror at repo root `HANDOFF.md` (symlink -> `ledger/HANDOFF.md`) and `.handoff.md` (symlink -> `ledger/HANDOFF.md`).
+**Supersedes:** `ledger/HANDOFF.md` previous entry timestamped 2026-12-18T23:13:21Z (refreshed by this write). All earlier handoffs kept intact.
 
 > **Loop warning:** this repo has a documented runaway handoff-refresh loop
 > (ledger E652–E821) — the same request repeatedly answered with another
 > handoff instead of work. Ignore all stale `handoff_*` / `HANDOFF_*` /
 > `*_INITIAL_TASK*` files and mirror symlinks. The only authoritative handoffs
-> are this timestamped file and its identical copy at `ledger/HANDOFF.md`.
-> The next session must **NOT** manufacture another refresh as a substitute
-> for work: do the task below (or the user's task), report, and stop. Do not
-> append another ledger handoff entry unless the user asks for bookkeeping.
+> are this timestamped file and its identical copies at repo root
+> `HANDOFF.md` / `.handoff.md`. The next session must **NOT** manufacture
+> another refresh as a substitute for work: do the task below (or the user's
+> task), report, and stop. Do not append another ledger handoff entry unless
+> the user asks for bookkeeping.
 
 ## START HERE — clear initial task for the next session
 
@@ -27,8 +28,6 @@
      apart from this handoff's own changes. Note current HEAD — it moves via
      `chore(kilo): checkpoint agent session` commits; do not trust the hash
      above blindly.
-   - Restore `src/__pycache__/cache_keys.cpython-312.pyc` noise (`git checkout
-     -- src/__pycache__/...`) so the tree is clean apart from intended changes.
    - Confirm `.verify_snapshot/` and `.verify_reports/` are absent. If
      `.verify_snapshot/ACTIVE.json` exists, check whether its pid is live
      before deciding anything.
@@ -89,10 +88,10 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-18T23:13:21Z in
-  this session (this file timestamped 2026-12-18T23:13:21Z); state above was
+- Written at the user's explicit request received 2026-12-19T01:55:47Z in
+  this session (this file timestamped 2026-12-19T01:55:47Z); state above was
   verified live in this session before writing.
 - Changes made by this session: this canonical copy at `ledger/HANDOFF.md`
-  (and root `HANDOFF.md` symlink to it). No new alias names, no new mirror
-  directories, no ledger entry appended, no commit made (left for the
-  checkpoint process / explicit direction).
+  (root `.handoff.md` and `HANDOFF.md` symlinks follow it). No new alias
+  names, no new mirror directories, no ledger entry appended, no commit made
+  (left for the checkpoint process / explicit direction).
