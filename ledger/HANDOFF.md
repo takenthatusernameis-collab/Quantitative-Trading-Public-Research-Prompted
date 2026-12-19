@@ -1,33 +1,97 @@
-# Durable Handoff — Quantitative-Trading-Public-Research-Prompted
+# INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Created:** 2026-12-19T17:52:49Z
+**Timestamp (UTC):** 2026-12-19T17:53:08Z
+**Requested:** 2026-12-19T17:53:08Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Repository:** `Quantitative-Trading-Public-Research-Prompted`
+**Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+**Branch / HEAD at handoff:** `main` @ `356b752931d47e223fe81a9dd2f5912e054810fb`, in sync with `origin/main` (0 ahead / 0 behind), working tree clean apart from this handoff's own changes.
+**Durable artifacts:** this file at `ledger/HANDOFF.md`; identical canonical copy at repo root `handoff_2026-12-19T17-53-08Z_INITIAL_TASK.md`.
+**Supersedes:** previous `ledger/HANDOFF.md` (created 2026-12-19T17:52:49Z) and `handoff_2026-12-15T22-16-51Z_INITIAL_TASK.md`. All earlier handoffs are kept intact.
 
-## Context
+> **Loop warning:** this repo has a documented runaway handoff-refresh loop
+> (ledger E652–E821) — the same request repeatedly answered with another
+> handoff instead of work. Ignore all stale `handoff_*` / `HANDOFF_*` /
+> `*_INITIAL_TASK*` files and mirror symlinks. The only authoritative handoffs
+> are this timestamped file and its identical copy at repo root.
+> The next session must **NOT** manufacture another refresh as a substitute
+> for work: do the task below (or the user's task), report, and stop. Do not
+> append another ledger handoff entry unless the user asks for bookkeeping.
 
-Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
+## START HERE — clear initial task for the next session
 
-## Initial task for next session
+1. Read `AGENTS.md` in full before touching anything (authoritative for
+   commands, golden integrity, reproducibility). Then read
+   `handoff_2026-12-19T17-53-08Z_INITIAL_TASK.md` (identical to this file);
+   ignore every other handoff.
+2. Establish a trustworthy baseline:
+   - Confirm `git status --short --branch` shows `main...origin/main`, clean
+     apart from this handoff's own changes. Note current HEAD — it moves via
+     `chore(kilo): checkpoint agent session` commits; do not trust the hash
+     above blindly.
+   - Confirm `.verify_snapshot/` and `.verify_reports/` are absent. If
+     `.verify_snapshot/ACTIVE.json` exists, check whether its pid is live
+     before deciding anything.
+   - Provision dependencies in a venv first: numpy was **not** importable in
+     system Python this session (`ModuleNotFoundError: No module named
+     'numpy'`, Python 3.12.3), so `pip install -r requirements.txt` is
+     required before any driver/`check.sh` run.
+   - Re-run the three pure-SHA-256 guards and record results verbatim:
+     `python3 scripts/check_golden_baseline.py`,
+     `python3 scripts/check_goldens_clean.py`,
+     `python3 scripts/check_data_coverage.py`.
+   - Run `SEED=42 bash scripts/check.sh` (or `make check`); record outcome.
+3. **Report the baseline status to the user and stop** if no substantive task
+   accompanies this handoff. Research phase is complete (E001–E043; surviving
+   validated strategies in `ledger/RESEARCH_LEDGER.md`). Do not invent or
+   launch new experiments; do not run the full verification suite unprompted.
+4. Only on explicit user request for verification:
+   `SEED=42 python3 run_all_verification.py` (~8 min), `--extended`
+   (~21 min), or `--full` (E042 `n_sim=50` + 96-config grid). If interrupted,
+   recover with `SEED=42 python3 run_all_verification.py --restore-only`
+   (or `git checkout -- experiments/`). Never leave a run half-finished and
+   never commit its output.
+5. Only on explicit user request for new research: pre-register first
+   (gates, falsification expectations, sensitivity grid) per `AGENTS.md`;
+   goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-No explicit task was given beyond leaving this handoff message. When the next agentic session begins:
+## Invariants — do not violate (full text in `AGENTS.md`)
 
-1. Read `AGENTS.md` fully before running anything (baseline integrity, reproducibility, convention robustness rules).
-2. Check `git status` and `git diff` for any uncommitted changes — verify experiments/ baseline is intact.
-3. Run the convention-robustness check: `SEED=42 bash scripts/check.sh` (fast, offline, seconds).
-4. If any baseline mismatch is reported, fix it **before** committing; never commit verification output.
-5. Pick up whatever next experiment / research task the user assigns; respect pre-registration gates and the ledger.
+- **Seed:** always `SEED=42`. **Convention:** close-to-close primary
+  (v1.2.3), overnight decomposition reported alongside.
+- **Goldens:** `experiments/*.json` are canonical (SHA-256 pinned in
+  `ledger/golden_baseline.json`). Never commit verification output; never
+  re-pin as a side effect of a run (`--update` only for a deliberate,
+  ledger-recorded change).
+- **Closed — do not reopen:** E049/E050 optimizer determinism (exact KKT
+  active-set enumeration in `src/portfolio_opt.py`) and the E041/E042
+  ill-conditioned-QP drift. Artifacts reproduce with 0 differences; there is
+  no tolerance violation to silence by re-pinning.
+- **Data:** offline reproduction is enforced (`QUANT_RESEARCH_OFFLINE=1` in
+  the suite; `scripts/check_data_coverage.py`). An unpinned input becomes a
+  live yfinance download, which is not bit-reproducible.
+- **CI:** `.github/workflows/verification-gate.yml` cannot be created by
+  agents (token lacks `workflows` scope); a maintainer must create it from
+  `.github/workflow-templates/verification-gate.yml` via the GitHub UI.
 
-## Key commands
+## "Done" criteria for the next session's baseline task
 
-- Fast check: `SEED=42 bash scripts/check.sh` (or `make check`)
-- Quick verification (~8 min): `SEED=42 python3 run_all_verification.py` (or `make verify-quick`)
-- Extended (~21 min): `SEED=42 python3 run_all_verification.py --extended`
-- Full (~15 min): `SEED=42 python3 run_all_verification.py --full`
-- Restore after interrupted run: `SEED=42 python3 run_all_verification.py --restore-only`
-- Individual driver: `SEED=42 python3 experiments/run_e025.py` (example)
+1. Dependencies import cleanly in an isolated venv.
+2. The three guards and `SEED=42 bash scripts/check.sh` run to completion;
+   outcome reported verbatim (pass, or exact failures).
+3. `git status` clean apart from intended changes; `experiments/` goldens
+   byte-identical to HEAD. Restore any `__pycache__` noise instead of
+   committing it.
+4. Any failure beyond missing dependencies / the missing `data/panel.parquet`
+   input is **reported, not hidden** — no re-pinning, no `--update`, no
+   editing goldens/baselines to force green. Stop and surface it.
+5. Only then proceed to the user's substantive task, if one was provided.
 
-## Critical invariants
+## Provenance of this handoff
 
-- `experiments/*.json` are committed goldens; verification overwrites then restores them — never leave a run half-finished.
-- Never commit verification output; restore via `--restore-only` or `git checkout -- experiments/`.
-- Offline mode: `QUANT_RESEARCH_OFFLINE=1` — missing cache entries fail hard.
-- Always use `SEED=42`.
+- Written at the user's explicit request received 2026-12-19T17:53:08Z in
+  this session (this file timestamped 2026-12-19T17:53:08Z); state above was
+  verified live in this session before writing.
+- Changes made by this session: this file and the identical copy at repo root
+  `handoff_2026-12-19T17-53-08Z_INITIAL_TASK.md`. No new alias names, no new
+  mirror directories, no ledger entry appended, no commit made (left for the
+  checkpoint process / explicit direction).
