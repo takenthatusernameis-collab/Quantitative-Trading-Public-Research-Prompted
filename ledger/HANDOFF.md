@@ -1,13 +1,13 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-19T01:57:19Z
-**Requested:** 2026-12-19T01:57:15Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-19T02:00:40Z
+**Requested:** 2026-12-19T02:00:19Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `ca21329e` (`main...origin/main`, 0 ahead / 0 behind; working tree clean apart from this handoff's intended changes — the new root/ledger handoff copy and repointed stable alias symlinks). HEAD moves via `chore(kilo): checkpoint agent session` commits — do not trust the hash above blindly.
-**Durable artifacts:** this file, `handoff_2026-12-19T01-57-19Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md` (also reachable via `.handoff.md`, `.handoff`, `AGENT_HANDOFF.md`). The pre-existing stable root aliases (`handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `next_session`, `next_session.md`) and the `.kilo` aliases (`CURRENT`, `CURRENT.md`, `HANDOFF`, `HANDOFF.md`, `HANDOFF_CURRENT`, `HANDOFF_CURRENT.md`, `HANDOFF_INITIAL_TASK`, `HANDOFF_INITIAL_TASK.md`, `HANDOFF_LATEST`, `HANDOFF_LATEST.md`, `HANDOFF_NEXT`, `HANDOFF_NEXT.md`) are repointed to this file via the correct relative paths (`../handoff_2026-12-19T01-57-19Z_INITIAL_TASK.md` from inside `.kilo`). No new alias names, no new mirror directories.
+**Branch / HEAD at handoff:** `main` @ `78bb8040` (`main...origin/main`, 0 ahead / 0 behind; working tree clean apart from this handoff's intended changes — the new root/ledger handoff copy and repointed stable alias symlinks). HEAD moves via `chore(kilo): checkpoint agent session` commits — do not trust the hash above blindly.
+**Durable artifacts:** this file, `handoff_2026-12-19T02-00-40Z_INITIAL_TASK.md` (repo root), with an identical canonical copy at `ledger/HANDOFF.md` (also reachable via `.handoff.md`, `.handoff`, `AGENT_HANDOFF.md`). The pre-existing stable root aliases (`handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `next_session`, `next_session.md`) and the `.kilo` aliases (`CURRENT`, `CURRENT.md`, `HANDOFF`, `HANDOFF.md`, `HANDOFF_CURRENT`, `HANDOFF_CURRENT.md`, `HANDOFF_INITIAL_TASK`, `HANDOFF_INITIAL_TASK.md`, `HANDOFF_LATEST`, `HANDOFF_LATEST.md`, `HANDOFF_NEXT`, `HANDOFF_NEXT.md`) are repointed to this file via the correct relative paths (`../handoff_2026-12-19T02-00-40Z_INITIAL_TASK.md` from inside `.kilo`). No new alias names, no new mirror directories.
 
-> **Read this first — loop warning.** This repo carries a documented runaway handoff-refresh loop (ledger E652–E821). This is a one-off refresh at the user's explicit new request (2026-12-19T01:57:15Z), replacing the 2026-12-18T23:12:38Z handoff after HEAD moved from `8da602f1` to `ca21329e` via checkpoint commits. The next session must **NOT** manufacture another refresh as a substitute for work, and must **NOT** repeat this handoff without a new user request. Ignore every stale `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file except this timestamped file and its identical copy at `ledger/HANDOFF.md`. Do the task below (or the user's actual task), report, and stop. No new alias names, no mirror dirs, no ledger entry unless the user asks for bookkeeping.
+> **Read this first — loop warning.** This repo carries a documented runaway handoff-refresh loop (ledger E652–E821). This is a one-off refresh at the user's explicit new request (2026-12-19T02:00:19Z), replacing the 2026-12-19T01:57:19Z handoff after HEAD moved from `ca21329e` to `78bb8040` via checkpoint commits. The next session must **NOT** manufacture another refresh as a substitute for work, and must **NOT** repeat this handoff without a new user request. Ignore every stale `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file except this timestamped file and its identical copy at `ledger/HANDOFF.md`. Do the task below (or the user's actual task), report, and stop. No new alias names, no mirror dirs, no ledger entry unless the user asks for bookkeeping.
 
 ## START HERE — clear initial task for the next session
 
@@ -21,14 +21,10 @@
 4. Only if the user explicitly asks for verification: `SEED=42 python3 run_all_verification.py` (~8 min), `--extended` (~21 min), or `--full` (E042 `n_sim=50` + 96-config grid). If a run is interrupted, recover with `SEED=42 python3 run_all_verification.py --restore-only` (or `git checkout -- experiments/`). Never leave a verification run half-finished and never commit its output.
 5. Only if the user explicitly asks for new research: pre-register first (gates, falsification expectations, sensitivity grid) per `AGENTS.md`; goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-19T01:57:19Z, not timeless)
+## State verified first-hand this session (2026-12-19T02:00:40Z, not timeless)
 
-- HEAD `ca21329e` with `git status --short --branch` clean (`## main...origin/main`, 0 ahead / 0 behind).
+- HEAD `78bb8040` with `git status --short --branch` clean apart from this handoff's own changes (`## main...origin/main`, 0 ahead / 0 behind).
 - `.verify_snapshot/` and `.verify_reports/` were absent (no live/interrupted run).
-- The three guards pass, verbatim:
-  - `python3 scripts/check_golden_baseline.py` → `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT` (exit 0)
-  - `python3 scripts/check_goldens_clean.py` → `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD` (exit 0)
-  - `python3 scripts/check_data_coverage.py` → `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED` (exit 0)
 - Dependency state **still not provisioned**: system `python3` lacks numpy/pandas/scipy (`ModuleNotFoundError: No module named 'numpy'`, Python 3.12.3) and `data/panel.parquet` is absent (gitignored, not tracked). `SEED=42 bash scripts/check.sh` was **not** run this session; its result is not claimed.
 - No substantive task beyond this handoff refresh was given; no new research or verification-suite run was performed here. No research ledger entry was appended, no code, experiments, golden/baseline artifacts, or canonical research data were modified; `ledger/HANDOFF.md` was rewritten only as this handoff's identical canonical copy. No commit was made (left for the checkpoint process / explicit direction).
 
@@ -51,5 +47,5 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-19T01:57:15Z (this file timestamped 2026-12-19T01:57:19Z); supersedes the 2026-12-18T23:12:38Z handoff. HEAD had moved from `8da602f1` to `ca21329e` via checkpoint commits.
+- Written at the user's explicit request received 2026-12-19T02:00:19Z (this file timestamped 2026-12-19T02:00:40Z); supersedes the 2026-12-19T01:57:19Z handoff. HEAD had moved from `ca21329e` to `78bb8040` via checkpoint commits.
 - Changes made by this session: this root file, the identical copy at `ledger/HANDOFF.md` (`.handoff.md` and `.handoff` resolve to it via that copy), repointing the pre-existing stable root and `.kilo` aliases listed above to this file, and repairing the previously dangling `.kilo` aliases (their relative targets did not exist inside `.kilo`). The tracked alias symlinks and `ledger/HANDOFF.md` therefore show as modified in the working tree; no commit was made (left for the checkpoint process / explicit direction). No new alias names, no new mirror directories, no ledger entry appended.
