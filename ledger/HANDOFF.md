@@ -1,14 +1,14 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-19T07:36:43Z
-**Requested:** 2026-12-19T07:36:43Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-19T07:38:15Z
+**Requested:** 2026-12-19T07:38:15Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `d7e21b4c` (`chore(kilo): checkpoint agent session`, 2026-12-19T07:36:41Z), `main...origin/main`, 0 ahead / 0 behind; working tree clean before this handoff's own edits. HEAD moves via `chore(kilo): checkpoint agent session` commits — do not trust the hash above blindly.
+**Branch / HEAD at handoff:** `main` @ `d5fd34d7` (`chore(kilo): checkpoint agent session`, 2026-12-19T07:38:13Z), `main...origin/main`, 0 ahead / 0 behind; working tree clean before this handoff's own edits. HEAD moves via `chore(kilo): checkpoint agent session` commits — do not trust the hash above blindly.
 **Durable artifact:** this file, `ledger/HANDOFF.md` (tracked canonical). It is also reachable via root `.handoff.md` and `AGENT_HANDOFF.md`, which symlink to `ledger/HANDOFF.md`, and via the pre-existing stable root aliases (`handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `next_session`, `next_session.md`) and the matching `.kilo` aliases, all repointed to this file. No new root handoff file, no new alias names, no mirror directories.
-**Supersedes:** `ledger/HANDOFF.md` timestamped 2026-12-19T07:34:45Z (rewritten in place here).
+**Supersedes:** `ledger/HANDOFF.md` timestamped 2026-12-19T07:36:43Z (rewritten in place here).
 
-> **Read this first — loop warning.** This repo carries a documented runaway handoff-refresh loop (ledger E652–E821). This is a one-off refresh at the user's explicit new request (2026-12-19T07:36:43Z), updating the canonical `ledger/HANDOFF.md` in place. The next session must **NOT** manufacture another refresh as a substitute for work, and must **NOT** repeat this handoff without a new user request. Ignore every stale `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file except this canonical `ledger/HANDOFF.md` and the repointed stable aliases. Do the task below (or the user's actual task), report, and stop. No new alias names, no mirror dirs, no ledger entry unless the user asks for bookkeeping.
+> **Read this first — loop warning.** This repo carries a documented runaway handoff-refresh loop (ledger E652–E821). This is a one-off refresh at the user's explicit new request (2026-12-19T07:38:15Z), updating the canonical `ledger/HANDOFF.md` in place. The next session must **NOT** manufacture another refresh as a substitute for work, and must **NOT** repeat this handoff without a new user request. Ignore every stale `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file except this canonical `ledger/HANDOFF.md` and the repointed stable aliases. Do the task below (or the user's actual task), report, and stop. No new alias names, no mirror dirs, no ledger entry unless the user asks for bookkeeping.
 
 ## START HERE — clear initial task for the next session
 
@@ -22,9 +22,9 @@
 4. Only if the user explicitly asks for verification: `SEED=42 python3 run_all_verification.py` (~8 min), `--extended` (~21 min), or `--full` (E042 `n_sim=50` + 96-config grid). If a run is interrupted, recover with `SEED=42 python3 run_all_verification.py --restore-only` (or `git checkout -- experiments/`). Never leave a verification run half-finished and never commit its output.
 5. Only if the user explicitly asks for new research: pre-register first (gates, falsification expectations, sensitivity grid) per `AGENTS.md`; goalposts are never moved post-hoc. Sensitivity grids are reported, not gated.
 
-## State verified first-hand this session (2026-12-19T07:36:43Z, not timeless)
+## State verified first-hand this session (2026-12-19T07:38:15Z, not timeless)
 
-- HEAD `d7e21b4c` with `git status --short --branch` clean apart from this handoff's own edits (`## main...origin/main`, 0 ahead / 0 behind).
+- HEAD `d5fd34d7` with `git status --short --branch` clean apart from this handoff's own edits (`## main...origin/main`, 0 ahead / 0 behind).
 - `.verify_snapshot/` and `.verify_reports/` were absent (no live/interrupted run).
 - Dependency state **still not provisioned**: system `python3` lacks numpy/pandas/scipy (`ModuleNotFoundError: No module named 'numpy'`, Python 3.12.3) and `data/panel.parquet` is absent (gitignored, not tracked). `SEED=42 bash scripts/check.sh` was **not** run this session; its result is not claimed.
 - No substantive task beyond this handoff refresh was given; no new research or verification-suite run was performed here. No research ledger entry was appended, no code, experiments, golden/baseline artifacts, or canonical research data were modified; `ledger/HANDOFF.md` was rewritten only as this handoff's canonical copy and the pre-existing stable aliases remain repointed to it. No commit was made (left for the checkpoint process / explicit direction).
@@ -48,5 +48,5 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-19T07:36:43Z (this file timestamped 2026-12-19T07:36:43Z); supersedes the 2026-12-19T07:34:45Z canonical `ledger/HANDOFF.md`. HEAD had moved to `d7e21b4c` via a checkpoint commit.
+- Written at the user's explicit request received 2026-12-19T07:38:15Z (this file timestamped 2026-12-19T07:38:15Z); supersedes the 2026-12-19T07:36:43Z canonical `ledger/HANDOFF.md`. HEAD had moved from `d7e21b4c` to `d5fd34d7` via a checkpoint commit.
 - Changes made by this session: this canonical `ledger/HANDOFF.md` rewrite only; aliases were already repointed to it and are unchanged. No new root handoff file, no new alias names, no mirror directories, no ledger entry appended, no commit.
