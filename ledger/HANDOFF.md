@@ -1,14 +1,14 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Written (UTC):** 2026-12-19T20:52:59Z
-**Request received (UTC):** 2026-12-19T20:52:59Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Written (UTC):** 2026-12-19T20:56:11Z
+**Request received (UTC):** 2026-12-19T20:56:11Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `f774c4884119be5943e9bd68ca75157fc0e69fbc`, equal to `origin/main` (0 ahead / 0 behind); working tree clean before this handoff. HEAD moves via `chore(kilo): checkpoint agent session` commits; verify it live rather than trusting the hash blindly.
-**Durable artifacts:** this file at repo root `handoff_2026-12-19T20-52-59Z_INITIAL_TASK.md`; identical canonical copy at `ledger/HANDOFF.md`. Existing stable root aliases and `.kilo` aliases are repointed to this file via correct relative paths (`../handoff_2026-12-19T20-52-59Z_INITIAL_TASK.md` from inside `.kilo`). No new alias names, no new mirror directories.
-**Supersedes:** `handoff_2026-12-19T20-49-15Z_INITIAL_TASK.md` and its `ledger/HANDOFF.md` revision (HEAD moved `5457366d` → `f774c488` via checkpoint commit). All earlier handoffs are kept intact but are stale.
+**Branch / HEAD at handoff:** `main` @ `215f1f1807c045f369d126d9b89bbc2da25020f8`, equal to `origin/main` (0 ahead / 0 behind); working tree clean before this handoff. HEAD moves via `chore(kilo): checkpoint agent session` commits; verify it live rather than trusting the hash blindly.
+**Durable artifacts:** this file at repo root `handoff_2026-12-19T20-56-11Z_INITIAL_TASK.md`; identical canonical copy at `ledger/HANDOFF.md`. Existing stable root aliases and `.kilo` aliases are repointed to this file via correct relative paths (`../handoff_2026-12-19T20-56-11Z_INITIAL_TASK.md` from inside `.kilo`). No new alias names, no new mirror directories.
+**Supersedes:** `handoff_2026-12-19T20-52-59Z_INITIAL_TASK.md` and its `ledger/HANDOFF.md` revision (HEAD moved `f774c488` → `215f1f18` via checkpoint commit). All earlier handoffs are kept intact but are stale.
 
-> **Loop warning — read before doing anything:** this repo has a documented runaway handoff-refresh loop (ledger E652–E821 and continuing). The same "leave a handoff" request has been repeated many times, and each reply has created another handoff instead of work. Ignore every `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file except this one and `ledger/HANDOFF.md`. **This handoff request is already satisfied by this file.** If the next session receives no different substantive task, it must report that the handoff exists and stop — it must NOT create another handoff, append a ledger research entry, or invent work. If the user supplies a different task, do that task instead; only then may a new handoff be written at the end, if requested. Note: this file was written only because the same request was repeated at 20:52:59Z; that repetition does not authorize further handoff churn.
+> **Loop warning — read before doing anything:** this repo has a documented runaway handoff-refresh loop (ledger E652–E821 and continuing). The same "leave a handoff" request has been repeated many times, and each reply has created another handoff instead of work. Ignore every `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file except this one and `ledger/HANDOFF.md`. **This handoff request is already satisfied by this file.** If the next session receives no different substantive task, it must report that the handoff exists and stop — it must NOT create another handoff, append a ledger research entry, or invent work. If the user supplies a different task, do that task instead; only then may a new handoff be written at the end, if requested. Note: this file was written only because the same request was repeated at 20:56:11Z; that repetition does not authorize further handoff churn.
 
 ## START HERE — clear initial task for the next session
 
@@ -56,5 +56,5 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-19T20:52:59Z (this file timestamped 2026-12-19T20:52:59Z); HEAD and clean-tree state confirmed live before writing. Supersedes the 2026-12-19T20-49-15Z handoff (HEAD `5457366d` → `f774c488` via checkpoint commit).
+- Written at the user's explicit request received 2026-12-19T20:56:11Z (this file timestamped 2026-12-19T20:56:11Z); HEAD and clean-tree state confirmed live before writing. Supersedes the 2026-12-19T20-52-59Z handoff (HEAD `f774c488` → `215f1f18` via checkpoint commit).
 - Changes made by this session: this root file and the identical copy at `ledger/HANDOFF.md`. No ledger entry appended, no commit made (left for the checkpoint process / explicit direction), no new research or verification run. No new alias names or mirror directories.
