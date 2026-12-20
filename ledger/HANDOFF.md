@@ -1,13 +1,13 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Written (UTC):** 2026-12-20T08-33-27Z
-**Request received (UTC):** 2026-12-20T08:33:27Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Written (UTC):** 2026-12-20T08-34-55Z
+**Request received (UTC):** 2026-12-20T08:34:55Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `89c7949f9bea9b5bf767878450eeb4a19fc98a91`, equal to `origin/main` (0 ahead / 0 behind); working tree clean before this handoff.
-**Durable artifacts:** this file at repo root `handoff_2026-12-20T08-33-27Z_INITIAL_TASK.md`; identical canonical copy at `ledger/HANDOFF.md`. Stable root aliases (`handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `next_session`, `next_session.md`) and `.kilo` aliases resolve to `ledger/HANDOFF.md`. No new alias names or mirror directories created.
+**Branch / HEAD at handoff:** `main` @ `95670d896b34c828f3d7d5d2d27c9a05f6da5e0f`, equal to `origin/main` (0 ahead / 0 behind); working tree clean before this handoff.
+**Durable artifacts:** this file at repo root `handoff_2026-12-20T08-34-55Z_INITIAL_TASK.md`; identical canonical copy at `ledger/HANDOFF.md`. Stable root aliases (`handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `next_session`, `next_session.md`) and `.kilo` aliases resolve to `ledger/HANDOFF.md`. No new alias names or mirror directories created.
 
-**Supersedes:** `handoff_2026-12-20T08-31-58Z_INITIAL_TASK.md` and its `ledger/HANDOFF.md` revision (reported HEAD `bf731185`; actual HEAD now `89c7949f`, tree clean). All earlier handoffs are kept intact but are stale.
+**Supersedes:** `handoff_2026-12-20T08-33-27Z_INITIAL_TASK.md` and its `ledger/HANDOFF.md` revision (HEAD `89c7949f`; actual HEAD now `95670d89`, tree clean). All earlier handoffs are kept intact but are stale.
 
 > **Stop condition — read before doing anything:** if the only task supplied to the next session is this handoff request, the task is complete: confirm a handoff file timestamped after this session's start exists and is current (this one is), re-confirm the clean tree and the three guards below, report that the handoff was written, and **stop**. Do not create another handoff, append a ledger research entry, run the verification suite, or invent work. If the user supplies a different substantive task, do that task instead; write a new handoff only at the end and only if requested.
 
@@ -18,7 +18,7 @@
    - **If the only task is this handoff:** the task is complete. Re-confirm `git status --short --branch` (clean apart from this handoff's intentional uncommitted artifacts) and that the three guards below still pass. Report that the handoff was written and stop.
    - **If a different substantive task was supplied:** proceed with that task after the baseline check below. If it is verification, use only the commands in step 4. If it is new research, pre-register first per `AGENTS.md`; goalposts are never moved post-hoc.
 3. Baseline check before any dependent work:
-   - Confirm `git status --short --branch` and current HEAD (`89c7949f`, equal to `origin/main`). Check `.verify_snapshot/ACTIVE.json` — if present, verify whether its pid is live before starting anything that writes `experiments/` or runs a driver. Do not start a verification run while another live run owns the snapshot.
+   - Confirm `git status --short --branch` and current HEAD (`95670d89`, equal to `origin/main`). Check `.verify_snapshot/ACTIVE.json` — if present, verify whether its pid is live before starting anything that writes `experiments/` or runs a driver. Do not start a verification run while another live run owns the snapshot.
    - Provision dependencies in an isolated venv first: system Python 3.12.3 has **no numpy** (`ModuleNotFoundError`), so `pip install -r requirements.txt` is required before any driver or `check.sh` run.
    - Re-run the three pure-SHA-256 guards and record results verbatim:
      `PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_golden_baseline.py`,
@@ -30,9 +30,9 @@
 
 ## Baseline verified this session
 
-- `git status --short --branch` → `## main...origin/main` clean at HEAD `89c7949f` == `origin/main` before this handoff.
+- `git status --short --branch` → `## main...origin/main` clean at HEAD `95670d89` == `origin/main` before this handoff.
 - `.verify_snapshot/ACTIVE.json` absent (no live or interrupted verification run).
-- `scripts/check_golden_baseline.py`, `scripts/check_goldens_clean.py`, `scripts/check_data_coverage.py` — not re-run this session; re-run under HEAD `89c7949f` before trusting any dependent work (results from the 2026-12-20T08-31-58Z session are stale relative to the current HEAD).
+- `scripts/check_golden_baseline.py`, `scripts/check_goldens_clean.py`, `scripts/check_data_coverage.py` — not re-run this session; re-run under HEAD `95670d89` before trusting any dependent work.
 - Dependencies NOT importable in system Python (`numpy` missing); `data/panel.parquet` absent. Known carry-forwards, not new failures.
 
 ## Invariants — do not violate (full text in `AGENTS.md`)
@@ -46,12 +46,12 @@
 
 ## "Done" criteria for this handoff
 
-1. This timestamped root file and the identical `ledger/HANDOFF.md` copy exist and are readable; both name the current HEAD (`89c7949f`) and the verified baseline above.
+1. This timestamped root file and the identical `ledger/HANDOFF.md` copy exist and are readable; both name the current HEAD (`95670d89`) and the verified baseline above.
 2. `git status --short --branch` was clean before this handoff. This handoff modifies `ledger/HANDOFF.md` and adds a root file; those handoff artifacts are intentionally uncommitted.
 3. No experiments were run, no goldens/baselines were re-pinned, no verification output was committed, and no new alias names or mirror directories were created.
 4. If no substantive task was supplied, the next session reports completion and stops; it does not manufacture another handoff as a substitute for work.
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-20T08:33:27Z (this file timestamped 2026-12-20T08-33-27Z); HEAD `89c7949f` and clean-tree state confirmed live before writing. Supersedes the 2026-12-20T08-31-58Z handoff (reported HEAD `bf731185` → actual HEAD `89c7949f`).
+- Written at the user's explicit request received 2026-12-20T08:34:55Z (this file timestamped 2026-12-20T08-34-55Z); HEAD `95670d89` and clean-tree state confirmed live before writing. Supersedes the 2026-12-20T08-33-27Z handoff (HEAD `89c7949f` → actual HEAD `95670d89`).
 - Changes made by this session: this root file and the identical copy at `ledger/HANDOFF.md`. No ledger research entry appended, no commit made (left for the checkpoint process / explicit direction), no new research or verification run, no new alias names or mirror directories.
