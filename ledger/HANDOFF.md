@@ -1,9 +1,9 @@
 # Agentic Handoff — Initial Task Message
 
-**Created:** 2026-12-22T23-31-58Z
+**Created:** 2026-12-22T23-32-19Z
 **Session:** Handoff session (explicit user request: leave a timestamped clear initial task message for the next agentic work session in a durable handoff)
-**Branch/state:** `main` @ `e30b2a93` ("chore(kilo): checkpoint agent session"), equal to `origin/main`; working tree holds only the prior 23:28:11Z handoff uncommitted, which this refresh replaces (no other modified/untracked). `.verify_snapshot/ACTIVE.json` is absent (no live verification run). The only working-tree changes are this handoff (`ledger/HANDOFF.md`), its identical timestamped root artifact, and repointing of generic aliases to the new root artifact, all intentional and uncommitted.
-**Durable artifacts:** canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-22T23-31-58Z_INITIAL_TASK.md`, which is now the target of the generic root aliases (`HANDOFF`, `CURRENT`, `LATEST`, `NEXT_SESSION_INITIAL_TASK` and their `handoff_*.md` variants). This handoff supersedes `handoff_2026-12-22T23-28-11Z_INITIAL_TASK.md` / `ledger/HANDOFF.md` (23:28:11Z) and all earlier handoffs (retained for history).
+**Branch/state:** `main` @ `e30b2a93` ("chore(kilo): checkpoint agent session"), equal to `origin/main`; working tree holds only the prior 23:31:58Z handoff uncommitted, which this refresh replaces (no other modified/untracked). `.verify_snapshot/ACTIVE.json` is absent (no live verification run). The only working-tree changes are this handoff (`ledger/HANDOFF.md`), its identical timestamped root artifact, and repointing of generic aliases to the new root artifact, all intentional and uncommitted.
+**Durable artifacts:** canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-22T23-32-19Z_INITIAL_TASK.md`, which is now the target of the generic root aliases (`HANDOFF`, `CURRENT`, `LATEST`, `NEXT_SESSION_INITIAL_TASK` and their `handoff_*.md` variants). This handoff supersedes `handoff_2026-12-22T23-31-58Z_INITIAL_TASK.md` / `ledger/HANDOFF.md` (23:31:58Z) and all earlier handoffs (retained for history).
 
 ## Initial task for the next session
 
@@ -39,7 +39,7 @@ SEED=42 python3 run_all_verification.py               # quick full (~8 min)
 SEED=42 python3 run_all_verification.py --restore-only # recover goldens if interrupted
 ```
 
-## Guards re-verified at handoff time (all passing, 2026-12-22T23-31-58Z)
+## Guards re-verified at handoff time (all passing, 2026-12-22T23-32-19Z)
 
 - `python3 scripts/check_golden_baseline.py` — ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
 - `python3 scripts/check_goldens_clean.py` — ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
@@ -60,7 +60,7 @@ Environment note: the system Python 3.12.3 has no pandas/numpy, so `scripts/chec
 
 ## State notes
 
-- HEAD is `e30b2a93` (equals `origin/main`); the tree was clean at handoff time apart from this handoff. This 23:29:05Z handoff is the latest; the 23:28:11Z handoff is superseded.
+- HEAD is `e30b2a93` (equals `origin/main`); the tree was clean at handoff time apart from this handoff. This 23:32:19Z handoff is the latest; the 23:31:58Z handoff is superseded.
 - `research_state/workflow_run_diagnostics.jsonl` is the diagnostics capture from the latest commit; no open or failed workflow item requires action at handoff time. It is not a research artifact.
 - No open verification run, no uncommitted research artifacts, no pending research items or blockers at handoff time.
 - Working tree will show this handoff as modified/untracked (plus repointed generic aliases); that is expected and intentional. Do not "fix" it by restoring `ledger/HANDOFF.md` to HEAD.
@@ -72,6 +72,6 @@ Next agentic session: open `AGENTS.md`, then read this file (or `ledger/HANDOFF.
 ## Handoff provenance
 
 - **Primary (this file):** `ledger/HANDOFF.md` (canonical; ledger aliases resolve here).
-- **Timestamped root artifact:** `handoff_2026-12-22T23-31-58Z_INITIAL_TASK.md` (identical copy; root generic aliases repointed to it).
-- **Supersedes:** `handoff_2026-12-22T23-28-11Z_INITIAL_TASK.md`, `ledger/HANDOFF.md` (23:28:11Z), `handoff_2026-12-22T23-26-45Z_INITIAL_TASK.md`, and all earlier handoffs (retained for history).
-- Written by the handoff session at 2026-12-22T23-31-58Z.
+- **Timestamped root artifact:** `handoff_2026-12-22T23-32-19Z_INITIAL_TASK.md` (identical copy; root generic aliases repointed to it).
+- **Supersedes:** `handoff_2026-12-22T23-31-58Z_INITIAL_TASK.md`, `ledger/HANDOFF.md` (23:31:58Z), and all earlier handoffs (retained for history).
+- Written by the handoff session at 2026-12-22T23-32-19Z.
