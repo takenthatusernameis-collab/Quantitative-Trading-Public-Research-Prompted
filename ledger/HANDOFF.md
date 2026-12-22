@@ -1,9 +1,9 @@
 # Agentic Handoff — Quantitative-Trading-Public-Research-Prompted
 
-**Created:** 2026-12-22T18:20:52Z
+**Created:** 2026-12-22T18:24:09Z
 **Session:** Handoff session (explicit user request: leave a timestamped clear initial task message for the next agentic work session)
-**Branch/state:** `main` @ `6466656b` ("chore(kilo): checkpoint agent session"), equal to `origin/main`; clean working tree before this handoff (0 modified/untracked). `.verify_snapshot/ACTIVE.json` is absent (no live verification run). The only working-tree change is this handoff (`ledger/HANDOFF.md` plus its timestamped root artifact).
-**Durable artifacts:** canonical copy at `ledger/HANDOFF.md` (the target of the generic `HANDOFF`/`CURRENT`/`LATEST`/`NEXT*` aliases); identical timestamped root artifact at `handoff_2026-12-22T18-20-52Z_INITIAL_TASK.md`. This handoff supersedes `handoff_2026-12-22T18-20-20Z_INITIAL_TASK.md` / `ledger/HANDOFF.md` (18:20:20Z) and all earlier handoffs (retained for history).
+**Branch/state:** `main` @ `b3415d8c` ("chore(kilo): checkpoint agent session"), equal to `origin/main`; clean working tree before this handoff (0 modified/untracked). `.verify_snapshot/ACTIVE.json` is absent (no live verification run). The only working-tree change is this handoff (`ledger/HANDOFF.md` plus its timestamped root artifact).
+**Durable artifacts:** canonical copy at `ledger/HANDOFF.md` (the target of the generic `HANDOFF`/`CURRENT`/`LATEST`/`NEXT*` aliases); identical timestamped root artifact at `handoff_2026-12-22T18-24-09Z_INITIAL_TASK.md`. This handoff supersedes `handoff_2026-12-22T18-20-52Z_INITIAL_TASK.md` / `ledger/HANDOFF.md` (18:20:52Z) and all earlier handoffs (retained for history).
 
 ## Initial task for the next session
 
@@ -39,7 +39,7 @@ SEED=42 python3 run_all_verification.py               # quick full (~8 min)
 SEED=42 python3 run_all_verification.py --restore-only # recover goldens if interrupted
 ```
 
-## Guards re-verified at handoff time (all passing, 2026-12-22T18:20Z)
+## Guards re-verified at handoff time (all passing, 2026-12-22T18:24Z)
 
 - `python3 scripts/check_golden_baseline.py` — ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
 - `python3 scripts/check_goldens_clean.py` — ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
@@ -59,7 +59,7 @@ Environment note: the system Python 3.12.3 has no pandas/numpy, so `scripts/chec
 
 ## State notes
 
-- HEAD is `6466656b`; the tree was clean at handoff time (only this handoff added).
+- HEAD is `b3415d8c`; the tree was clean at handoff time (only this handoff added).
 - Generic canonical aliases (`HANDOFF*`, `CURRENT*`, `LATEST*`, `NEXT*`, `initial_task`, etc.) resolve to `ledger/HANDOFF.md`, so no repointing was needed; the working-tree diff is limited to this file plus the new timestamped root artifact.
 - `research_state/workflow_run_diagnostics.jsonl` (~1.26 MB) is the diagnostics capture from the latest commit; it is not a research artifact and needs no action.
 - No open verification run, no uncommitted research artifacts, no pending research items or blockers at handoff time.
@@ -71,6 +71,6 @@ Next agentic session: open `AGENTS.md`, then read this file (or `ledger/HANDOFF.
 ## Handoff provenance
 
 - **Primary (this file):** `ledger/HANDOFF.md` (canonical; generic aliases resolve here).
-- **Timestamped root artifact:** `handoff_2026-12-22T18-20-52Z_INITIAL_TASK.md` (identical copy).
-- **Supersedes:** `handoff_2026-12-22T18-20-20Z_INITIAL_TASK.md`, `ledger/HANDOFF.md` (18:20:20Z) and all earlier handoffs (retained for history).
-- Written by the handoff session at 2026-12-22T18:20:52Z.
+- **Timestamped root artifact:** `handoff_2026-12-22T18-24-09Z_INITIAL_TASK.md` (identical copy).
+- **Supersedes:** `handoff_2026-12-22T18-20-52Z_INITIAL_TASK.md`, `ledger/HANDOFF.md` (18:20:52Z) and all earlier handoffs (retained for history).
+- Written by the handoff session at 2026-12-22T18:24:09Z.
