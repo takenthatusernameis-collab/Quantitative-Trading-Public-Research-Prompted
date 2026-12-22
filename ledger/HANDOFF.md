@@ -1,14 +1,24 @@
 # Agentic Handoff — Quantitative-Trading-Public-Research-Prompted
 
-**Created:** 2026-12-22T04:19:21Z
+**Created:** 2026-12-22T04:20:30Z
 **Session:** Handoff session (user-requested initial task)
-**Branch/state:** clean working tree (0 modified/untracked); HEAD `main` @ `640ba3da` ("chore(kilo): checkpoint agent session"); equal to `origin/main`; `.verify_snapshot/ACTIVE.json` absent (no live verification run).
-**Durable artifacts:** canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-22T04-19-21Z_INITIAL_TASK.md`. This handoff supersedes `handoff_2026-12-22T04-17-57Z_INITIAL_TASK.md` (the immediately preceding handoff of the same task).
+**Branch/state:** clean working tree (0 modified/untracked) at session start; HEAD `main` @ `a5a599ec` ("chore(kilo): checkpoint agent session"), equal to `origin/main`; `.verify_snapshot/ACTIVE.json` absent (no live verification run). The only new content this session is this handoff (`ledger/HANDOFF.md` plus its timestamped root artifact).
+**Durable artifacts:** canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-22T04-20-30Z_INITIAL_TASK.md`. This handoff supersedes `handoff_2026-12-22T04-19-21Z_INITIAL_TASK.md` (the immediately preceding handoff of the same task).
+
+## Initial task for the next session
+
+Read `AGENTS.md` in full, then read this handoff (or `ledger/HANDOFF.md`, identical).
+
+If the only task supplied is this handoff: re-confirm the clean tree and the three guards below, report that the handoff was written, and stop. Do **not** start new research, modify `experiments/*.json`, re-pin goldens/data baselines, or run full verification unless explicitly requested by the user.
+
+If a substantive request is supplied, act on it following the conventions below, then update this handoff (`ledger/HANDOFF.md`) with any new open items before ending the session.
 
 ## Project
+
 Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043); surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
 
 ## Key conventions (read AGENTS.md fully before acting)
+
 - Always use `SEED=42` for reproducibility.
 - `experiments/*.json` are committed golden artifacts; verification drivers back them up and restore them — never commit verification output.
 - Cache coverage is enforced: `scripts/check_data_coverage.py` requires every `data.download()` call site's cache file to exist, be git-tracked, and match `ledger/data_baseline.json`. Offline mode `QUANT_RESEARCH_OFFLINE=1`.
@@ -16,6 +26,7 @@ Independent reproducible quantitative-strategy research on 2014–2026 US equiti
 - Dependencies: `pip install -r requirements.txt` (numpy, pandas, scipy, pyarrow, statsmodels, yfinance); cvxpy/cvxopt optional; system Python 3.12.3 has no numpy — provision an isolated venv first.
 
 ## Verification commands
+
 ```
 SEED=42 bash scripts/check.sh          # fast convention check (~seconds, offline)
 SEED=42 python3 run_all_verification.py --skip-slow   # convention only
@@ -23,18 +34,24 @@ SEED=42 python3 run_all_verification.py               # quick full (~8 min)
 SEED=42 python3 run_all_verification.py --restore-only # recover goldens if interrupted
 ```
 
-## Guards verified at handoff time (all passing)
+## Guards re-verified at handoff time (all passing)
+
 - `python3 scripts/check_golden_baseline.py` — ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
 - `python3 scripts/check_goldens_clean.py` — ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
 - `python3 scripts/check_data_coverage.py` — ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED
 
 ## Known gotchas
+
 - Do not create `.github/workflows/verification-gate.yml` — CI gate cannot be created by automated agents; template at `.github/workflow-templates/verification-gate.yml` requires maintainer via GitHub UI.
 - `scripts/check_goldens_clean.py` fails if a tracked artifact under `experiments/` differs from HEAD; restore with `run_all_verification.py --restore-only` or `git checkout -- experiments/`.
 - Do not re-pin goldens or data baselines to silence a verification failure; a deliberate published-number change must be recorded in the ledger first (see E050 precedent).
+- Handoff files at the repo root and `ledger/HANDOFF.md` are durable session notes, not deliverables; do not commit them unless the user asks. The controller's checkpoint commits may include them.
 
-## Pending next steps / open items
-- Initial task only: this handoff request itself is the task for the next session. Re-confirm clean tree + the three guards above, report handoff written, stop. No new research or verification unless explicitly requested by the user.
+## State notes
+
+- HEAD advanced from `640ba3da` (previous handoff) to `a5a599ec` (checkpoint commit) between handoffs; working tree was clean at session start and equal to `origin/main` before this handoff was written.
+- No open verification run, no uncommitted research artifacts, no pending research items or blockers at handoff time.
 
 ## Handoff instruction
-Next agentic session: open `AGENTS.md`, then read `handoff_2026-12-22T04-19-21Z_INITIAL_TASK.md` (or `ledger/HANDOFF.md`, identical). If the only task supplied is this handoff, report completion and stop; otherwise act on the user's substantive request. Update `ledger/HANDOFF.md` with any new open items before ending the session.
+
+Next agentic session: open `AGENTS.md`, then read this file (or `ledger/HANDOFF.md`, identical). If the only task supplied is this handoff, report completion and stop; otherwise act on the user's substantive request. Update `ledger/HANDOFF.md` with any new open items before ending the session.
