@@ -1,9 +1,9 @@
 # Agentic Handoff — Quantitative-Trading-Public-Research-Prompted
 
-**Created:** 2026-12-22T04:13:11Z
+**Created:** 2026-12-22T04:14:16Z
 **Session:** Handoff session (user-requested initial task)
 **Branch/state:** clean working tree; HEAD `main` @ `67266d0a8e8a517e4681a582a088cf707cbcba57`, equal to `origin/main` (`## main...origin/main`, 0 ahead / 0 behind); `.verify_snapshot/ACTIVE.json` absent (no live verification run).
-**Durable artifacts:** canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-22T04-13-11Z_INITIAL_TASK.md` (this session's initial task, superseding `handoff_2026-12-22T04-12-07Z_INITIAL_TASK.md`).
+**Durable artifacts:** canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-22T04-14-16Z_INITIAL_TASK.md` (this session's initial task, superseding `handoff_2026-12-22T04-13-11Z_INITIAL_TASK.md`).
 
 ## Project
 Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043); surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
@@ -31,4 +31,4 @@ SEED=42 python3 run_all_verification.py --restore-only # recover goldens if inte
 - Initial task only: this handoff request itself is the task for the next session. Re-confirm clean tree + three guards (`check_golden_baseline.py`, `check_goldens_clean.py`, `check_data_coverage.py`), report handoff written, stop. No new research or verification unless explicitly requested by the user.
 
 ## Handoff instruction
-Next agentic session: open `AGENTS.md`, then read `handoff_2026-12-22T04-13-11Z_INITIAL_TASK.md` (or `ledger/HANDOFF.md`, identical). If the only task supplied is this handoff, report completion and stop; otherwise act on the user's substantive request. Update `ledger/HANDOFF.md` with any new open items before ending the session.
+Next agentic session: open `AGENTS.md`, then read `handoff_2026-12-22T04-14-16Z_INITIAL_TASK.md` (or `ledger/HANDOFF.md`, identical). If the only task supplied is this handoff, report completion and stop; otherwise act on the user's substantive request. Update `ledger/HANDOFF.md` with any new open items before ending the session.
