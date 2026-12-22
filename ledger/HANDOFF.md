@@ -1,9 +1,9 @@
 # Agentic Handoff — Quantitative-Trading-Public-Research-Prompted
 
-**Created:** 2026-12-22T18:15:16Z
+**Created:** 2026-12-22T18:17:04Z
 **Session:** Handoff session (explicit user request: leave a timestamped clear initial task message for the next agentic work session)
 **Branch/state:** `main` @ `2a09d647` ("chore: capture completed workflow run diagnostics"), equal to `origin/main`; clean working tree (0 modified/untracked). `.verify_snapshot/ACTIVE.json` is absent (no live verification run). The only working-tree change is this handoff (`ledger/HANDOFF.md` plus its timestamped root artifact).
-**Durable artifacts:** canonical copy at `ledger/HANDOFF.md` (the target of the generic `HANDOFF`/`CURRENT`/`LATEST`/`NEXT*` aliases); identical timestamped root artifact at `handoff_2026-12-22T18-15-16Z_INITIAL_TASK.md`. This handoff supersedes `handoff_2026-12-22T11-53-55Z_INITIAL_TASK.md` (the immediately preceding handoff).
+**Durable artifacts:** canonical copy at `ledger/HANDOFF.md` (the target of the generic `HANDOFF`/`CURRENT`/`LATEST`/`NEXT*` aliases); identical timestamped root artifact at `handoff_2026-12-22T18-17-04Z_INITIAL_TASK.md`. This handoff supersedes `ledger/HANDOFF.md` written at 2026-12-22T18:16:04Z and `handoff_2026-12-22T18-15-16Z_INITIAL_TASK.md` / `handoff_2026-12-22T11-53-55Z_INITIAL_TASK.md` (all earlier handoffs retained for history).
 
 ## Initial task for the next session
 
@@ -71,6 +71,6 @@ Next agentic session: open `AGENTS.md`, then read this file (or `ledger/HANDOFF.
 ## Handoff provenance
 
 - **Primary (this file):** `ledger/HANDOFF.md` (canonical; generic aliases resolve here).
-- **Timestamped root artifact:** `handoff_2026-12-22T18-15-16Z_INITIAL_TASK.md` (identical copy).
-- **Supersedes:** `handoff_2026-12-22T11-53-55Z_INITIAL_TASK.md` and all earlier handoffs (retained for history).
-- Written by the handoff session at 2026-12-22T18:15:16Z.
+- **Timestamped root artifact:** `handoff_2026-12-22T18-17-04Z_INITIAL_TASK.md` (identical copy).
+- **Supersedes:** `handoff_2026-12-22T18-15-16Z_INITIAL_TASK.md`, `handoff_2026-12-22T11-53-55Z_INITIAL_TASK.md` and all earlier handoffs (retained for history).
+- Written by the handoff session at 2026-12-22T18:17:04Z.
