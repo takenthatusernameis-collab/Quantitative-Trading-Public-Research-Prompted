@@ -1,9 +1,9 @@
 # Agentic Handoff — Quantitative-Trading-Public-Research-Prompted
 
-**Created:** 2026-12-22T04:16:26Z
+**Created:** 2026-12-22T04:17:10Z
 **Session:** Handoff session (user-requested initial task)
-**Branch/state:** clean working tree (0 modified/untracked); HEAD `main` @ `e0ebd20bcfeddfa44d0879f15991f961d89a6ffc`, equal to `origin/main` (`## main...origin/main`, 0 ahead / 0 behind); `.verify_snapshot/ACTIVE.json` absent (no live verification run).
-**Durable artifacts:** canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-22T04-16-26Z_INITIAL_TASK.md`. This handoff supersedes `handoff_2026-12-22T04-15-04Z_INITIAL_TASK.md` (the immediately preceding handoff of the same task).
+**Branch/state:** clean working tree (0 modified/untracked); HEAD `main` @ `10c1464bbc63e4cdcacd5d2e059688baeca4a249`, equal to `origin/main` (`## main...origin/main`, 0 ahead / 0 behind); `.verify_snapshot/ACTIVE.json` absent (no live verification run).
+**Durable artifacts:** canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-22T04-17-10Z_INITIAL_TASK.md`. This handoff supersedes `handoff_2026-12-22T04-16-26Z_INITIAL_TASK.md` (the immediately preceding handoff of the same task).
 
 ## Project
 Independent reproducible quantitative-strategy research on 2014–2026 US equities, futures, and macro data. Research phase complete (E001–E043); surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
@@ -37,4 +37,4 @@ SEED=42 python3 run_all_verification.py --restore-only # recover goldens if inte
 - Initial task only: this handoff request itself is the task for the next session. Re-confirm clean tree + the three guards above, report handoff written, stop. No new research or verification unless explicitly requested by the user.
 
 ## Handoff instruction
-Next agentic session: open `AGENTS.md`, then read `handoff_2026-12-22T04-16-26Z_INITIAL_TASK.md` (or `ledger/HANDOFF.md`, identical). If the only task supplied is this handoff, report completion and stop; otherwise act on the user's substantive request. Update `ledger/HANDOFF.md` with any new open items before ending the session.
+Next agentic session: open `AGENTS.md`, then read `handoff_2026-12-22T04-17-10Z_INITIAL_TASK.md` (or `ledger/HANDOFF.md`, identical). If the only task supplied is this handoff, report completion and stop; otherwise act on the user's substantive request. Update `ledger/HANDOFF.md` with any new open items before ending the session.
