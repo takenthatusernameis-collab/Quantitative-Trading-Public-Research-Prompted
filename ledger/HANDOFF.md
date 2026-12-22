@@ -1,7 +1,7 @@
 # Durable Handoff — Initial Task
 
 ## Timestamp
-Created: 2026-12-22T11:42:18Z
+Created: 2026-12-22T11:42:44Z
 
 ## Current Context
 - Working directory: `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
@@ -20,9 +20,10 @@ No explicit task was provided in this message. The next agentic session should:
 
 ## Verification Quick Reference
 ```
-SEED=42 bash scripts/check.sh          # convention-robustness check (~seconds)
+SEED=42 bash scripts/check.sh                        # convention-robustness check (~seconds)
 SEED=42 python3 run_all_verification.py --skip-slow  # quick verification without slow steps
 SEED=42 python3 run_all_verification.py --verify-extended  # extended (~8-21 min)
+SEED=42 python3 run_all_verification.py --verify-full        # full (~15 min)
 ```
 
 ## Blockers / Open Questions
