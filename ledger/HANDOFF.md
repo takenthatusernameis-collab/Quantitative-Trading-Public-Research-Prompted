@@ -1,9 +1,9 @@
 # Agentic Handoff — Quantitative-Trading-Public-Research-Prompted
 
-**Created:** 2026-12-22T04:20:30Z
+**Created:** 2026-12-22T11:35:41Z
 **Session:** Handoff session (user-requested initial task)
-**Branch/state:** clean working tree (0 modified/untracked) at session start; HEAD `main` @ `a5a599ec` ("chore(kilo): checkpoint agent session"), equal to `origin/main`; `.verify_snapshot/ACTIVE.json` absent (no live verification run). The only new content this session is this handoff (`ledger/HANDOFF.md` plus its timestamped root artifact).
-**Durable artifacts:** canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-22T04-20-30Z_INITIAL_TASK.md`. This handoff supersedes `handoff_2026-12-22T04-19-21Z_INITIAL_TASK.md` (the immediately preceding handoff of the same task).
+**Branch/state:** `main` @ `f874116a` ("chore: capture completed workflow run diagnostics"), equal to `origin/main`; clean working tree (0 modified/untracked) at session start; the only changes at handoff are this handoff (`ledger/HANDOFF.md` plus its timestamped root artifact), with no research or generated artifacts modified. `.verify_snapshot/ACTIVE.json` is absent (no live verification run). Generated `__pycache__` changes from guard/check runs were restored.
+**Durable artifacts:** canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-22T11-35-41Z_INITIAL_TASK.md`. This handoff supersedes `handoff_2026-12-22T04-20-30Z_INITIAL_TASK.md` (the immediately preceding handoff of the same task).
 
 ## Initial task for the next session
 
@@ -27,6 +27,8 @@ Independent reproducible quantitative-strategy research on 2014–2026 US equiti
 
 ## Verification commands
 
+Provision an isolated venv once with `python3 -m venv .venv && pip install -r requirements.txt` (system Python lacks pandas/numpy), then run the commands with that interpreter's `python3` first on `PATH`.
+
 ```
 SEED=42 bash scripts/check.sh          # fast convention check (~seconds, offline)
 SEED=42 python3 run_all_verification.py --skip-slow   # convention only
@@ -40,16 +42,20 @@ SEED=42 python3 run_all_verification.py --restore-only # recover goldens if inte
 - `python3 scripts/check_goldens_clean.py` — ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
 - `python3 scripts/check_data_coverage.py` — ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED
 
+Environment note: the system Python 3.12.3 has no pandas/numpy, so `scripts/check.sh` (which runs `tests.test_data_coverage`) exits 1 under it even though the repo is healthy. Provision an isolated venv from `requirements.txt` and run the script with that interpreter's `python3` first on `PATH`; with pinned deps it exited 0 with "All checks passed" on 2026-12-22. The three guard scripts themselves pass under the system Python.
+
 ## Known gotchas
 
 - Do not create `.github/workflows/verification-gate.yml` — CI gate cannot be created by automated agents; template at `.github/workflow-templates/verification-gate.yml` requires maintainer via GitHub UI.
+- `scripts/check.sh` and its unit tests require pandas/numpy/scipy/pyarrow; system Python lacks them. Use a venv from `requirements.txt` (pinned versions) before running it.
 - `scripts/check_goldens_clean.py` fails if a tracked artifact under `experiments/` differs from HEAD; restore with `run_all_verification.py --restore-only` or `git checkout -- experiments/`.
 - Do not re-pin goldens or data baselines to silence a verification failure; a deliberate published-number change must be recorded in the ledger first (see E050 precedent).
 - Handoff files at the repo root and `ledger/HANDOFF.md` are durable session notes, not deliverables; do not commit them unless the user asks. The controller's checkpoint commits may include them.
 
 ## State notes
 
-- HEAD advanced from `640ba3da` (previous handoff) to `a5a599ec` (checkpoint commit) between handoffs; working tree was clean at session start and equal to `origin/main` before this handoff was written.
+- HEAD advanced from `a5a599ec` (previous handoff) to `f874116a` ("chore: capture completed workflow run diagnostics"); HEAD equals `origin/main`. The working tree was clean at session start and contains only this handoff at handoff (no research or generated artifacts).
+- `research_state/workflow_run_diagnostics.jsonl` (~1.26 MB) is the diagnostics capture from the latest commit; it is not a research artifact and needs no action.
 - No open verification run, no uncommitted research artifacts, no pending research items or blockers at handoff time.
 
 ## Handoff instruction
