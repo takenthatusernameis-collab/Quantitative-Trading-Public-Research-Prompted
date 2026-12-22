@@ -1,9 +1,9 @@
 # Agentic Handoff — Quantitative-Trading-Public-Research-Prompted
 
-**Created:** 2026-12-22T18:30:10Z
+**Created:** 2026-12-22T18:30:45Z
 **Session:** Handoff session (explicit user request: leave a timestamped clear initial task message for the next agentic work session)
 **Branch/state:** `main` @ `7f6c4e02` ("chore(kilo): checkpoint agent session"), equal to `origin/main`; clean working tree before this handoff (0 modified/untracked). `.verify_snapshot/ACTIVE.json` is absent (no live verification run). The only working-tree change is this handoff (`ledger/HANDOFF.md` plus its timestamped root artifact).
-**Durable artifacts:** canonical copy at `ledger/HANDOFF.md` (the target of the generic `HANDOFF`/`CURRENT`/`LATEST`/`NEXT*` aliases); identical timestamped root artifact at `handoff_2026-12-22T18-30-10Z_INITIAL_TASK.md`. This handoff supersedes `handoff_2026-12-22T18-25-55Z_INITIAL_TASK.md` / `ledger/HANDOFF.md` (18:25:55Z) and all earlier handoffs (retained for history).
+**Durable artifacts:** canonical copy at `ledger/HANDOFF.md` (the target of the generic `HANDOFF`/`CURRENT`/`LATEST`/`NEXT*` aliases); identical timestamped root artifact at `handoff_2026-12-22T18-30-45Z_INITIAL_TASK.md`. This handoff supersedes `handoff_2026-12-22T18-30-10Z_INITIAL_TASK.md` / `ledger/HANDOFF.md` (18:30:10Z) and all earlier handoffs (retained for history).
 
 ## Initial task for the next session
 
@@ -71,6 +71,6 @@ Next agentic session: open `AGENTS.md`, then read this file (or `ledger/HANDOFF.
 ## Handoff provenance
 
 - **Primary (this file):** `ledger/HANDOFF.md` (canonical; generic aliases resolve here).
-- **Timestamped root artifact:** `handoff_2026-12-22T18-30-10Z_INITIAL_TASK.md` (identical copy).
-- **Supersedes:** `handoff_2026-12-22T18-25-55Z_INITIAL_TASK.md`, `ledger/HANDOFF.md` (18:25:55Z) and all earlier handoffs (retained for history).
-- Written by the handoff session at 2026-12-22T18:30:10Z.
+- **Timestamped root artifact:** `handoff_2026-12-22T18-30-45Z_INITIAL_TASK.md` (identical copy).
+- **Supersedes:** `handoff_2026-12-22T18-30-10Z_INITIAL_TASK.md`, `ledger/HANDOFF.md` (18:30:10Z) and all earlier handoffs (retained for history).
+- Written by the handoff session at 2026-12-22T18:30:45Z.
