@@ -1,10 +1,10 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-23T22:24:33Z
-**Request received (UTC):** 2026-12-23T22:24:33Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-23T22-25-19Z
+**Request received (UTC):** 2026-12-23T22-25-19Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `e5fe1f0fe9e474e0cc0a46668988ff105e1362ec`, equal to `origin/main` (`## main...origin/main`, 0 ahead / 0 behind); working tree clean before this handoff. After this handoff, expect `ledger/HANDOFF.md` modified and the new root artifact untracked — both intentional. `.verify_snapshot/ACTIVE.json` and `.verify_reports/` are absent (no live or interrupted verification run). `data/panel.parquet` is absent/untracked. HEAD moves via `chore(kilo): checkpoint agent session` commits — do not trust a hash blindly.
+**Branch / HEAD at handoff:** `main` @ `29a52d32ad3bde074ea471d363fff8ae7dd6274c`, equal to `origin/main` (`## main...origin/main`, 0 ahead / 0 behind); working tree clean before this handoff. After this handoff, expect `ledger/HANDOFF.md` modified and the new root artifact untracked — both intentional. `.verify_snapshot/ACTIVE.json` and `.verify_reports/` are absent (no live or interrupted verification run). `data/panel.parquet` is absent/untracked. HEAD moves via `chore(kilo): checkpoint agent session` commits — do not trust a hash blindly.
 
 **Durable artifacts:** this canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-23T22-24-33Z_INITIAL_TASK.md`.
 
@@ -19,8 +19,8 @@
    - **If the only task is this handoff:** the task is complete. Re-confirm `git status --short --branch` (clean apart from this handoff's intentional uncommitted artifacts) and that the three guards below still pass. Report that the handoff was written and stop.
    - **If a different substantive task was supplied:** proceed with that task after the baseline check below. If it is verification, use only the commands in step 4. If it is new research, pre-register first per `AGENTS.md`; goalposts are never moved post-hoc.
 3. Baseline check before any dependent work:
-   - Confirm `git status --short --branch` and current HEAD (`e5fe1f0fe9e474e0cc0a46668988ff105e1362ec`, equal to `origin/main`). Check `.verify_snapshot/ACTIVE.json` — if present, verify whether its pid is live before starting anything that writes `experiments/` or runs a driver. Do not start a verification run while another live run owns the snapshot.
-   - **Re-run the three pure-SHA-256 guards and record results verbatim** (re-confirm under current HEAD `e5fe1f0fe9e474e0cc0a46668988ff105e1362ec`):
+   - Confirm `git status --short --branch` and current HEAD (`29a52d32ad3bde074ea471d363fff8ae7dd6274c`, equal to `origin/main`). Check `.verify_snapshot/ACTIVE.json` — if present, verify whether its pid is live before starting anything that writes `experiments/` or runs a driver. Do not start a verification run while another live run owns the snapshot.
+   - **Re-run the three pure-SHA-256 guards and record results verbatim** (re-confirm under current HEAD `29a52d32ad3bde074ea471d363fff8ae7dd6274c`):
      `PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_golden_baseline.py`
      `PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_goldens_clean.py`
      `PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_data_coverage.py`
@@ -44,5 +44,5 @@ Next agentic session: open `AGENTS.md`, then read this file (or `ledger/HANDOFF.
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-23T22:24:33Z; this file timestamped 2026-12-23T22:24:33Z; HEAD `e5fe1f0fe9e474e0cc0a46668988ff105e1362ec` and clean-tree state confirmed live before writing. Supersedes the 2026-12-23T17:47:55Z handoff.
+- Written at the user's explicit request received 2026-12-23T22-25-19Z; this file timestamped 2026-12-23T22-25-19Z; HEAD `29a52d32ad3bde074ea471d363fff8ae7dd6274c` and clean-tree state confirmed live before writing. Supersedes the 2026-12-23T17:47:55Z handoff.
 - Changes made by this session: canonical `ledger/HANDOFF.md`, identical root artifact `handoff_2026-12-23T17-47-55Z_INITIAL_TASK.md`, and repointing of generic aliases to the new root artifact via `scripts/repoint_handoff.py`. No ledger research entry appended, no commit made (left for the checkpoint process / explicit direction), no new research or verification run, no new alias names or mirror directories.
