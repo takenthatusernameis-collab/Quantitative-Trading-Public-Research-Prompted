@@ -1,7 +1,7 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-23T10:48:14Z
-**Request received (UTC):** 2026-12-23T10:48:14Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-23T10-48-47Z
+**Request received (UTC):** 2026-12-23T10-48-47Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 **Branch / HEAD at handoff:** `main` @ `5074c1bfbd247cbc1789b52d04159a28e7d9485b` (`chore(kilo): checkpoint agent session`, 2026-12-23T10:47:11Z), equal to `origin/main`; working tree clean before this handoff apart from this handoff's intentional uncommitted edits.
@@ -10,7 +10,7 @@
 
 **Supersedes:** `handoff_2026-12-23T10-46-47Z_INITIAL_TASK.md` / its `ledger/HANDOFF.md` revision.
 
-> **Stop condition — read before doing anything:** if the only task supplied to the next session is this handoff request, the task is complete: confirm this handoff (timestamped 2026-12-23T10:48:14Z) exists and is current, re-confirm the clean tree and the three guards below, report that the handoff was written, and **stop**. Do not create another handoff, append a ledger research entry, run the verification suite, or invent work. If a different substantive task was supplied, do that task instead; write a new handoff only at the end and only if requested.
+> **Stop condition — read before doing anything:** if the only task supplied to the next session is this handoff request, the task is complete: confirm this handoff (timestamped 2026-12-23T10-48-47Z) exists and is current, re-confirm the clean tree and the three guards below, report that the handoff was written, and **stop**. Do not create another handoff, append a ledger research entry, run the verification suite, or invent work. If a different substantive task was supplied, do that task instead; write a new handoff only at the end and only if requested.
 
 ## START HERE — clear initial task for the next session
 
@@ -61,5 +61,5 @@
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-23T10:48:14Z; HEAD `5074c1bf` and clean-tree state confirmed live before writing. Supersedes the 2026-12-23T10:46:47Z handoff (captured in `10409752`).
+- Written at the user's explicit request received 2026-12-23T10-48-47Z; HEAD `5074c1bf` and clean-tree state confirmed live before writing. Supersedes the 2026-12-23T10:46:47Z handoff (captured in `10409752`).
 - Changes made by this session: this canonical copy at `ledger/HANDOFF.md` and the identical root file `handoff_2026-12-23T10-48-14Z_INITIAL_TASK.md`. No ledger research entry appended, no commit made (left for the checkpoint process or explicit direction), no new research or verification run, no new alias names or mirror directories.
