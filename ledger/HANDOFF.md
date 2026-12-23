@@ -1,10 +1,10 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-23T17:53:55Z
-**Request received (UTC):** 2026-12-23T17:53:55Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-23T17:57:30Z
+**Request received (UTC):** 2026-12-23T17:57:30Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `2b6cca15264452f429f336ecbeeb2620fefefff0` (equal to `origin/main`; working tree clean before this handoff's intentional edits).
+**Branch / HEAD at handoff:** `main` @ `81ebd5102e45d12e20eb8aefc0507fbddb0716ab` (equal to `origin/main`; working tree clean before this handoff's intentional edits).
 
 ## START HERE — clear initial task for the next session
 
@@ -13,7 +13,7 @@
    - **If the only task is this handoff:** the task is complete. Re-confirm `git status --short --branch` (clean apart from this handoff's intentional uncommitted artifacts). Report that the handoff was written and stop. Do not create another handoff, append a ledger research entry, run the verification suite, or invent work.
    - **If a different substantive task was supplied:** proceed with that task after the baseline check below.
 3. Baseline check before any dependent work:
-   - Confirm `git status --short --branch` and current HEAD (`2b6cca15`).
+   - Confirm `git status --short --branch` and current HEAD (`81ebd510`).
    - Re-run the three pure-SHA-256 guards:
      `PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_golden_baseline.py`
      `PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_goldens_clean.py`
@@ -34,11 +34,13 @@
 
 ## "Done" criteria for this handoff
 
-1. This handoff file `handoff_2026-12-23T17-53-55Z_INITIAL_TASK.md` exists and is readable; it names the current HEAD (`2b6cca15`).
+1. This handoff file `handoff_2026-12-23T17-57-30Z_INITIAL_TASK.md` exists and is readable; it names the current HEAD (`81ebd510`).
 2. No experiments were run, no goldens/baselines were re-pinned, no verification output was committed.
 3. If no substantive task was supplied, the next session reports completion and stops; it does not manufacture another handoff as a substitute for work.
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-23T17:53:55Z. HEAD `2b6cca15` and clean-tree state confirmed live before writing. Supersedes the 2026-12-23T17-52-54Z handoff.
-- Changes made by this session: one root file `handoff_2026-12-23T17-53-55Z_INITIAL_TASK.md` (and identical canonical copy at `ledger/HANDOFF.md` if requested). No ledger research entry appended, no commit made, no new research or verification run.
+- Written at the user's explicit request received 2026-12-23T17:57:30Z. HEAD `81ebd510` and clean-tree state confirmed live before writing. Supersedes the 2026-12-23T17:53:55Z handoff.
+- Changes made by this session: one root file `handoff_2026-12-23T17-57-30Z_INITIAL_TASK.md` (and identical canonical copy at `ledger/HANDOFF.md`). No ledger research entry appended, no commit made, no new research or verification run.
+
+(End of file)
