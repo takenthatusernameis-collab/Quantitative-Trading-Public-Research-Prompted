@@ -6,7 +6,7 @@
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 **Branch / HEAD at handoff:** `main` @ `3209a897f2ee24a2fda9ff3d4ff9dce42f261b0f`, equal to `origin/main` (`## main...origin/main`, 0 ahead / 0 behind); working tree clean before this handoff apart from this handoff's intentional uncommitted edits (modified `ledger/HANDOFF.md` + new root timestamped artifact). `.verify_snapshot/ACTIVE.json` and `.verify_reports/` are absent (no live or interrupted verification run). HEAD moves via `chore(kilo): checkpoint agent session` commits — do not trust a hash blindly.
 
-**Durable artifacts:** this canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-23T10-50-18Z_INITIAL_TASK.md`. The pre-existing stable root aliases (`handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `next_session`, `next_session.md`, `.handoff.md`, `AGENT_HANDOFF.md`) and the pre-existing `.kilo` canonical aliases (`CURRENT`, `CURRENT.md`, `HANDOFF`, `HANDOFF.md`, `HANDOFF_CURRENT`, `HANDOFF_CURRENT.md`, `HANDOFF_INITIAL_TASK`, `HANDOFF_INITIAL_TASK.md`, `HANDOFF_INITIAL_TASK_LATEST.md`, `HANDOFF_LATEST`, `HANDOFF_LATEST.md`, `HANDOFF_NEXT`, `HANDOFF_NEXT.md`, plus the other pre-existing `HANDOFF_*` symlinks) remain pointed at `ledger/HANDOFF.md`. No new alias names, no mirror directories, no `repoint_handoff.py`.
+**Durable artifacts:** this canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-23T10-51-51Z_INITIAL_TASK.md`. The pre-existing stable root aliases (`handoff_CURRENT`, `handoff_CURRENT.md`, `handoff_HANDOFF`, `handoff_HANDOFF.md`, `handoff_INITIAL_TASK`, `handoff_INITIAL_TASK.md`, `handoff_LATEST`, `handoff_LATEST.md`, `handoff_NEXT`, `handoff_NEXT.md`, `initial_task`, `initial_task.md`, `latest`, `latest.md`, `next`, `next.md`, `next_session`, `next_session.md`, `.handoff.md`, `AGENT_HANDOFF.md`) and the pre-existing `.kilo` canonical aliases (`CURRENT`, `CURRENT.md`, `HANDOFF`, `HANDOFF.md`, `HANDOFF_CURRENT`, `HANDOFF_CURRENT.md`, `HANDOFF_INITIAL_TASK`, `HANDOFF_INITIAL_TASK.md`, `HANDOFF_INITIAL_TASK_LATEST.md`, `HANDOFF_LATEST`, `HANDOFF_LATEST.md`, `HANDOFF_NEXT`, `HANDOFF_NEXT.md`, plus the other pre-existing `HANDOFF_*` symlinks) remain pointed at `ledger/HANDOFF.md`. No new alias names, no mirror directories, no `repoint_handoff.py`.
 
 **Supersedes:** `handoff_2026-12-20T15-13-25Z_INITIAL_TASK.md` and its `ledger/HANDOFF.md` revision (HEAD was `53fee087feef77df4e57bb193586e40d43e2d196` at that time; HEAD advanced to `3209a8f8` via checkpoint commit `3209a8f8 chore: capture completed workflow run diagnostics`). All earlier handoffs are kept intact but are stale.
 
@@ -14,7 +14,7 @@
 
 ## START HERE — clear initial task for the next session
 
-1. Read `AGENTS.md` in full before touching anything. It is authoritative for commands, golden-file integrity, and reproducibility rules. Then read this file or `handoff_2026-12-23T10-50-18Z_INITIAL_TASK.md` (identical). Ignore every other `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file.
+1. Read `AGENTS.md` in full before touching anything. It is authoritative for commands, golden-file integrity, and reproducibility rules. Then read this file or `handoff_2026-12-23T10-51-51Z_INITIAL_TASK.md` (identical). Ignore every other `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file.
 2. Determine whether a substantive task was supplied with this handoff:
    - **If the only task is this handoff:** the task is complete. Re-confirm `git status --short --branch` (clean apart from this handoff's intentional uncommitted artifacts) and that the three guards below still pass. Report that the handoff was written and stop.
    - **If a different substantive task was supplied:** proceed with that task after the baseline check below. If it is verification, use only the commands in step 4. If it is new research, pre-register first per `AGENTS.md`; goalposts are never moved post-hoc.
@@ -55,7 +55,7 @@
 
 ## "Done" criteria for this handoff
 
-1. This canonical copy (`ledger/HANDOFF.md`) and the identical timestamped root artifact `handoff_2026-12-23T10-50-18Z_INITIAL_TASK.md` exist and are readable; both name the current HEAD (`3209a8`) and the verified baseline above.
+1. This canonical copy (`ledger/HANDOFF.md`) and the identical timestamped root artifact `handoff_2026-12-23T10-51-51Z_INITIAL_TASK.md` exist and are readable; both name the current HEAD (`3209a8`) and the verified baseline above.
 2. `git status --short --branch` was clean before this handoff. This handoff modifies `ledger/HANDOFF.md`, adds one root file; those handoff artifacts are intentionally uncommitted.
 3. No experiments were run, no goldens/baselines were re-pinned, no verification output was committed, and no new alias names or mirror directories were created.
 4. If no substantive task was supplied, the next session reports completion and stops; it does not manufacture another handoff as a substitute for work.
@@ -63,4 +63,4 @@
 ## Provenance of this handoff
 
 - Written at the user's explicit request received 2026-12-20T18:55:59Z (this file timestamped 2026-12-20T18:55:59Z); HEAD `3209a8` and clean-tree state confirmed live before writing. Supersedes the 2026-12-20T15-13-25Z handoff (HEAD `53fee08` at that time; HEAD advanced to `3209a8f8` via checkpoint commit `3209a8f8 chore: capture completed workflow run diagnostics`).
-- Changes made by this session: this canonical copy at `ledger/HANDOFF.md` and the identical root file `handoff_2026-12-23T10-50-18Z_INITIAL_TASK.md`. No ledger research entry appended, no commit made (left for the checkpoint process / explicit direction), no new research or verification run, no new alias names or mirror directories.
+- Changes made by this session: this canonical copy at `ledger/HANDOFF.md` and the identical root file `handoff_2026-12-23T10-51-51Z_INITIAL_TASK.md`. No ledger research entry appended, no commit made (left for the checkpoint process / explicit direction), no new research or verification run, no new alias names or mirror directories.
