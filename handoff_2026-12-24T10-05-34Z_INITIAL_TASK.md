@@ -1,40 +1,29 @@
-# Durable Handoff — Next Agentic Work Session
+# Agentic Work Session Handoff
 
-**Created:** 2026-12-24T16:46:22Z
+**Created:** 2026-12-24T16:52:46Z
+**Branch:** master (git repo)
+**Working directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 
-## Open Task
+## Task
 
-Continue quantitative-strategy research verification.
+No specific task was defined in this session. Leave the repo in a clean state and confirm nothing is pending.
 
-Recommended entry point: re-run the convention check to confirm the working tree is clean before any experiment work:
+## Repo State
 
-```bash
-SEED=42 bash scripts/check.sh
-```
+- AGENTS.md describes the project: reproducible quantitative-strategy research on 2014–2026 US equities, futures, macro.
+- `experiments/*.json` are committed golden artifacts; verification drivers may overwrite then restore them.
+- Verification commands: `SEED=42 bash scripts/check.sh` (fast), `SEED=42 python3 run_all_verification.py --verify-quick` (~8 min), `--verify-extended`, `--verify-full`.
+- Run `python3 -m py_compile` on changed Python files (no separate linter configured).
+- Dependencies: `pip install -r requirements.txt` (numpy, pandas, scipy, pyarrow, statsmodels, yfinance); cvxpy/cvxopt optional.
 
-Or the full quick verification:
+## Next Steps for New Session
 
-```bash
-SEED=42 python3 run_all_verification.py --verify-quick
-```
+1. Check `git status` to confirm a clean working tree.
+2. If a task is assigned, use the tools available (bash, read, edit, grep, glob, task, webfetch, etc.).
+3. For any Python change, run `python3 -m py_compile` on the changed file.
+4. Never commit unless explicitly asked.
 
-## Key Constraints (read AGENTS.md first)
+## Notes
 
-- `experiments/*.json` are canonical research artifacts — never commit verification output. If a verification run is interrupted, restore with `python3 run_all_verification.py --restore-only`.
-- Golden artifacts must match `ledger/golden_baseline.json`; re-pinning requires `--update` and a ledger entry.
-- Data inputs must be pinned per `ledger/data_baseline.json` (offline mode enforced: `QUANT_RESEARCH_OFFLINE=1`).
-- Use `SEED=42` for all runs.
-- No separate linter; run `python3 -m py_compile` on changed files.
-
-## Next Steps (suggested)
-
-1. Run `scripts/check.sh` to confirm convention robustness and golden cleanliness.
-2. Review `ledger/RESEARCH_LEDGER.md` for surviving strategies (E001–E043 complete).
-3. If extending research, add a pre-registered experiment driver with gates, falsification expectations, and sensitivity grid; run via `experiments/run_e###.py`.
-4. Update `ledger/RESEARCH_LEDGER.md` with any promotion decisions (REJECTED / PARTIAL / confirmed).
-
-## Context
-
-- Research phase E001–E043 complete; surviving strategies documented in `ledger/RESEARCH_LEDGER.md`.
-- Optional deps: `cvxpy`/`cvxopt`; optimizer falls back to `scipy.optimize`.
-- CI gate workflow cannot be created by automated agents; see `.github/workflow-templates/verification-gate.yml`.
+- The CI verification gate workflow cannot be created by automated agents; see `.github/workflow-templates/verification-gate.yml` and `VERIFICATION_GATE_TEMPLATE.md`.
+- `make check`, `make verify`, `make verify-full` are local equivalents of the CI gate.
