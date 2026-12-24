@@ -1,11 +1,11 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-24T17-17-17Z
-**Request received (UTC):** 2026-12-24T17:17:17Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-24T17-19-56Z
+**Request received (UTC):** 2026-12-24T17-19-56Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 **Branch / HEAD at handoff:** `main` @ `20ca94a1b1c35d83ce9aebe06455636c5bac22fa`, equal to `origin/main` (`## main...origin/main`, 0 ahead / 0 behind); working tree clean before this handoff. After this handoff, expect `ledger/HANDOFF.md` modified and the new root artifact untracked — both intentional. `.verify_snapshot/ACTIVE.json` and `.verify_reports/` are absent (no live or interrupted verification run). `data/panel.parquet` is absent/untracked. HEAD moves via `chore(kilo): checkpoint agent session` commits — do not trust a hash blindly.
-**Durable artifacts:** this canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-24T17-17-17Z_INITIAL_TASK.md`.
+**Durable artifacts:** this canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-24T17-19-56Z_INITIAL_TASK.md`.
 
 **Supersedes:** `handoff_2026-12-24T17-14-08Z_INITIAL_TASK.md` / `ledger/HANDOFF.md` (17:14:08Z, HEAD `a9dce9439a0ee21fc92352ae401d17cd701c566c`) and all earlier handoffs (retained for history).
 
@@ -14,7 +14,7 @@
 ## START HERE — clear initial task for the next session
 
 1. Read `AGENTS.md` in full before touching anything. It is authoritative for commands, golden-file integrity, and reproducibility rules. Then read `ledger/HANDOFF.md` or this file (identical). Ignore every other `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file and every stale alias.
-2. Determine whether a substantive task was supplied with this handoff:
+2. Determine whether a substantive task was supplied with this handooff:
    - **If the only task is this handoff:** the task is complete. Re-confirm `git status --short --branch` (clean apart from this handoff's intentional uncommitted artifacts) and that the three guards below still pass. Report that the handoff was written and stop.
    - **If a different substantive task was supplied:** proceed with that task after the baseline check below. If it is verification, use only the commands in step 4. If it is new research, pre-register first per `AGENTS.md`; goalposts are never moved post-hoc.
 3. Baseline check before any dependent work:
@@ -43,5 +43,5 @@ Next agentic session: open `AGENTS.md`, then read this file (or `ledger/HANDOFF.
 
 ## Provenance of this handoff
 
-- Written at the user's explicit request received 2026-12-24T17:17:17Z; this file timestamped 2026-12-24T17-17-17Z; HEAD `20ca94a1b1c35d83ce9aebe06455636c5bac22fa` and clean-tree state confirmed live before writing. Supersedes the 2026-12-24T17-14-08Z handoff.
-- Changes made by this session: canonical `ledger/HANDOFF.md`, identical root artifact `handoff_2026-12-24T17-17-17Z_INITIAL_TASK.md`, and repointing of generic aliases to the new root artifact. No ledger research entry appended, no commit made (left for the checkpoint process / explicit direction), no new research or verification run, no new alias names or mirror directories.
+- Written at the user's explicit request received 2026-12-24T17-19-56Z; this file timestamped 2026-12-24T17-19-56Z; HEAD `20ca94a1b1c35d83ce9aebe06455636c5bac22fa` and clean-tree state confirmed live before writing. Supersedes the 2026-12-24T17-14-08Z handoff.
+- Changes made by this session: canonical `ledger/HANDOFF.md`, identical root artifact `handoff_2026-12-24T17-19-56Z_INITIAL_TASK.md`, and repointing of generic aliases to the new root artifact. No ledger research entry appended, no commit made (left for the checkpoint process / explicit direction), no new research or verification run, no new alias names or mirror directories.
