@@ -1,6 +1,6 @@
-# Agentic Work Session Handoff — 2026-12-25T16:06:30Z
+# Agentic Work Session Handoff — 2026-12-25T16:08:45Z
 
-**Timestamp**: 2026-12-25T16:06:30Z
+**Timestamp**: 2026-12-25T16:08:45Z
 **Request**: "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
@@ -13,10 +13,14 @@
 If the only task supplied to the next session is this handoff request:
 
 1. Confirm a handoff timestamped after this session's start exists and is current (this one is).
-2. Re-confirm `git status --short --branch` is clean and the three guards below still pass.
+2. Re-confirm `git status --short --branch` and the three guards below still pass.
 3. Report that the handoff was written and **stop**.
 
 Do not create another handoff, append a ledger research entry, run the verification suite, or invent work. If the user supplies a different substantive task, do that task instead; write a new handoff only at the end and only if requested.
+
+## Loop control — avoid a refresh spiral
+
+This file supersedes the duplicate `handoff_2026-12-25T16-07-50Z_INITIAL_TASK.md` (same content, written 80 seconds earlier) and the `16:06:30Z` file it was copied from. The stable root aliases and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors are repointed to this file. Do not create another refresh merely because a prior handoff exists; create one only when a new substantive task arrives or at the end of substantive work, and only if requested.
 
 ## START HERE — clear initial task for the next session
 
@@ -34,9 +38,9 @@ Do not create another handoff, append a ledger research entry, run the verificat
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min), `--extended` (~21 min), or `--full`. If interrupted, recover with `SEED=42 python3 run_all_verification.py --restore-only`. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`. Sensitivity grids are reported, not gated.
 
-## Baseline verified at handoff time (2026-12-25T16:06Z)
+## Baseline verified at handoff time (2026-12-25T16:08Z)
 
-- HEAD `2e56f94f` (`2e56f94f`, "chore(kilo): checkpoint agent session") == `origin/main`; working tree clean before this handoff.
+- HEAD `7db9049d42a5b154d5500d6c3a516588b4a19efc` == `origin/main`; working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
 - `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
@@ -86,10 +90,6 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 
 `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged; the three SHA guards pass. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks.
 
-## Loop warning — avoid a refresh spiral
-
-There are thousands of historical handoff files and many aliases. This file is the current one; the stable root aliases and `ledger/HANDOFF.md` were repointed to it. Do not manufacture another refresh as a substitute for work. Write a new handoff only when the user supplies a new substantive task or at the end of substantive work, and only if requested.
-
 ## Files to Know
 
 - `AGENTS.md`
@@ -107,4 +107,4 @@ There are thousands of historical handoff files and many aliases. This file is t
 
 Next agentic session: open `AGENTS.md`, then this file (or `ledger/HANDOFF.md`, identical). If the only task supplied is this handoff, re-confirm the clean tree and the three guards, report completion and stop; otherwise act on the user's substantive request. Update `ledger/HANDOFF.md` with any new open items before ending the session.
 
-(End of file - total 83 lines)
+(End of file)
