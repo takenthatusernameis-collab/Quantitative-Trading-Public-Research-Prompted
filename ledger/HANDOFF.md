@@ -1,13 +1,17 @@
-# Agentic Work Session Handoff (canonical copy)
+# Agentic Work Session Handoff — 2026-12-25T16:06:30Z
 
-**Timestamp**: 2026-12-25T16:05:12Z
-**Request received (UTC)**: 2026-12-25T16:04:25Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp**: 2026-12-25T16:06:30Z
+**Request**: "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
+**Research phase**: COMPLETE (E001–E043). Surviving validated strategies in `ledger/RESEARCH_LEDGER.md`.
+
+---
 
 ## STOP CONDITION — read before doing anything
 
 If the only task supplied to the next session is this handoff request:
+
 1. Confirm a handoff timestamped after this session's start exists and is current (this one is).
 2. Re-confirm `git status --short --branch` is clean and the three guards below still pass.
 3. Report that the handoff was written and **stop**.
@@ -16,7 +20,7 @@ Do not create another handoff, append a ledger research entry, run the verificat
 
 ## START HERE — clear initial task for the next session
 
-1. Read `AGENTS.md` in full before touching anything. Then read `ledger/HANDOFF.md` or the timestamped root artifact `handoff_2026-12-25T16-05-12Z_INITIAL_TASK.md` (identical). Ignore every other `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file and every stale alias; the newest timestamped file at repo root is authoritative.
+1. Read `AGENTS.md` in full before touching anything. Then read `ledger/HANDOFF.md` or this file (identical canonical copy). Ignore every other `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file and every stale alias; the newest timestamped file at repo root is authoritative.
 2. Determine whether a substantive task was supplied with this handoff:
    - If the only task is this handoff: re-confirm the clean tree and the three guards, report completion and stop.
    - If a different substantive task was supplied: proceed with that task after the baseline check below.
@@ -30,10 +34,10 @@ Do not create another handoff, append a ledger research entry, run the verificat
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min), `--extended` (~21 min), or `--full`. If interrupted, recover with `SEED=42 python3 run_all_verification.py --restore-only`. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`. Sensitivity grids are reported, not gated.
 
-## Baseline verified at handoff time (2026-12-25T16:05Z)
+## Baseline verified at handoff time (2026-12-25T16:06Z)
 
-- HEAD `f3f4e1d9` (`f3f4e1d99cdc1b9f7b13a4b99cb607fa2da6c757`) == `origin/main`; working tree clean before this handoff.
-- `.verify_snapshot/` and `.verify_reports/` absent.
+- HEAD `2e56f94f` (`2e56f94f`, "chore(kilo): checkpoint agent session") == `origin/main`; working tree clean before this handoff.
+- `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
 - `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
 - `check_data_coverage.py` → ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED
@@ -73,9 +77,18 @@ SEED=42 python3 run_all_verification.py --restore-only   # recover interrupted r
 7. CI: `.github/workflows/verification-gate.yml` cannot be created by agents; a maintainer must create it from `.github/workflow-templates/verification-gate.yml` via the GitHub UI.
 8. Security: never commit secrets/keys.
 
+## Post-handoff working-tree state
+
+This handoff is intentionally left uncommitted (no commit was requested). The tree is dirty only by:
+- the new timestamped handoff file (untracked),
+- repointing 178 handoff aliases to it,
+- the `ledger/HANDOFF.md` and `kilo_handoff.md` mirrors.
+
+`experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged; the three SHA guards pass. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks.
+
 ## Loop warning — avoid a refresh spiral
 
-There are thousands of historical handoff files and many aliases. This file is the canonical copy; the timestamped root artifact and the stable root aliases were repointed to `handoff_2026-12-25T16-05-12Z_INITIAL_TASK.md`. Do not manufacture another refresh as a substitute for work. Write a new handoff only when the user supplies a new substantive task or at the end of substantive work, and only if requested.
+There are thousands of historical handoff files and many aliases. This file is the current one; the stable root aliases and `ledger/HANDOFF.md` were repointed to it. Do not manufacture another refresh as a substitute for work. Write a new handoff only when the user supplies a new substantive task or at the end of substantive work, and only if requested.
 
 ## Files to Know
 
@@ -92,6 +105,6 @@ There are thousands of historical handoff files and many aliases. This file is t
 
 ## Handoff instruction
 
-Next agentic session: open `AGENTS.md`, then this file. If the only task supplied is this handoff, re-confirm the clean tree and the three guards, report completion and stop; otherwise act on the user's substantive request. Update `ledger/HANDOFF.md` with any new open items before ending the session.
+Next agentic session: open `AGENTS.md`, then this file (or `ledger/HANDOFF.md`, identical). If the only task supplied is this handoff, re-confirm the clean tree and the three guards, report completion and stop; otherwise act on the user's substantive request. Update `ledger/HANDOFF.md` with any new open items before ending the session.
 
 (End of file - total 83 lines)
