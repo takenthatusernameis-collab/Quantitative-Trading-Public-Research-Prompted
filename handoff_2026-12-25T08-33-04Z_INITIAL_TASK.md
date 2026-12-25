@@ -1,20 +1,19 @@
 # Agentic Work Session Handoff — Initial Task
 
-**Timestamp**: 2026-12-25T08:33:04Z
-**Supersedes**: `handoff_2026-12-25T08-30-41Z_INITIAL_TASK.md`
+**Timestamp**: 2026-12-25T08:33:54Z
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
 
 ## Project State (verified this session)
 
 - **Research phase**: COMPLETE (E001–E043). Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`. Do not invent post-hoc experiments.
-- **HEAD**: `2f2c45e2c38f684e49af46059825b6ffa4fe043c` — `chore(kilo): checkpoint agent session` on `main`; `origin/main...HEAD` = `0 0` (synced).
-- **Working tree**: clean apart from this handoff file and the alias repointings below; no source changes. The tracked `__pycache__/*.pyc` files that a check run rewrites were restored.
+- **HEAD**: `e3ec062054d16cb93bbcb6527f1bb9b75f5ca4b6` on `main`; `origin/main...HEAD` = `0 0` (synced).
+- **Working tree**: clean apart from this handoff file; no source changes.
 - **No verification in progress**: `.verify_snapshot/` and `.verify_reports/` are absent; no `run_all_verification.py` process is running.
 - **Dependencies NOT installed** in this runtime (`pandas`/`numpy` missing). Run `pip install -r requirements.txt` before any driver/test.
-- **Fast gate observed**: `SEED=42 bash scripts/check.sh` exits 1 only because of the missing deps (3 `tests.test_data_coverage` errors). Every `FAIL …` line it prints (`experiments/e001.json`, `d.json`, `d2.json`, `b.json`, `x.json`, `e2.json`, `badlist.json`, `data/panel.parquet`, `nope.json`, `pid 999999`, live pid 6831) is an expected negative/self-test fixture created in a temp dir by the guard test suites — not a repo defect. Do not "fix" those fixtures.
-- **Tracked `.pyc` note**: running `check.sh` rewrites tracked `scripts/__pycache__/*.pyc`, `tests/__pycache__/*.pyc`, `src/__pycache__/*.pyc`, so `git status` can show them modified. Restore with `git checkout -- scripts/__pycache__ tests/__pycache__ src/__pycache__`; they are build artifacts, not source changes.
-- **Current handoff aliases**: all generic `CURRENT`/`LATEST`/`NEXT`/`INITIAL_TASK`/`HANDOFF` aliases (with and without `.md`) resolve to this file, including `.handoff.md`. `ledger/HANDOFF.md` remains the standing long-lived doc (2026-12-24T21:56Z); this timestamped file is the current session handoff.
+- **Fast gate**: `SEED=42 bash scripts/check.sh` — deps install first, then run. Any `FAIL …` lines pointing at temp fixtures (e.g. `experiments/e001.json`, `data/panel.parquet`, `pid 999999`, live pids) are expected negative/self-test fixtures, not repo defects; do not "fix" them.
+- **Tracked `.pyc` note**: running `check.sh` can rewrite tracked `scripts/__pycache__/*.pyc`, `tests/__pycache__/*.pyc`, `src/__pycache__/*.pyc`, so `git status` can show them modified. Restore with `git checkout -- scripts/__pycache__ tests/__pycache__ src/__pycache__`; they are build artifacts, not source changes.
+- **Current handoff alias**: `.handoff.md` is the current session handoff. `ledger/HANDOFF.md` remains the standing long-lived doc (2026-12-24T21:56Z).
 
 ## Initial Task for Next Session
 
@@ -27,7 +26,7 @@ Do these in order. Stop as soon as you hit genuinely substantive work — that i
    # or
    make check
    ```
-   Expected: all guard steps and self-tests pass. If it still exits 1, separate environment issues from real drift; do not treat fixture `FAIL` lines as repo defects.
+   Expected: all guard steps and self-tests pass. Separate environment issues from real drift; do not treat fixture `FAIL` lines as repo defects.
 
 2. **Run the full verification suite (the standing open item).**
    ```bash
@@ -102,5 +101,5 @@ git checkout -- experiments/
 
 ## Notes
 
-- The repo has accumulated many handoff files/aliases. The canonical current set is the root symlinks updated above; the `.handoff/` mirror and stale `2026-11-12` aliases are legacy noise (cleanup is propose-only, task 3).
-- This file and the alias updates are left in the working tree for the session checkpoint to commit; no commit was made explicitly (none was requested).
+- The repo has accumulated many handoff files/aliases. The canonical current set is the root `.handoff.md`; stale mirror/alias files are legacy noise (cleanup is propose-only, task 3).
+- This file is left in the working tree for the session checkpoint to commit; no commit was made explicitly (none was requested).
