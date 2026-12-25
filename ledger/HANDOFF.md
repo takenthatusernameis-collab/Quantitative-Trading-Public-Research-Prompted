@@ -1,11 +1,11 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-25T08-38-09Z
-**Request received (UTC):** 2026-12-25T08-38-09Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
+**Timestamp (UTC):** 2026-12-25T08-39-36Z
+**Request received (UTC):** 2026-12-25T08-39-36Z — "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Branch / HEAD at handoff:** `main` @ `e0cfb470cded47cf5013f392dc12ff26ba9560d5`, equal to `origin/main` (`## main...origin/main`, 0 ahead / 0 behind); working tree clean before this handoff.
-**Durable artifacts:** this canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-25T08-38-09Z_INITIAL_TASK.md`.
+**Branch / HEAD at handoff:** `main` @ `b25ef53b5b7bfb541323bb98ba0889d754322f81`, equal to `origin/main` (`## main...origin/main`, 0 ahead / 0 behind); working tree clean before this handoff.
+**Durable artifacts:** this canonical copy at `ledger/HANDOFF.md`; identical timestamped root artifact at `handoff_2026-12-25T08-39-36Z_INITIAL_TASK.md`.
 
 > **Stop condition — read before doing anything:** if the only task supplied to the next session is this handoff request, the task is complete: confirm a handoff timestamped after this session's start exists and is current (this one is), re-confirm the clean tree and the three guards below, report that the handoff was written, and **stop**. Do not create another handoff, append a ledger research entry, run the verification suite, or invent work. If the user supplies a different substantive task, do that task instead; write a new handoff only at the end and only if requested.
 
@@ -16,7 +16,7 @@
    - **If the only task is this handoff:** the task is complete. Re-confirm `git status --short --branch` (clean) and that the three guards below still pass. Report that the handoff was written and stop.
    - **If a different substantive task was supplied:** proceed with that task after the baseline check below.
 3. Baseline check before any dependent work:
-   - Confirm `git status --short --branch` and current HEAD (`e0cfb470cded47cf5013f392dc12ff26ba9560d5`, equal to `origin/main`). Check `.verify_snapshot/ACTIVE.json` — if present, verify whether its pid is live before starting anything that writes `experiments/`.
+   - Confirm `git status --short --branch` and current HEAD (`b25ef53b5b7bfb541323bb98ba0889d754322f81`, equal to `origin/main`). Check `.verify_snapshot/ACTIVE.json` — if present, verify whether its pid is live before starting anything that writes `experiments/`.
    - **Re-run the three pure-SHA-256 guards and record results verbatim:**
       `PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_golden_baseline.py`
       `PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_goldens_clean.py`
