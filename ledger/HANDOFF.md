@@ -1,8 +1,8 @@
 # INITIAL TASK — Durable Handoff for Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-25T21-14-02Z
+**Timestamp (UTC):** 2026-12-25T21-15-25Z
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
-**Branch/HEAD:** `main` — `d13994fdee5dfa602a8890b519404325d2a983bc` (== `origin/main`), working tree clean
+**Branch/HEAD:** `main` — `78b51371006c7032984eda89a562ffb5f855394a` (== `origin/main`), working tree clean
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 
 ## Current state (observed at handoff)
@@ -56,8 +56,8 @@
 
 ## Handoff provenance
 
-- **Durable artifact (this session):** `handoff_2026-12-25T21-14-02Z_INITIAL_TASK.md` (repo root), mirrored to `ledger/HANDOFF.md` and summarized in `kilo_handoff.md`.
-- **Supersedes operationally:** prior `HANDOFF_2026-12-25T21-12-31Z_INITIAL_TASK.md` and `handoff_2026-12-25T21-11-47Z_INITIAL_TASK.md` (retained for history).
+- **Durable artifact (this session):** `handoff_2026-12-25T21-15-25Z_INITIAL_TASK.md` (repo root), mirrored to `ledger/HANDOFF.md` and summarized in `kilo_handoff.md`.
+- **Supersedes operationally:** prior `HANDOFF_2026-12-25T21-12-31Z_INITIAL_TASK.md`, `handoff_2026-12-25T21-14-02Z_INITIAL_TASK.md` and `handoff_2026-12-25T21-11-47Z_INITIAL_TASK.md` (retained for history).
 - This session created this durable handoff only. No code, experiments, ledgers, baselines, or canonical artifacts were modified. No commit was requested.
 
 ## Post-handoff working-tree state
