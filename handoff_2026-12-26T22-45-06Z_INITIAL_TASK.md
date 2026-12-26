@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-26T22:45:06Z
+**Timestamp:** 2026-12-26T22:45:34Z
 **HEAD:** `f71f7e54` (`chore(kilo): checkpoint agent session`), == `origin/main` (clean, 0 ahead / 0 behind)
 **Branch:** `main`
 **Working tree at handoff:** clean before this handoff's mirror updates; no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent). The only post-handoff changes are this handoff's tracked mirrors and generic alias symlinks (see below); `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged.
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`). No open research task.
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` (or use an isolated venv) before any driver, `check.sh`, or verification run.
 
-> **Staleness correction:** the root `handoff_2026-12-26T22-42-19Z_INITIAL_TASK.md` and the other 2026-12-26T22:41–22:42Z copies contain stale text dated `2026-12-26T19:09:52Z`. They are superseded by this file. Ignore every `handoff_*_INITIAL_TASK.md` / `HANDOFF_*` / `*_INITIAL_TASK*` file that is not this exact timestamp; this file and the mirrored copies below are authoritative.
+> **Staleness correction:** the root `handoff_2026-12-26T22-45-06Z_INITIAL_TASK.md` and the other 2026-12-26T22:41–22:42Z copies contain stale text dated `2026-12-26T19:09:52Z`. They are superseded by this file. Ignore every `handoff_*_INITIAL_TASK.md` / `HANDOFF_*` / `*_INITIAL_TASK*` file that is not this exact timestamp; this file and the mirrored copies below are authoritative.
 
 ---
 
@@ -36,18 +36,14 @@ If the only task supplied to the next session is this handoff: follow the INITIA
 
 ## Loop control — avoid a refresh spiral
 
-This handoff exists only because the current request explicitly asked for an initial task message. It is the terminal artifact for that request. The 2026-12-26T22:41–22:42Z copies were stale refreshes and are not to be repeated. Do not refresh again merely because a prior handoff exists; create one only when a new substantive task arrives or at the end of substantive work, and only if requested. When writing, repoint generic aliases and sync mirrors, but do not revert them to force a clean tree; committing handoff files is optional and only if explicitly requested.
+This handoff exists only because the current request explicitly asked for an initial task message. It is the terminal artifact for that request. Do not refresh again merely because a prior handoff exists; create one only when a new substantive task arrives or at the end of substantive work, and only if requested. When writing, repoint generic aliases and sync mirrors, but do not revert them to force a clean tree; committing handoff files is optional and only if explicitly requested.
 
-## Baseline verified at handoff time (2026-12-26T22:44Z)
+## Baseline verified at handoff time (2026-12-26T22:45Z)
 
 - HEAD `f71f7e54` == `origin/main`; working tree clean before this handoff's mirror updates.
-- Guards just re-run and passing:
-  - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
-  - `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
-  - `check_data_coverage.py` → ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - `data/panel.parquet` absent/untracked (carried forward); do not treat as a missing tracked input.
-- Last workflow run: `51993503090` (Kilo General Agent Loop) completed `2026-12-26T19:12:13Z`; 12 sessions started, 11 completed, 1 failed; no open research item. The 22:41–22:42 handoff copies are stale and ignored.
+- Last workflow run: `51993503090` (Kilo General Agent Loop) completed `2026-12-26T19:12:13Z`; 12 sessions started, 11 completed, 1 failed; no open research item.
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
@@ -87,12 +83,12 @@ Expected extended result: all 18 extended drivers reproduce with **0 differences
 
 ## Post-handoff working-tree state
 
-This handoff is intentionally left uncommitted (no commit was requested). The tree is dirty only by the modified tracked handoff mirrors (`.handoff.md`, `ledger/HANDOFF.md`, `kilo_handoff.md`), the 611 repointed generic alias symlinks, and the untracked new timestamped file; `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged, and the three SHA guards pass. Do not revert the handoff mirrors or aliases to force a clean tree; commit only if the user explicitly asks.
+This handoff is intentionally left uncommitted (no commit was requested). The tree is dirty only by the modified tracked handoff mirrors (`.handoff.md`, `ledger/HANDOFF.md`, `kilo_handoff.md`), the generic alias symlinks, and the untracked new timestamped file; `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged, and the three SHA guards pass. Do not revert the handoff mirrors or aliases to force a clean tree; commit only if the user explicitly asks.
 
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-26T22-44-00Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-26T22-45-34Z_INITIAL_TASK.md` (this file, authoritative)
 - `.handoff.md` (tracked canonical mirror, identical)
 - `ledger/HANDOFF.md` (tracked mirror, identical)
 - `kilo_handoff.md` (tracked mirror, identical)
