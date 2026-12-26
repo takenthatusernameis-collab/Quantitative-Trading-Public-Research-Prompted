@@ -1,7 +1,7 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-26T14-28-43Z
-**HEAD:** `7dc622151b8d6bc85e8fe34f76a43d585256509a` (== `origin/main`; latest commit `chore(kilo): checkpoint agent session`)
+**Timestamp:** 2026-12-26T14-29-18Z
+**HEAD:** `bbd2c9a5f2ca3636c92f37b57201bdec643967c8` (== `origin/main`; latest commit `chore(kilo): checkpoint agent session`)
 **Branch:** `main`
 **Working tree:** clean at write time; this handoff plus its mirrors/aliases intentionally left uncommitted
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
@@ -52,9 +52,9 @@ make check
 
 This is a prerequisite gate — do not proceed to experiment runs until `check.sh` passes. Note: `check.sh` includes `verify_convention_robustness.py` and tests that need the dependency stack; system Python lacks numpy, so provision it first.
 
-## Baseline verified at handoff time (2026-12-26T14:28Z)
+## Baseline verified at handoff time (2026-12-26T14:29Z)
 
-- HEAD `7dc622151b8d6bc85e8fe34f76a43d585256509a` == `origin/main` (latest `chore(kilo): checkpoint agent session`); working tree clean except the new handoff file/mirrors/aliases below.
+- HEAD `bbd2c9a5f2ca3636c92f37b57201bdec643967c8` == `origin/main` (latest `chore(kilo): checkpoint agent session`); working tree clean except the new handoff file/mirrors/aliases below.
 - No `.verify_snapshot/` or `.verify_reports/` present (no live verification).
 - `data/panel.parquet` absent/untracked (carried forward); do not treat as missing tracked input.
 - HEAD advanced from `6578a1a3` (cited in the prior handoff) to `7dc62215` via a checkpoint commit between handoffs; no research/source change is outstanding.
@@ -94,7 +94,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-26T14-28-43Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-26T14-29-18Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
