@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-26T14-26-15Z
-**HEAD:** `f25e63fa`, == `origin/main`
+**Timestamp:** 2026-12-26T14-26-49Z
+**HEAD:** `6578a1a3` (== `origin/main`)
 **Branch:** `main`
-**Working tree:** clean at time of handoff; no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent)
+**Working tree:** clean apart from the new handoff file/mirrors/aliases below; no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent)
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` before any driver or verification run.
 
-This file supersedes `handoff_2026-12-26T14-21-28Z_INITIAL_TASK.md` (and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors of that content). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2026-12-26T14-26-15Z_INITIAL_TASK.md` (and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors of that content). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -42,12 +42,12 @@ This is a refresh written because a new handoff request arrived; it carries no n
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-26T14:22Z)
+## Baseline verified at handoff time (2026-12-26T14:26Z)
 
-- HEAD `698b1dcc` == `origin/main`; working tree clean.
-- Guards passed at the prior 2026-12-26T14:21Z handoff and no research/source artifact changed since (HEAD is a kilo agent-session checkpoint only); `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
+- HEAD `6578a1a3d9afaeca1347525a0ce94bc862b7432d` == `origin/main`; working tree clean except this handoff's untracked file/mirrors/aliases.
+- No `.verify_snapshot/` or `.verify_reports/` present (no live verification).
 - `data/panel.parquet` absent/untracked (carried forward); do not treat as missing tracked input.
-- HEAD `698b1dcc` is the current `origin/main` (an agent-session checkpoint lineage); no research/source change is outstanding.
+- HEAD `6578a1a3` is the current `origin/main` (an agent-session checkpoint commit lineage); no research/source change is outstanding.
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
@@ -92,7 +92,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-26T14-26-15Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-26T14-26-49Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
