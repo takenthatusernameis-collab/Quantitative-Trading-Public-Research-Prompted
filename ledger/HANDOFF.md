@@ -1,6 +1,6 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-26T19-07-31Z
+**Timestamp:** 2026-12-26T19-09-38Z
 **HEAD:** `33f4b7d4` (`main` -> origin/main), working tree clean before this handoff was added
 **Branch:** `main`
 **Working tree:** clean canonical state; no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent)
@@ -42,7 +42,7 @@ This is a refresh written only because a new handoff request arrived. Do not ref
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-26T19-07-31Z)
+## Baseline verified at handoff time (2026-12-26T19-09-38Z)
 
 - HEAD `33f4b7d4` == `origin/main`; working tree clean before adding this handoff.
 - Guards just re-run and passing:
@@ -96,7 +96,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-26T19-07-31Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-26T19-09-38Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
