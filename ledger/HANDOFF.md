@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-26T01:25:23Z
-**HEAD:** `3cbb0043` (`chore(kilo): checkpoint agent session`), == `origin/main`
+**Timestamp:** 2026-12-26T01-26-54Z
+**HEAD:** `a3b9c5ba` (`chore(kilo): checkpoint agent session`), == `origin/main`
 **Branch:** `main`
-**Working tree:** clean at the baseline snapshot (before this handoff's uncommitted mirror updates); no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent)
+**Working tree:** clean; no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent)
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` before any driver or verification run.
 
-This file supersedes `handoff_2026-12-26T01-24-11Z_INITIAL_TASK.md` (and the `kilo_handoff.md` / `ledger/HANDOFF.md` mirrors of that content). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2026-12-26T01-25-23Z_INITIAL_TASK.md` (and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors of that content). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -42,16 +42,16 @@ This is a refresh written only because a new handoff request arrived. Do not ref
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-26T01:25Z)
+## Baseline verified at handoff time (2026-12-26T01-27Z)
 
-- HEAD `3cbb0043d70ea72de6b9e57dc29a43318efe46e0` == `origin/main`; working tree clean at the baseline snapshot (before this handoff's uncommitted mirror updates).
+- HEAD `a3b9c5ba32478870b7bd960a92842659b3b9c1c7` == `origin/main`; working tree clean.
 - Guards just re-run and passing:
   - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
   - `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
   - `check_data_coverage.py` → ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - `data/panel.parquet` absent/untracked (carried forward); do not treat as missing tracked input.
-- HEAD `3cbb0043` is an agent-session checkpoint commit (614 alias/handoff pointer changes), not a research/source change.
+- HEAD `a3b9c5ba` is an agent-session checkpoint commit (alias/handoff pointer changes), not a research/source change. The prior 01:25 handoff and its mirrors are tracked in that commit.
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
@@ -96,7 +96,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-26T01-25-23Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-26T01-26-54Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
