@@ -1,25 +1,23 @@
-# Agentic Work Session Handoff
+# Handoff — Quantitative-Trading-Public-Research-Prompted
 
-**Created:** 2026-12-26T14:31:03Z
-**Working tree:** clean
-**HEAD:** b68292bc chore(kilo): checkpoint agent session
+**Created:** 2026-12-26T14:32:19Z
+**Branch:** default (git repo)
+**Status:** idle — no active task. Ready for the next session.
 
-## Status
+## Repo conventions (from AGENTS.md)
+- Python 3 research repo, no separate linter. Verify changed files with `python3 -m py_compile <file>`.
+- `experiments/*.json` are canonical golden artifacts; verification runs overwrite and restore them — never leave a verification run half-finished, never commit verification output.
+- Use `SEED=42` for reproducibility. Cache parquet in `data/`; unpinned inputs = live network download (fails under `QUANT_RESEARCH_OFFLINE=1`).
+- `scripts/check.sh` runs convention checks + golden baseline + data coverage checks.
+- Do **not** commit unless explicitly asked.
 
-No active task in progress. The repo is in a clean state with only prior checkpoint commits. Research phase (E001-E043) is complete; surviving strategies are documented in `ledger/RESEARCH_LEDGER.md`.
+## Quick start commands
+- `SEED=42 bash scripts/check.sh` — convention-robustness check (~seconds)
+- `SEED=42 python3 run_all_verification.py --skip-slow` — quick verification
+- `SEED=42 python3 src/batch_run.py --universe large_liquid` — individual driver
+- `SEED=42 python3 src/validate.py --universe large_liquid` — validate
 
-## Next agentic work session — initial task
+## Next task (initial)
+No task assigned yet. The next session should pick up from the AGENTS.md research ledger (`ledger/RESEARCH_LEDGER.md`) or an open issue/PR.
 
-Pick up any pending verification / convention checks:
-
-1. Run `SEED=42 bash scripts/check.sh` (fast convention-robustness check + template validation).
-2. If verification output leaked into `experiments/`, restore goldens:
-   `SEED=42 python3 run_all_verification.py --restore-only` (or `git checkout -- experiments/`).
-3. Otherwise, await the user's next task.
-
-## Key repo conventions (see AGENTS.md)
-
-- `experiments/*.json` are canonical research artifacts — never commit verification output over them.
-- Always use `SEED=42` for reproducibility.
-- `QUANT_RESEARCH_OFFLINE=1` is used by the verification suite; missing cache entries fail hard.
-- No separate linter; run `python3 -m py_compile` on changed Python files.
+**Immediate suggested first step:** run `SEED=42 bash scripts/check.sh` to confirm the tree is clean before starting any new work.
