@@ -1,6 +1,6 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-26T14-26-49Z
+**Timestamp:** 2026-12-26T14-27-22Z
 **HEAD:** `6578a1a3` (== `origin/main`)
 **Branch:** `main`
 **Working tree:** clean apart from the new handoff file/mirrors/aliases below; no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent)
@@ -92,7 +92,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-26T14-26-49Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-26T14-27-22Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
