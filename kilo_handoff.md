@@ -1,6 +1,6 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-26T07:28:02Z
+**Timestamp (UTC):** 2026-12-26T07:29:28Z
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Branch/HEAD:** `main` / `76e047a7` (working tree clean: `git status --short --branch` empty)
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
@@ -42,7 +42,7 @@ This is a refresh written only because a new handoff request arrived. Do not ref
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min, E042 n_sim=50 + 96-config grid). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-26T07:28Z)
+## Baseline verified at handoff time (2026-12-26T07:29Z)
 
 - HEAD `76e047a7`; working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
