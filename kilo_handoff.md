@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-26T01:20:00Z
-**HEAD:** `ca8cbd24` (`chore(kilo): checkpoint agent session`), == `origin/main` (clean, no ahead/behind)
+**Timestamp:** 2026-12-26T01:25:23Z
+**HEAD:** `3cbb0043` (`chore(kilo): checkpoint agent session`), == `origin/main`
 **Branch:** `main`
-**Working tree:** clean; no live verification (`.verify_snapshot/` and `.verify_reports/` absent)
+**Working tree:** clean at the baseline snapshot (before this handoff's uncommitted mirror updates); no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent)
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` before any driver or verification run.
 
-This file supersedes `handoff_2026-12-26T01-18-30Z_INITIAL_TASK.md` (and the `kilo_handoff.md` / `ledger/HANDOFF.md` mirrors of that content). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2026-12-26T01-24-11Z_INITIAL_TASK.md` (and the `kilo_handoff.md` / `ledger/HANDOFF.md` mirrors of that content). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -42,15 +42,16 @@ This is a refresh written only because a new handoff request arrived. Do not ref
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-26T01:20Z)
+## Baseline verified at handoff time (2026-12-26T01:25Z)
 
-- HEAD `ca8cbd247dc7633b994b629a620c7a0daedb45cf` == `origin/main`; working tree clean.
+- HEAD `3cbb0043d70ea72de6b9e57dc29a43318efe46e0` == `origin/main`; working tree clean at the baseline snapshot (before this handoff's uncommitted mirror updates).
 - Guards just re-run and passing:
   - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
   - `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
   - `check_data_coverage.py` → ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - `data/panel.parquet` absent/untracked (carried forward); do not treat as missing tracked input.
+- HEAD `3cbb0043` is an agent-session checkpoint commit (614 alias/handoff pointer changes), not a research/source change.
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
@@ -62,7 +63,7 @@ SEED=42 bash scripts/check.sh
 make check
 ```
 
-This is a prerequisite gate — do not proceed to experiment runs until `check.sh` passes.
+This is a prerequisite gate — do not proceed to experiment runs until `check.sh` passes. Note: `check.sh` includes `verify_convention_robustness.py` and tests that need the dependency stack; system Python lacks numpy, so provision it first.
 
 ## Verification Commands
 
@@ -90,12 +91,12 @@ Expected extended result: all 18 extended drivers reproduce with **0 differences
 
 ## Post-handoff working-tree state
 
-This handoff is intentionally left uncommitted (no commit was requested). The tree is dirty only by the new timestamped handoff file (untracked/ignored), repointed generic aliases, and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors. `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged; the three SHA guards pass. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks.
+This handoff is intentionally left uncommitted (no commit was requested). The tree is dirty only by the new timestamped handoff file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases; `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged; the three SHA guards pass. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks.
 
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-26T01-24-11Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-26T01-25-23Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
