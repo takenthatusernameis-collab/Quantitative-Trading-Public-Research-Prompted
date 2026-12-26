@@ -1,7 +1,7 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
 **Timestamp:** 2026-12-26T01:20:00Z
-**HEAD:** `6328dd33` (`chore(kilo): checkpoint agent session`), == `origin/main` (clean, no ahead/behind)
+**HEAD:** `ca8cbd24` (`chore(kilo): checkpoint agent session`), == `origin/main` (clean, no ahead/behind)
 **Branch:** `main`
 **Working tree:** clean; no live verification (`.verify_snapshot/` and `.verify_reports/` absent)
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
@@ -44,7 +44,7 @@ This is a refresh written only because a new handoff request arrived. Do not ref
 
 ## Baseline verified at handoff time (2026-12-26T01:20Z)
 
-- HEAD `6328dd33b7195db96906f60d202a8d8ca5178337` == `origin/main`; working tree clean.
+- HEAD `ca8cbd247dc7633b994b629a620c7a0daedb45cf` == `origin/main`; working tree clean.
 - Guards just re-run and passing:
   - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
   - `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
