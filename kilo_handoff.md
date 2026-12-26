@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-26T07:29:28Z
+**Timestamp (UTC):** 2026-12-26T07:29:46Z
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
-**Branch/HEAD:** `main` / `76e047a7` (working tree clean: `git status --short --branch` empty)
+**Branch/HEAD:** `main` / `8a24cb33` (working tree clean: `git status --short --branch` empty)
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** system Python 3.12.3 has no `numpy` — run `pip install -r requirements.txt` before any driver or verification run.
 
-This file supersedes `handoff_2026-12-26T07-26-53Z_INITIAL_TASK.md`. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file and every stale alias.
+This file supersedes `handoff_2026-12-26T07-29-28Z_INITIAL_TASK.md`. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file and every stale alias.
 
 ---
 
@@ -44,9 +44,9 @@ This is a refresh written only because a new handoff request arrived. Do not ref
 
 ## Baseline verified at handoff time (2026-12-26T07:29Z)
 
-- HEAD `76e047a7`; working tree clean before this handoff.
+- HEAD `8a24cb33`; working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
-- HEAD `76e047a7` is an agent-session checkpoint commit, not a research/source change.
+- HEAD `8a24cb33` is an agent-session checkpoint commit, not a research/source change.
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
@@ -91,7 +91,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-26T07-28-02Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-26T07-29-46Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
