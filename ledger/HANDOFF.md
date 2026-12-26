@@ -1,7 +1,7 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-26T22-51-14Z
-**HEAD:** `b4fda0ed` (`chore(kilo): checkpoint agent session`), == `origin/main` (clean, 0 ahead / 0 behind)
+**Timestamp:** 2026-12-26T22-51-36Z
+**HEAD:** `d3176874` (`chore(kilo): checkpoint agent session`), == `origin/main` (clean, 0 ahead / 0 behind)
 **Branch:** `main`
 **Working tree at handoff:** clean before this handoff's mirror updates; no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent). `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged.
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`). No open research task.
@@ -44,7 +44,7 @@ This handoff exists only because the current request explicitly asked for an ini
 
 ## Baseline verified at handoff time (2026-12-26T22:51Z)
 
-- HEAD `b4fda0ed` == `origin/main`; working tree clean before this handoff's mirror updates.
+- HEAD `d3176874` == `origin/main`; working tree clean before this handoff's mirror updates.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - `data/panel.parquet` absent/untracked (carried forward); do not treat as a missing tracked input.
 - Guards passing at handoff time: `check_golden_baseline.py`, `check_goldens_clean.py`, `check_data_coverage.py` all pass (re-run verbatim per the INITIAL TASK MESSAGE above).
