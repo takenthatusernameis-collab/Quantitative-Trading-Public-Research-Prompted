@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-26T22-52-56Z
-**HEAD:** `9a033134` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
+**Timestamp:** 2026-12-26T22-53-27Z
+**HEAD:** `0c703849` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
 **Branch:** `main`
 **Working tree at handoff:** clean before this handoff's mirror updates; no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent). `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged.
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`). No open research task.
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` (or use an isolated venv) before any driver, `check.sh`, or verification run.
 
-> **Supersession / staleness corrections:** this file supersedes every older `handoff_*_INITIAL_TASK.md`, `HANDOFF_*`, and `*_INITIAL_TASK*` file. In particular it supersedes `handoff_2026-12-26T22-51-58Z_INITIAL_TASK.md`, whose HEAD (`d3176874`) is now older than checkpoint `9a033134`, and whose "Files to Know" misidentified itself as `22-49-43Z`. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+> **Supersession / staleness corrections:** this file supersedes every older `handoff_*_INITIAL_TASK.md`, `HANDOFF_*`, and `*_INITIAL_TASK*` file. In particular it supersedes `handoff_2026-12-26T22-51-58Z_INITIAL_TASK.md`, whose HEAD (`d3176874`) is now older than checkpoint `0c703849`, and whose "Files to Know" misidentified itself as `22-49-43Z`. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 >
 > **Repo hygiene:** `handoff/` and `.handoff/` contain ~10,028 tracked legacy aliases/symlinks from prior sessions. This is historical clutter, not a source of truth. Do not add more generic aliases; the newest timestamped root file plus the two mirrors is the canonical path. Pruning legacy entries requires explicit approval.
 
@@ -44,9 +44,9 @@ This handoff exists only because the current request explicitly asked for an ini
 
 ---
 
-## Baseline verified at handoff time (2026-12-26T22-52Z)
+## Baseline verified at handoff time (2026-12-26T22-53Z)
 
-- HEAD `9a033134` == `origin/main`; working tree clean before this handoff's mirror updates.
+- HEAD `0c703849` == `origin/main`; working tree clean before this handoff's mirror updates.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - `data/panel.parquet` absent/untracked (carried forward); do not treat as a missing tracked input.
 - Guards passing at handoff time, verbatim:
@@ -108,7 +108,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-26T22-52-56Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-26T22-53-27Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
