@@ -1,57 +1,55 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-26T22-47-46Z
-**HEAD:** `821d08dc` (`chore(kilo): checkpoint agent session`), == `origin/main`
+**Timestamp:** 2026-12-26T22:48:09Z
+**HEAD:** `bc65823b` (`chore(kilo): checkpoint agent session`), == `origin/main` (clean, 0 ahead / 0 behind)
 **Branch:** `main`
-**Working tree:** clean; no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent)
-**Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
-**Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` before any driver or verification run.
+**Working tree at handoff:** clean before this handoff's mirror updates; no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent). `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged.
+**Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`). No open research task.
+**Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` (or use an isolated venv) before any driver, `check.sh`, or verification run.
 
-This file supersedes `handoff_2026-12-26T07-21-58Z_INITIAL_TASK.md` (and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors of that content). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+> **Staleness correction:** this file supersedes every older `handoff_*_INITIAL_TASK.md` / `HANDOFF_*` / `*_INITIAL_TASK*` file. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias. This file and the mirrored copies below are authoritative.
+
+---
+
+## INITIAL TASK MESSAGE — copy/paste for the next session
+
+Read `AGENTS.md` in full, then this file (or `ledger/HANDOFF.md`, mirrored identically). If the only task supplied is this handoff:
+
+1. Re-confirm `git status --short --branch` and current HEAD; check `.verify_snapshot/ACTIVE.json` for a live verification run.
+2. Re-run the three pure-SHA-256 guards and report the results verbatim:
+   ```bash
+   PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_golden_baseline.py
+   PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_goldens_clean.py
+   PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_data_coverage.py
+   ```
+3. Report that the handoff is current and **stop**. Do not create another handoff, run the verification suite, start new research, or invent work.
+
+If a different substantive task was supplied: provision dependencies first (`pip install -r requirements.txt`), re-run the three guards, check for a live `.verify_snapshot/`, then execute that task. Before experiment or verification work, run `SEED=42 bash scripts/check.sh` (or `make check`) as a prerequisite gate. Verification and new research only on explicit user request.
+
+Do not create another handoff for this request. Create one only when a new substantive task arrives or at the end of substantive work, and only if requested. Do not refresh merely because a handoff exists.
 
 ---
 
 ## STOP CONDITION — read before doing anything
 
-If the only task supplied to the next session is this handoff:
+If the only task supplied to the next session is this handoff: follow the INITIAL TASK MESSAGE above, re-confirm the clean tree and the three guards, report completion, and stop. Do not create another handoff, append a ledger research entry, run the verification suite, or invent work. If the user supplies a different substantive task, do that task instead; write a new handoff only at the end and only if requested.
 
-1. Confirm `git status --short --branch` and the three guards below still pass (they passed at this handoff's timestamp).
-2. Report that the handoff was written and **stop**.
-
-Do not create another handoff, append a ledger research entry, run the verification suite, or invent work. If the user supplies a different substantive task, do that task instead; write a new handoff only at the end and only if requested.
+---
 
 ## Loop control — avoid a refresh spiral
 
-This is a refresh written only because a new handoff request arrived. Do not refresh again merely because a prior handoff exists; create one only when a new substantive task arrives or at the end of substantive work, and only if requested. When writing, repoint generic aliases and sync mirrors (below), but do not revert them to force a clean tree; committing handoff files is optional and only if explicitly requested.
+This handoff exists only because the current request explicitly asked for an initial task message. It is the terminal artifact for that request. Do not refresh again merely because a prior handoff exists; create one only when a new substantive task arrives or at the end of substantive work, and only if requested. When writing, repoint generic aliases and sync mirrors, but do not revert them to force a clean tree; committing handoff files is optional and only if explicitly requested.
 
-## START HERE — clear initial task for the next session
+---
 
-1. Read `AGENTS.md` in full before touching anything. Then read this file (canonical) or `ledger/HANDOFF.md` (mirror). Ignore every other `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file and every stale alias; the newest timestamped file at repo root is authoritative.
-2. Determine whether a substantive task was supplied with this handoff:
-   - If the only task is this handoff: re-confirm the clean tree and the three guards, report completion and stop.
-   - If a different substantive task was supplied: proceed with that task after the baseline check below.
-3. Baseline check before any dependent work:
-   - Confirm `git status --short --branch` and current HEAD; check `.verify_snapshot/ACTIVE.json` — if present, verify whether its pid is live before starting anything that writes `experiments/`.
-   - Re-run the three pure-SHA-256 guards and record results verbatim:
-     ```
-     PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_golden_baseline.py
-     PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_goldens_clean.py
-     PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_data_coverage.py
-     ```
-   - Provision dependencies first: system Python 3.12.3 has **no numpy**; use an isolated venv or `pip install -r requirements.txt`.
-4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
-5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
+## Baseline verified at handoff time (2026-12-26T22:48Z)
 
-## Baseline verified at handoff time (2026-12-26T22-48Z)
-
-- HEAD `821d08dc` == `origin/main`; working tree clean.
-- Guards just re-run and passing:
-  - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
-  - `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
-  - `check_data_coverage.py` → ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED
+- HEAD `bc65823b` == `origin/main`; working tree clean before this handoff's mirror updates.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
-- `data/panel.parquet` absent/untracked (carried forward); do not treat as missing tracked input.
-- HEAD `821d08dc` is an agent-session checkpoint commit (alias/handoff pointer changes), not a research/source change. The prior 01:26 handoff and its mirrors are tracked in that commit.
+- `data/panel.parquet` absent/untracked (carried forward); do not treat as a missing tracked input.
+- Guards passing at handoff time: `check_golden_baseline.py`, `check_goldens_clean.py`, `check_data_coverage.py` all pass (re-run verbatim per the INITIAL TASK MESSAGE above).
+
+---
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
@@ -63,7 +61,9 @@ SEED=42 bash scripts/check.sh
 make check
 ```
 
-This is a prerequisite gate — do not proceed to experiment runs until `check.sh` passes. Note: `check.sh` includes `verify_convention_robustness.py` and tests that need the dependency stack; system Python lacks numpy, so provision it first.
+This is a prerequisite gate — do not proceed to experiment runs until `check.sh` passes. It requires the dependencies listed above.
+
+---
 
 ## Verification Commands
 
@@ -77,6 +77,8 @@ SEED=42 python3 run_all_verification.py --restore-only   # recover interrupted r
 
 Expected extended result: all 18 extended drivers reproduce with **0 differences** (last measured 2026-11-23T05:17Z, numpy 2.5.4 / scipy 1.18.1). Do **not** re-pin goldens to silence drift — none remains; re-pin only for a deliberate code change recorded in the ledger first (E050 precedent).
 
+---
+
 ## Key Invariants
 
 1. Never leave verification half-finished — recover via `run_all_verification.py --restore-only` or `git checkout -- experiments/`.
@@ -89,14 +91,18 @@ Expected extended result: all 18 extended drivers reproduce with **0 differences
 8. Security: never commit secrets/keys.
 9. Durability: timestamped file at repo root + `ledger/HANDOFF.md` and `kilo_handoff.md` mirrors + repointed generic aliases; no substantive change = no new handoff.
 
+---
+
 ## Post-handoff working-tree state
 
 This handoff is intentionally left uncommitted (no commit was requested). The tree is dirty only by the new timestamped handoff file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases; `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged; the three SHA guards pass. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks.
 
+---
+
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-26T22-47-46Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-26T22-48-09Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
@@ -106,6 +112,8 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 - `scripts/repoint_handoff.py <new-handoff>` (repoint generic aliases; run from repo root)
 - `run_all_verification.py`
 - `scripts/check_golden_baseline.py`, `scripts/check_goldens_clean.py`, `scripts/check_data_coverage.py`
+
+---
 
 ## Handoff instruction
 
