@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-27T01-59-14Z
-**HEAD:** `cf39f891` (`chore(kilo): checkpoint agent session`), == `origin/main` (clean, 0 ahead / 0 behind)
+**Timestamp:** 2026-12-27T02-00-03Z
+**HEAD:** `fdd2ab5e` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
 **Branch:** `main`
-**Working tree at handoff:** clean before this handoff's mirror updates; no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent). `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged.
+**Working tree at handoff:** clean before this handoff's mirror/alias updates; no live verification (`.verify_snapshot/` and `.verify_reports/` absent). `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged.
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`). No open research task.
-**Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` (or use an isolated venv) before any driver, `check.sh`, or verification run.
+**Dependencies:** NOT importable in system Python 3.12.3 (`numpy`, `pandas`, `scipy`, `pyarrow`, `statsmodels`, `yfinance` all MISSING). Run `pip install -r requirements.txt` (or use an isolated venv) before any driver, `check.sh`, or verification run.
 
-> **Staleness correction:** this file supersedes every older `handoff_*_INITIAL_TASK.md` / `HANDOFF_*` / `*_INITIAL_TASK*` file. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias. This file and the mirrored copies below are authoritative.
+> **Supersession / staleness correction:** this file supersedes every older `handoff_*_INITIAL_TASK.md`, `HANDOFF_*`, and `*_INITIAL_TASK*` file. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias. This one re-verifies HEAD as `fdd2ab5e` (the prior `01-59-14Z` handoff) and re-syncs the mirrors and generic aliases. It supersedes `handoff_2026-12-27T01-59-14Z_INITIAL_TASK.md` and `handoff_2026-12-27T01-58-03Z_INITIAL_TASK.md`.
 
 ---
 
@@ -42,12 +42,15 @@ This handoff exists only because the current request explicitly asked for an ini
 
 ---
 
-## Baseline verified at handoff time (2026-12-27T01-59Z)
+## Baseline verified at handoff time (2026-12-27T02-00Z)
 
-- HEAD `cf39f891` == `origin/main`; working tree clean before this handoff's mirror updates.
+- HEAD `fdd2ab5e` == `origin/main`; working tree clean before this handoff's mirror/alias updates.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
-- `data/panel.parquet` absent/untracked (carried forward); do not treat as a missing tracked input.
-- Guards passing at handoff time: `check_golden_baseline.py`, `check_goldens_clean.py`, `check_data_coverage.py` all pass (re-run verbatim per the INITIAL TASK MESSAGE above).
+- `data/panel.parquet` absent/untracked (carried forward); do not treat as a missing tracked input. The pinned 2026-10-12 and 2026-10-11 vintages in `data/` remain tracked and unchanged.
+- Guards passing at handoff time, verbatim:
+  - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT`
+  - `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD`
+  - `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED`
 
 ---
 
@@ -90,19 +93,20 @@ Expected extended result: all 18 extended drivers reproduce with **0 differences
 7. CI: `.github/workflows/verification-gate.yml` cannot be created by agents; a maintainer must create the real workflow from `.github/workflow-templates/verification-gate.yml` via the GitHub UI.
 8. Security: never commit secrets/keys.
 9. Durability: timestamped file at repo root + `ledger/HANDOFF.md` and `kilo_handoff.md` mirrors + repointed generic aliases; no substantive change = no new handoff.
+10. Handoff history: ~1,957 tracked entries under `handoff/` (plus ~1,498 under `.handoff/`) from prior sessions. Historical clutter, not a source of truth. The newest timestamped root file plus the two mirrors is canonical. Do not add new aliases or prune history without explicit approval.
 
 ---
 
 ## Post-handoff working-tree state
 
-This handoff is intentionally left uncommitted (no commit was requested). The tree is dirty only by the new timestamped handoff file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases; `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged; the three SHA guards pass. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks.
+This handoff was written at the user's explicit request. It is intentionally left uncommitted (no commit was requested). The tree is dirty only by the new timestamped handoff file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases; `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged; the three SHA guards pass. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks. The harness may checkpoint the tree automatically.
 
 ---
 
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-27T01-59-14Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-27T02-00-03Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
@@ -112,6 +116,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 - `scripts/repoint_handoff.py <new-handoff>` (repoint generic aliases; run from repo root)
 - `run_all_verification.py`
 - `scripts/check_golden_baseline.py`, `scripts/check_goldens_clean.py`, `scripts/check_data_coverage.py`
+- Legacy clutter: `handoff/` and `.handoff/` alias trees — historical only, not authoritative.
 
 ---
 
