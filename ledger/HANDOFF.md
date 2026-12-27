@@ -1,8 +1,8 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-27T15-41-26Z
+**Timestamp (UTC):** 2026-12-27T15-42-03Z
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
-**Branch/HEAD:** `main` at `b1cdfc3ee6fd895fb3da06a72d3df37984b7a9e4` (checkpoint commit), equal to `origin/main` (0 commits ahead/behind)
+**Branch/HEAD:** `main` at `6f373fb5e7f1b799df3049f7c63d44286448fcf8` (checkpoint commit), equal to `origin/main` (0 commits ahead/behind)
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 **Working tree:** clean before this handoff's writes; this handoff, its canonical copy at `ledger/HANDOFF.md`, and generic aliases are uncommitted (no commit was requested).
 **No live verification:** `.verify_snapshot/` and `.verify_reports/` absent.
@@ -13,7 +13,7 @@ This handoff was created at the user's explicit request: *"Leave a timestamped c
 
 Read `AGENTS.md` in full, then this file. If the only task supplied is this handoff:
 
-1. Re-confirm `git status --short --branch` and current HEAD (`b1cdfc3ee6fd895fb3da06a72d3df37984b7a9e4`); confirm `.verify_snapshot/` is absent (no run in progress).
+1. Re-confirm `git status --short --branch` and current HEAD (`6f373fb5e7f1b799df3049f7c63d44286448fcf8`); confirm `.verify_snapshot/` is absent (no run in progress).
 2. Provision dependencies first (`pip install -r requirements.txt`; numpy/pandas/scipy/pyarrow/statsmodels/yfinance are NOT importable in system Python 3.12.3).
 3. Re-run the three pure-SHA-256 guards and report verbatim:
    ```bash
