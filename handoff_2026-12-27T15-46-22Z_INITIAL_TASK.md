@@ -1,79 +1,49 @@
-# Durable Handoff — Initial Task for Next Agentic Work Session
+# Durable Handoff — Quantitative-Trading-Public-Research-Prompted
 
-**Timestamp (UTC):** 2026-12-27T15-46-22Z
-**Repository:** `Quantitative-Trading-Public-Research-Prompted`
-**Branch/HEAD:** `main` at `402b07345a9057177f32e296f0103335524efb7e` (checkpoint commit), equal to `origin/main` (0 commits ahead/behind)
-**Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Working tree:** clean in source, experiments, ledger baselines, and pinned data after restoring 12 modified tracked `__pycache__/*.pyc` files to HEAD. The only modifications are this handoff, its canonical copy at `ledger/HANDOFF.md`, and repointed pre-existing handoff aliases (all uncommitted; no commit was requested).
-**No live verification:** `.verify_snapshot/` and `.verify_reports/` absent.
+**Created:** 2026-12-27T20:13:46Z
+**Session:** previous agentic work session ended cleanly.
 
-## Initial task for the next session (CLEAR)
+## Current state
 
-This handoff was created at the user's explicit request: *"Leave a timestamped clear initial task message for the next agentic work session in a durable handoff."* There is **no new research or verification task**.
+- Working tree is clean (`git status --short` returned nothing).
+- HEAD commit: `64308adf chore(kilo): checkpoint agent session`.
+- Repo is a quantitative-strategy research project on 2014–2026 US equities, futures, and macro data (research phase complete, E001–E043).
 
-Read `AGENTS.md` in full, then this file. If the only task supplied is this handoff:
+## Baseline integrity (read before running the suite)
 
-1. Re-confirm `git status --short --branch` and current HEAD (`402b07345a9057177f32e296f0103335524efb7e`); confirm `.verify_snapshot/` is absent (no run in progress).
-2. Provision dependencies first if needed (`pip install -r requirements.txt`; system Python 3.12.3 does not have numpy/pandas/scipy/pyarrow/statsmodels/yfinance importable).
-3. Re-run the three pure-SHA-256 guards and report verbatim:
-   ```bash
-   PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_golden_baseline.py
-   PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_goldens_clean.py
-   PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_data_coverage.py
-   ```
-4. Report that the handoff is current and **stop**. Do not create another handoff, rewrite `ledger/HANDOFF.md`, add aliases, run the verification suite, start new research, or invent work.
+`experiments/*.json` are committed research artifacts. The verification suite overwrites them while re-running drivers and restores them afterwards — **never leave a verification run half-finished**, and never commit verification output.
 
-If a different substantive task is supplied: provision dependencies first, re-run the three guards, check for a live `.verify_snapshot/`, then execute that task. Before experiment or verification work, run `SEED=42 bash scripts/check.sh` (or `make check`) as a prerequisite gate.
+- `scripts/check.sh` runs `check_goldens_clean.py` (step 0.5c) and `check_golden_baseline.py` (step 0.5d).
+- A live verification run is reported, not failed.
+- Recovery: `SEED=42 python3 run_all_verification.py --restore-only` (or `git checkout -- experiments/`).
+- Replacing an artifact requires re-pinning (`python3 scripts/check_golden_baseline.py --update`) and recording in `ledger/RESEARCH_LEDGER.md`.
 
-**Loop warning:** this repository has a documented runaway handoff-refresh loop (ledger E652–E822). At this handoff: **3,574** root `handoff_*_INITIAL_TASK.md` files (3,573 prior plus this file), **11,174** tracked handoff-like files, and **1,742** symlinks (179 root, 110 in `.kilo/`). This file is another instance (E823-era), created only because the user explicitly asked for it. Do not create a further handoff, rewrite `ledger/HANDOFF.md`, or add aliases as a substitute for doing the supplied task. If the only task is this handoff, stop after reporting.
+## Quick verification commands (always use `SEED=42`)
 
-**Proposed cleanup (NOT executed; needs explicit user direction):** prune the thousands of superseded timestamped `handoff_*_INITIAL_TASK.md` files (keep the newest few plus `ledger/HANDOFF.md`), then prune the generic aliases, after backing up and confirming no task references them. Do not do this unilaterally.
+- Convention robustness only (~seconds, offline): `SEED=42 bash scripts/check.sh` or `make check`
+- Quick full verification (~8 min): `SEED=42 python3 run_all_verification.py` or `make verify-quick`
+- Extended (~21 min): `SEED=42 python3 run_all_verification.py --extended`
+- Full (~15 min): `SEED=42 python3 run_all_verification.py --full`
+- Skip slow steps: `SEED=42 python3 run_all_verification.py --skip-slow`
 
-## Baseline verified at handoff time (2026-12-27T15-46Z)
+## Key conventions
 
-- HEAD `402b0734` equals `origin/main`; no source/experiment/baseline/data changes (12 modified tracked `__pycache__/*.pyc` files were restored to HEAD). The only working-tree changes are this handoff, its canonical copy, and repointed aliases. This file supersedes `handoff_2026-12-27T15-43-03Z_INITIAL_TASK.md`.
-- The three pure-SHA-256 guards all pass (no numpy needed):
-  - `check_golden_baseline.py`: **ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT**
-  - `check_goldens_clean.py`: **ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD**
-  - `check_data_coverage.py`: **ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED**
-- `.verify_snapshot/ACTIVE.json`, `.verify_snapshot/`, and `.verify_reports/` absent (no run in progress).
-- `experiments/*.json`, `ledger/golden_baseline.json`, `ledger/data_baseline.json`, and pinned `data/` inputs unchanged.
-- Research phase CLOSED (E001–E043); surviving validated strategies are in `ledger/RESEARCH_LEDGER.md` (last entry E822). E042 is PARTIAL 4/5, E042b REJECTED 4/5, E041 REJECTED 3/5. E049/E050 optimizer determinism is closed. No open research task.
-- This session created this durable handoff, copied it to the canonical `ledger/HANDOFF.md`, and repointed the pre-existing root and `.kilo` handoff aliases (no new alias names); no ledger entry, no code, experiments, ledger entries, baselines, or pinned data modified. All changes uncommitted.
+- Use `SEED=42` for walk-forward + placebo RNG.
+- Python 3; no separate linter — run `python3 -m py_compile` on changed files.
+- Close-to-close is the v1.2.3 primary convention; overnight decomposition reported alongside.
+- Drivers live in `experiments/`; core lib in `src/`.
+- `cvxpy`/`cvxopt` optional; portfolio optimizer falls back to `scipy.optimize`.
+- Data: cached parquet in `data/` (gitignored except pinned 2026-10-12 / 2026-10-11 vintages). `QUANT_RESEARCH_OFFLINE=1` in verification suite — missing cache fails hard. Add inputs by committing + `python3 scripts/check_data_coverage.py --update`.
 
-## Key invariants
+## Next agentic work session — initial task
 
-1. Seed: always `SEED=42`.
-2. Never leave verification half-finished — recover via `run_all_verification.py --restore-only` or `git checkout -- experiments/`.
-3. Never commit driver verification output over canonical goldens (`experiments/*.json`).
-4. Never re-pin `ledger/golden_baseline.json` or `ledger/data_baseline.json` to silence drift — re-pin only for a deliberate code change recorded in the ledger first (E050 precedent).
-5. CI workflow `.github/workflows/verification-gate.yml` cannot be created by agents; a maintainer must create it via the GitHub UI from `.github/workflow-templates/verification-gate.yml`.
-6. Security: never commit secrets/keys; never log secrets.
-7. Closed — do not reopen: E049/E050 optimizer determinism; E041/E042 ill-conditioned-QP drift (~1-ulp).
+No task is currently queued. When ready to begin the next session:
 
-## Key references
+1. Read `HANDOFF.md` and `AGENTS.md` fully.
+2. Check `git status` to confirm a clean working tree.
+3. Run `SEED=42 bash scripts/check.sh` to confirm baseline integrity before making changes.
+4. Pick a concrete task (bug fix, refactor, new experiment driver, or verification improvement).
+5. Make changes, run `python3 -m py_compile` on changed files, then run the relevant verification command.
+6. Do NOT commit unless explicitly asked by the user.
 
-- `AGENTS.md` — commands, reproducibility, baseline/guard invariants
-- `ledger/RESEARCH_LEDGER.md` — dispositions and open items (last entry E822)
-- `ledger/HANDOFF.md` — canonical copy of this handoff (tracked; updated in place on refresh)
-- `ledger/golden_baseline.json`, `ledger/data_baseline.json` — pinned fingerprints
-- `experiments/*.json` — canonical research artifacts
-- `scripts/check.sh`, `scripts/check_golden_baseline.py`, `scripts/check_goldens_clean.py`, `scripts/check_data_coverage.py`, `run_all_verification.py`
-
-## Supersession
-
-This file supersedes `handoff_2026-12-27T15-43-03Z_INITIAL_TASK.md` and its copy at `ledger/HANDOFF.md` (both retained for history). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative. This session created this durable handoff only; no code, experiments, ledger entries, baselines, or pinned data were modified.
-
-## Verification commands
-
-```bash
-SEED=42 bash scripts/check.sh                 # fast guards (~seconds)
-SEED=42 python3 run_all_verification.py       # quick (~8 min)
-SEED=42 python3 run_all_verification.py --extended # ~21 min, 26 drivers
-SEED=42 python3 run_all_verification.py --full      # ~15 min
-SEED=42 python3 run_all_verification.py --restore-only   # recover interrupted run
-```
-
-## Handoff instruction
-
-Next agentic session: open `AGENTS.md`, then this file. If the only task supplied is this handoff, re-confirm the clean tree, the current HEAD, and the three guards, report completion, and stop; otherwise act on the user's substantive request.
+**Handoff complete.** Nothing is in progress; the repo is in a clean, verifiable state.
