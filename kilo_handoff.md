@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-27T23-56-05Z
-**HEAD:** `7c15ddbc` (`chore(kilo): checkpoint agent session`), == `origin/main`
+**Timestamp:** 2026-12-27T23-56-26Z
+**HEAD:** `3030afd7` (`chore(kilo): checkpoint agent session`), == `origin/main`
 **Branch:** `main`
 **Working tree:** clean; no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent)
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` before any driver or verification run.
 
-This file supersedes `handoff_2026-12-27T23-52-37Z_INITIAL_TASK.md` (and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors of that content). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2026-12-27T23-54-17Z_INITIAL_TASK.md` (and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors of that content). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -44,8 +44,7 @@ This is a refresh written only because a new handoff request arrived. Do not ref
 
 ## Baseline verified at handoff time (2026-12-27T23-56Z)
 
-- HEAD `7c15ddbc` == `origin/main`; working tree clean.
-- `7c15ddbc` is an agent-session checkpoint commit (generic `next_session_*` alias/handoff pointer changes only); `experiments/` unchanged vs `1427587b`, so the golden baseline is unaffected.
+- HEAD `3030afd7` == `origin/main`; working tree clean.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - `data/panel.parquet` absent/untracked (carried forward); do not treat as missing tracked input.
 
@@ -71,8 +70,6 @@ SEED=42 python3 run_all_verification.py --full      # ~15 min, E042 n_sim=50 + 9
 SEED=42 python3 run_all_verification.py --restore-only   # recover interrupted run
 ```
 
-Expected extended result: all 18 extended drivers reproduce with **0 differences** (last measured 2026-11-23T05:17Z, numpy 2.5.4 / scipy 1.18.1). Do **not** re-pin goldens to silence drift — none remains; re-pin only for a deliberate code change recorded in the ledger first (E050 precedent).
-
 ## Key Invariants
 
 1. Never leave verification half-finished — recover via `run_all_verification.py --restore-only` or `git checkout -- experiments/`.
@@ -92,7 +89,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-27T23-56-05Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-27T23-56-26Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
