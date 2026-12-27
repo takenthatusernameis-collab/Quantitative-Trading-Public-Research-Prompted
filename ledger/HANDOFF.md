@@ -1,15 +1,15 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-27T01-57-32Z
-**HEAD:** `e3502941` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
+**Timestamp:** 2026-12-27T01-58-03Z
+**HEAD:** `64962d20` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
 **Branch:** `main`
-**Working tree at handoff:** clean before this handoff's mirror updates; no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent). `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged.
-**Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`). No open research task.
-**Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` (or use an isolated venv) before any driver, `check.sh`, or verification run.
+**Working tree at handoff:** clean before this handoff's mirror/alias updates; no live verification (`.verify_snapshot/`, `.verify_reports/` absent). `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged.
+**Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`). No open research task. E049/E050 closed the E042-lead solver branch and the E041/E042 ill-conditioned-QP drift (0 differences).
+**Dependencies:** NOT importable in system Python 3.12.3 (`numpy`, `pandas`, `scipy`, `pyarrow`, `statsmodels`, `yfinance` all MISSING). Run `pip install -r requirements.txt` (or use an isolated venv) before any driver, `check.sh`, or verification run.
 
-> **Supersession / staleness corrections:** this file supersedes every older `handoff_*_INITIAL_TASK.md`, `HANDOFF_*`, and `*_INITIAL_TASK*` file. In particular it supersedes `handoff_2026-12-26T22-53-27Z_INITIAL_TASK.md`, whose HEAD (`d3176874`) is now older than checkpoint `e3502941`, and whose "Files to Know" misidentified itself as `22-49-43Z`. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+> **Supersession / staleness corrections:** this file supersedes every older `handoff_*_INITIAL_TASK.md`, `HANDOFF_*`, and `*_INITIAL_TASK*` file. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias. It supersedes `handoff_2026-12-27T01-57-32Z_INITIAL_TASK.md` (same content, older timestamp; this one re-verified HEAD as `64962d20`, guards passing, and re-synced the mirrors).
 >
-> **Repo hygiene:** `handoff/` and `.handoff/` contain ~10,028 tracked legacy aliases/symlinks from prior sessions. This is historical clutter, not a source of truth. Do not add more generic aliases; the newest timestamped root file plus the two mirrors is the canonical path. Pruning legacy entries requires explicit approval.
+> **Repo hygiene:** `handoff/` and `.handoff/` contain ~10,028 tracked legacy aliases/symlinks from prior sessions. This is historical clutter, not a source of truth. Do not add new generic aliases or prune legacy entries without explicit approval. Generic aliases are repointed here; the newest timestamped root file plus the two mirrors is the canonical path.
 
 ---
 
@@ -44,11 +44,11 @@ This handoff exists only because the current request explicitly asked for an ini
 
 ---
 
-## Baseline verified at handoff time (2026-12-26T22-53Z)
+## Baseline verified at handoff time (2026-12-27T01-58Z)
 
-- HEAD `e3502941` == `origin/main`; working tree clean before this handoff's mirror updates.
+- HEAD `64962d20` == `origin/main`; working tree clean before this handoff's mirror/alias updates.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
-- `data/panel.parquet` absent/untracked (carried forward); do not treat as a missing tracked input.
+- `data/panel.parquet` absent/untracked (carried forward); do not treat as a missing tracked input. The pinned 2026-10-12 and 2026-10-11 vintages in `data/` remain tracked and unchanged.
 - Guards passing at handoff time, verbatim:
   - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT`
   - `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD`
@@ -66,7 +66,7 @@ SEED=42 bash scripts/check.sh
 make check
 ```
 
-This is a prerequisite gate — do not proceed to experiment runs until `check.sh` passes. It requires the dependencies listed above.
+This is a prerequisite gate — do not proceed to experiment runs until `check.sh` passes. It requires the dependencies installed first.
 
 ---
 
@@ -108,7 +108,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-27T01-57-32Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-27T01-58-03Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
