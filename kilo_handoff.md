@@ -1,6 +1,6 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-27T02-00-03Z
+**Timestamp:** 2026-12-27T02-00-28Z
 **HEAD:** `fdd2ab5e` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
 **Branch:** `main`
 **Working tree at handoff:** clean before this handoff's mirror/alias updates; no live verification (`.verify_snapshot/` and `.verify_reports/` absent). `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged.
@@ -106,7 +106,7 @@ This handoff was written at the user's explicit request. It is intentionally lef
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-27T02-00-03Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-27T02-00-28Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
