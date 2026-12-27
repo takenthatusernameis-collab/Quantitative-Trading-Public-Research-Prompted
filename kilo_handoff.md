@@ -1,17 +1,19 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-27T02-03-14Z
-**HEAD:** `a33dcbfb` (`chore(kilo): checkpoint agent session`), 1 ahead of `origin/main`
+**Timestamp:** 2026-12-27T02-04-03Z
+**HEAD:** `6aeaf259` (`chore(kilo): checkpoint agent session`), equal to `origin/main` (0 commits ahead)
 **Branch:** `main`
 **Working tree at handoff:** clean before this handoff's mirror/alias updates; no live verification (`.verify_snapshot/` and `.verify_reports/` absent). `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged.
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`). No open research task.
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy`, `pandas`, `scipy`, `pyarrow`, `statsmodels`, `yfinance` all MISSING). Run `pip install -r requirements.txt` (or use an isolated venv) before any driver, `check.sh`, or verification run.
 
-> **Supersession / staleness correction:** this file supersedes every older `handoff_*_INITIAL_TASK.md`, `HANDOFF_*`, and `*_INITIAL_TASK*` file. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias. This one re-verifies HEAD as `a33dcbfb` (1 ahead of `origin/main`) and re-syncs the mirrors and generic aliases. It supersedes `handoff_2026-12-27T02-02-44Z_INITIAL_TASK.md`.
+> **Supersession / staleness correction:** this file supersedes every older `handoff_*_INITIAL_TASK.md`, `HANDOFF_*`, and `*_INITIAL_TASK*` file. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias. This one re-verifies HEAD as `6aeaf259` (equal to `origin/main`) and re-syncs the mirrors and generic aliases. It supersedes `handoff_2026-12-27T02-03-14Z_INITIAL_TASK.md`, which is now stale: it recorded HEAD `a33dcbfb` and "1 ahead of origin/main", but HEAD has since advanced to `6aeaf259`, equal to `origin/main`.
 
 ---
 
 ## INITIAL TASK MESSAGE — copy/paste for the next session
+
+This handoff was created at the user's explicit request: *"Leave a timestamped clear initial task message for the next agentic work session in a durable handoff."* That request is handoff-only. There is no new research or verification task.
 
 Read `AGENTS.md` in full, then this file (or `ledger/HANDOFF.md`, mirrored identically). If the only task supplied is this handoff:
 
@@ -42,15 +44,16 @@ This handoff exists only because the current request explicitly asked for an ini
 
 ---
 
-## Baseline verified at handoff time (2026-12-27T02-00Z)
+## Baseline verified at handoff time (2026-12-27T02-04Z)
 
-- HEAD `a33dcbfb`, 1 ahead of `origin/main`; working tree clean before this handoff's mirror/alias updates.
+- HEAD `6aeaf259`, equal to `origin/main` (0 commits ahead); working tree clean before this handoff's mirror/alias updates.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - `data/panel.parquet` absent/untracked (carried forward); do not treat as a missing tracked input. The pinned 2026-10-12 and 2026-10-11 vintages in `data/` remain tracked and unchanged.
 - Guards passing at handoff time, verbatim:
   - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT`
   - `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD`
   - `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED`
+- The full `SEED=42 bash scripts/check.sh` gate was **not** executed in this session because the required Python dependencies are not installed. Its pure-SHA component is the three guards above, which pass. Do not treat a missing dependency as a repository defect; provision them before running `check.sh`.
 
 ---
 
@@ -71,7 +74,7 @@ This is a prerequisite gate — do not proceed to experiment runs until `check.s
 ## Verification Commands
 
 ```bash
-SEED=42 bash scripts/check.sh                 # fast (~seconds): goldens clean, golden baseline, data coverage, optimizer determinism
+SEED=42 bash scripts/check.sh                 # fast (~seconds): goldens clean, golden baseline, data coverage, optimizer determinism, convention robustness
 SEED=42 python3 run_all_verification.py       # quick (~8 min)
 SEED=42 python3 run_all_verification.py --extended # ~21 min, 26 drivers, numeric_tol=1e-4
 SEED=42 python3 run_all_verification.py --full      # ~15 min, E042 n_sim=50 + 96-config grid
@@ -106,7 +109,7 @@ This handoff was written at the user's explicit request. It is intentionally lef
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-27T02-03-14Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-27T02-04-03Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
