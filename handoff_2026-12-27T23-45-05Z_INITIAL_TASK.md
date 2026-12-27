@@ -1,0 +1,60 @@
+# Durable Handoff — Initial Task for Next Agentic Work Session
+
+**Timestamp (UTC):** 2026-12-27T23:45:05Z
+**Repository:** `Quantitative-Trading-Public-Research-Prompted`
+**Branch/HEAD:** `main` at `d71696216efb54153d55771940aea835967e16ef`, equal to `origin/main` (0 commits ahead/behind)
+**Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
+**Working tree:** clean (no source/data/ledger modifications)
+**No live verification:** `.verify_snapshot/` and `.verify_reports/` absent.
+
+## Initial task for the next session (CLEAR)
+
+This handoff was created at the user's explicit request: *"Leave a timestamped clear initial task message for the next agentic work session in a durable handoff."* There is **no new research or verification task**.
+
+Read `AGENTS.md` in full, then this file. If the only task supplied is this handoff:
+
+1. Re-confirm `git status --short --branch` and current HEAD (`d71696216efb54153d55771940aea835967e16ef`); confirm `.verify_snapshot/` is absent (no run in progress).
+2. Provision dependencies if needed (`pip install -r requirements.txt`; numpy/pandas/scipy/pyarrow/statsmodels/yfinance are NOT importable in system Python 3.12.3).
+3. Re-run the three pure-SHA-256 guards and report verbatim:
+   ```bash
+   PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_golden_baseline.py
+   PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_goldens_clean.py
+   PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_data_coverage.py
+   ```
+4. Report that the handoff is current and **stop**. Do not create another handoff, run the verification suite, start new research, or invent work.
+
+If a different substantive task is supplied: provision dependencies first, re-run the three guards, check for a live `.verify_snapshot/`, then execute that task. Before experiment or verification work, run `SEED=42 bash scripts/check.sh` (or `make check`) as a prerequisite gate.
+
+## Baseline verified at handoff time (2026-12-27T23:45Z)
+
+- HEAD `d716962`, equal to `origin/main`; working tree clean.
+- `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
+- `experiments/*.json`, `ledger/golden_baseline.json`, `ledger/data_baseline.json`, and pinned `data/` inputs unchanged.
+- Research phase CLOSED (E001–E043); surviving validated strategies in `ledger/RESEARCH_LEDGER.md`. No open research task.
+- Dependencies are **not** importable in system Python 3.12.3 (`ModuleNotFoundError: No module named 'numpy'`). The three guards are pure SHA-256 and pass without them; any experiment/verification run needs `pip install -r requirements.txt` first.
+
+## Key invariants
+
+1. Seed: always `SEED=42`.
+2. Never leave verification half-finished — recover via `run_all_verification.py --restore-only` or `git checkout -- experiments/`.
+3. Never commit driver verification output over canonical goldens (`experiments/*.json`).
+4. Never re-pin `ledger/golden_baseline.json` or `ledger/data_baseline.json` to silence drift — re-pin only for a deliberate code change recorded in the ledger first (E050 precedent).
+5. CI workflow `.github/workflows/verification-gate.yml` cannot be created by agents; a maintainer must create it via the GitHub UI from `.github/workflow-templates/verification-gate.yml`.
+6. Security: never commit secrets/keys; never log secrets.
+7. Closed — do not reopen: E049/E050 optimizer determinism; E041/E042 ill-conditioned-QP drift (~1-ulp).
+
+## Key references
+
+- `AGENTS.md` — commands, reproducibility, baseline/guard invariants
+- `ledger/RESEARCH_LEDGER.md` — dispositions and open items
+- `ledger/golden_baseline.json`, `ledger/data_baseline.json` — pinned fingerprints
+- `experiments/*.json` — canonical research artifacts
+- `scripts/check.sh`, `run_all_verification.py`
+
+## Supersession
+
+This file supersedes prior handoff artifacts operationally (retained for history). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative. Tracked root symlink aliases may be stale; ignore them and use this newest timestamped file. This session created this durable handoff only; no code, experiments, ledgers, baselines, or canonical artifacts were modified, and this file is intentionally not committed (no commit was requested).
+
+## Handoff instruction
+
+Next agentic session: open `AGENTS.md`, then this newest timestamped handoff file. If the only task supplied is this handoff, re-confirm the clean tree and the three guards, report completion, and stop; otherwise act on the user's substantive request.
