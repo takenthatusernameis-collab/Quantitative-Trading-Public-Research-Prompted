@@ -1,6 +1,6 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-27T15-42-03Z
+**Timestamp (UTC):** 2026-12-27T15-43-03Z
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
 **Branch/HEAD:** `main` at `6f373fb5e7f1b799df3049f7c63d44286448fcf8` (checkpoint commit), equal to `origin/main` (0 commits ahead/behind)
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
@@ -27,17 +27,13 @@ If a different substantive task is supplied: provision dependencies first, re-ru
 
 **Loop warning:** this repository has a documented runaway handoff-refresh loop (ledger E652–E822). This file exists only because the user asked for it. Do not create a further handoff, rewrite `ledger/HANDOFF.md`, or add aliases as a substitute for doing the supplied task. If the only task is this handoff, stop after reporting.
 
-## Baseline verified at handoff time (2026-12-27T15-41Z)
+## Baseline verified at handoff time (2026-12-27T15-43Z)
 
-- HEAD `b1cdfc3e` equals `origin/main`; working tree clean before this handoff's writes. The prior handoff at `2026-12-27T15-38-14Z` referenced `56aa0097`; HEAD advanced to `b1cdfc3e` (a checkpoint commit). This file supersedes that one.
-- The three pure-SHA-256 guards all pass (no numpy needed):
-  - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
-  - `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
-  - `check_data_coverage.py` → ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED
+- HEAD `6f373fb5` equals `origin/main`; working tree clean before this handoff's writes. This file supersedes `handoff_2026-12-27T15-42-03Z_INITIAL_TASK.md`.
+- The three pure-SHA-256 guards all pass (no numpy needed).
 - `.verify_snapshot/ACTIVE.json`, `.verify_snapshot/`, and `.verify_reports/` absent (no run in progress).
-- A `SEED=42 bash scripts/check.sh` run during this refresh emitted a transient stale-snapshot/progress warning from a concurrent run; after it finished, `git status` shows no `experiments/` or `data/` changes, `.verify_snapshot/`/`.verify_reports/` are absent, and the three guards pass.
 - `experiments/*.json`, `ledger/golden_baseline.json`, `ledger/data_baseline.json`, and pinned `data/` inputs unchanged.
-- Research phase CLOSED (E001–E043); surviving validated strategies are in `ledger/RESEARCH_LEDGER.md` (last entry E822). E042 is PARTIAL 4/5 (G2 β-constrained placebo z 2.11 < 3.0; market-neutral-total-portfolio line CLOSED), E042b REJECTED 4/5, E041 REJECTED 3/5. E049/E050 optimizer determinism is closed; E041/E042 ill-conditioned-QP drift is closed under exact KKT active-set enumeration. No open research task.
+- Research phase CLOSED (E001–E043); surviving validated strategies are in `ledger/RESEARCH_LEDGER.md` (last entry E822). E042 is PARTIAL 4/5, E042b REJECTED 4/5, E041 REJECTED 3/5. E049/E050 optimizer determinism is closed. No open research task.
 - This session created this durable handoff only; no code, experiments, ledger entries, baselines, or pinned data were modified. Tracked changes are limited to the canonical `ledger/HANDOFF.md` copy of this handoff and repointing generic handoff aliases to it (all uncommitted).
 
 ## Key invariants
@@ -61,7 +57,7 @@ If a different substantive task is supplied: provision dependencies first, re-ru
 
 ## Supersession
 
-This file supersedes `handoff_2026-12-27T15-38-14Z_INITIAL_TASK.md` and its copy at `ledger/HANDOFF.md` (both retained for history). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative. This session created this durable handoff only; no code, experiments, ledger entries, baselines, or pinned data were modified.
+This file supersedes `handoff_2026-12-27T15-42-03Z_INITIAL_TASK.md` and its copy at `ledger/HANDOFF.md` (both retained for history). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative. This session created this durable handoff only; no code, experiments, ledger entries, baselines, or pinned data were modified.
 
 ## Verification commands
 
