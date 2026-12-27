@@ -1,8 +1,8 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-27T08:44:00Z
+**Timestamp (UTC):** 2026-12-27T08:44:32Z
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
-**Branch/HEAD:** `main` at `8a07d5878b7aff29e91e4434dce7e0fc20e91834` (2026-12-27T08:42:02Z), equal to `origin/main` (0 commits ahead/behind)
+**Branch/HEAD:** `main` at `0ac0456f5a54a3272e37ed9d44ad71e1fde4471e` (2026-12-27), equal to `origin/main` (0 commits ahead/behind)
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
 **Working tree:** clean before this handoff's writes; this handoff and its canonical copy are uncommitted (no commit was requested).
 **No live verification:** `.verify_snapshot/` and `.verify_reports/` absent.
@@ -13,7 +13,7 @@ This handoff was created at the user's explicit request: *"Leave a timestamped c
 
 Read `AGENTS.md` in full, then this file. If the only task supplied is this handoff:
 
-1. Re-confirm `git status --short --branch` and current HEAD; confirm `.verify_snapshot/` is absent (no run in progress).
+1. Re-confirm `git status --short --branch` and current HEAD (`0ac0456f5a54a3272e37ed9d44ad71e1fde4471e`); confirm `.verify_snapshot/` is absent (no run in progress).
 2. Provision dependencies first (`pip install -r requirements.txt`; numpy/pandas/scipy/pyarrow/statsmodels/yfinance are NOT importable in system Python 3.12.3).
 3. Re-run the three pure-SHA-256 guards and report verbatim:
    ```bash
@@ -29,7 +29,7 @@ If a different substantive task is supplied: provision dependencies first, re-ru
 
 ## Baseline verified at handoff time (2026-12-27T08:44Z)
 
-- HEAD `8a07d587` equals `origin/main`; working tree clean before this handoff's writes.
+- HEAD `0ac0456f` equals `origin/main`; working tree clean before this handoff's writes.
 - The three pure-SHA-256 guards all pass (no numpy needed):
   - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
   - `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
@@ -37,7 +37,7 @@ If a different substantive task is supplied: provision dependencies first, re-ru
 - `.verify_snapshot/ACTIVE.json`, `.verify_snapshot/`, and `.verify_reports/` absent (no run in progress).
 - `experiments/*.json`, `ledger/golden_baseline.json`, `ledger/data_baseline.json`, and pinned `data/` inputs unchanged.
 - Research phase CLOSED (E001–E043); surviving validated strategies are in `ledger/RESEARCH_LEDGER.md`. E042 is PARTIAL 4/5 (G2 β-constrained placebo z 2.11 < 3.0; market-neutral-total-portfolio line CLOSED), E042b REJECTED 4/5, E041 REJECTED 3/5. E049/E050 optimizer determinism is closed; E041/E042 ill-conditioned-QP drift is closed under exact KKT active-set enumeration. No open research task.
-- The 2026-12-27T08:40:21Z handoff cited HEAD `5226da4a`; that line is superseded by `8a07d587`.
+- This file supersedes `handoff_2026-12-27T08-44-00Z_INITIAL_TASK.md` and its copy at `ledger/HANDOFF.md` (both retained for history). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative. This session created this durable handoff only; no code, experiments, ledgers, baselines, or canonical artifacts were modified.
 
 ## Key invariants
 
@@ -60,7 +60,7 @@ If a different substantive task is supplied: provision dependencies first, re-ru
 
 ## Supersession
 
-This file supersedes `handoff_2026-12-27T08-40-21Z_INITIAL_TASK.md` and its copy at `ledger/HANDOFF.md` (both retained for history). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative. This session created this durable handoff only; no code, experiments, ledgers, baselines, or canonical artifacts were modified.
+This file supersedes `handoff_2026-12-27T08-44-00Z_INITIAL_TASK.md` and its copy at `ledger/HANDOFF.md` (both retained for history). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative. This session created this durable handoff only; no code, experiments, ledgers, baselines, or canonical artifacts were modified.
 
 ## Verification commands
 
