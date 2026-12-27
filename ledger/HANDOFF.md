@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-27T02-04-03Z
-**HEAD:** `6aeaf259` (`chore(kilo): checkpoint agent session`), equal to `origin/main` (0 commits ahead)
+**Timestamp:** 2026-12-27T08-34-31Z
+**HEAD:** `3254c999` (`chore: capture completed workflow run diagnostics`), equal to `origin/main` (0 commits ahead)
 **Branch:** `main`
 **Working tree at handoff:** clean before this handoff's mirror/alias updates; no live verification (`.verify_snapshot/` and `.verify_reports/` absent). `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged.
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`). No open research task.
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy`, `pandas`, `scipy`, `pyarrow`, `statsmodels`, `yfinance` all MISSING). Run `pip install -r requirements.txt` (or use an isolated venv) before any driver, `check.sh`, or verification run.
 
-> **Supersession / staleness correction:** this file supersedes every older `handoff_*_INITIAL_TASK.md`, `HANDOFF_*`, and `*_INITIAL_TASK*` file. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias. This one re-verifies HEAD as `6aeaf259` (equal to `origin/main`) and re-syncs the mirrors and generic aliases. It supersedes `handoff_2026-12-27T02-03-14Z_INITIAL_TASK.md`, which is now stale: it recorded HEAD `a33dcbfb` and "1 ahead of origin/main", but HEAD has since advanced to `6aeaf259`, equal to `origin/main`.
+> **Supersession / staleness correction:** this file supersedes every older `handoff_*_INITIAL_TASK.md`, `HANDOFF_*`, and `*_INITIAL_TASK*` file. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias. This one re-verifies HEAD as `3254c999` (equal to `origin/main`) and re-syncs the mirrors and generic aliases. It supersedes `handoff_2026-12-27T02-04-03Z_INITIAL_TASK.md`, which is now stale: it recorded HEAD `6aeaf259` (equal to `origin/main` at that time), but HEAD has since advanced to `3254c999`, also equal to `origin/main`.
 
 ---
 
@@ -18,7 +18,7 @@ This handoff was created at the user's explicit request: *"Leave a timestamped c
 Read `AGENTS.md` in full, then this file (or `ledger/HANDOFF.md`, mirrored identically). If the only task supplied is this handoff:
 
 1. Re-confirm `git status --short --branch` and current HEAD; check `.verify_snapshot/ACTIVE.json` for a live verification run.
-2. Re-run the three pure-SHA-256 guards and report the results verbatim:
+2. Provision dependencies first (`pip install -r requirements.txt`), then re-run the three pure-SHA-256 guards and report the results verbatim:
    ```bash
    PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_golden_baseline.py
    PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_goldens_clean.py
@@ -44,16 +44,13 @@ This handoff exists only because the current request explicitly asked for an ini
 
 ---
 
-## Baseline verified at handoff time (2026-12-27T02-04Z)
+## Baseline verified at handoff time (2026-12-27T08-34Z)
 
-- HEAD `6aeaf259`, equal to `origin/main` (0 commits ahead); working tree clean before this handoff's mirror/alias updates.
+- HEAD `3254c999`, equal to `origin/main` (0 commits ahead); working tree clean before this handoff's mirror/alias updates.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - `data/panel.parquet` absent/untracked (carried forward); do not treat as a missing tracked input. The pinned 2026-10-12 and 2026-10-11 vintages in `data/` remain tracked and unchanged.
-- Guards passing at handoff time, verbatim:
-  - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT`
-  - `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD`
-  - `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED`
-- The full `SEED=42 bash scripts/check.sh` gate was **not** executed in this session because the required Python dependencies are not installed. Its pure-SHA component is the three guards above, which pass. Do not treat a missing dependency as a repository defect; provision them before running `check.sh`.
+- The three pure-SHA-256 guards were **not** executed in this session because the required Python dependencies are not installed (see Dependencies above). Provision deps, then run them as the prerequisite gate in the next session. Do not treat a missing dependency as a repository defect.
+- The full `SEED=42 bash scripts/check.sh` gate was **not** executed in this session (deps missing). Its pure-SHA component is the three guards above.
 
 ---
 
@@ -102,14 +99,14 @@ Expected extended result: all 18 extended drivers reproduce with **0 differences
 
 ## Post-handoff working-tree state
 
-This handoff was written at the user's explicit request. It is intentionally left uncommitted (no commit was requested). The tree is dirty only by the new timestamped handoff file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases; `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged; the three SHA guards pass. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks. The harness may checkpoint the tree automatically.
+This handoff was written at the user's explicit request. It is intentionally left uncommitted (no commit was requested). The tree is dirty only by the new timestamped handoff file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases; `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged; the three SHA guards cannot run until deps are provisioned. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks. The harness may checkpoint the tree automatically.
 
 ---
 
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-27T02-04-03Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-27T08-34-31Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
