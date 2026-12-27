@@ -1,10 +1,10 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-27T08:38:49Z
+**Timestamp (UTC):** 2026-12-27T08:40:21Z
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
-**Branch/HEAD:** `main` at `bc073593`, equal to `origin/main` (0 commits ahead/behind)
+**Branch/HEAD:** `main` at `5226da4a`, equal to `origin/main` (0 commits ahead/behind)
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Working tree:** clean (no uncommitted changes)
+**Working tree:** clean (no uncommitted changes before this handoff's writes)
 **No live verification:** `.verify_snapshot/` and `.verify_reports/` absent.
 
 ## Initial task for the next session (CLEAR)
@@ -25,9 +25,9 @@ Read `AGENTS.md` in full, then this file. If the only task supplied is this hand
 
 If a different substantive task is supplied: provision dependencies first, re-run the three guards, check for a live `.verify_snapshot/`, then execute that task. Before experiment or verification work, run `SEED=42 bash scripts/check.sh` (or `make check`) as a prerequisite gate.
 
-## Baseline verified at handoff time (2026-12-27T08-38Z)
+## Baseline verified at handoff time (2026-12-27T08-40Z)
 
-- HEAD `bc073593`, equal to `origin/main`; working tree clean.
+- HEAD `5226da4a`, equal to `origin/main`; working tree clean before this handoff's writes.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - `experiments/*.json`, `ledger/golden_baseline.json`, `ledger/data_baseline.json`, pinned `data/` inputs unchanged.
 - Research phase CLOSED (E001–E043); surviving validated strategies in `ledger/RESEARCH_LEDGER.md`. No open research task.
