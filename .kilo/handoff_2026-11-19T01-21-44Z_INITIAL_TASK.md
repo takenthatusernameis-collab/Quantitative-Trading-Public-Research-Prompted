@@ -1,1 +1,1 @@
-../ledger/HANDOFF.md
+../handoff_2026-12-27T15-46-22Z_INITIAL_TASK.md
