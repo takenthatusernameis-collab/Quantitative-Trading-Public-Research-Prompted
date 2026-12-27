@@ -1,10 +1,10 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp (UTC):** 2026-12-27T08:40:21Z
+**Timestamp (UTC):** 2026-12-27T08:44:00Z
 **Repository:** `Quantitative-Trading-Public-Research-Prompted`
-**Branch/HEAD:** `main` at `5226da4a`, equal to `origin/main` (0 commits ahead/behind)
+**Branch/HEAD:** `main` at `8a07d5878b7aff29e91e4434dce7e0fc20e91834` (2026-12-27T08:42:02Z), equal to `origin/main` (0 commits ahead/behind)
 **Working directory:** `/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted`
-**Working tree:** clean (no uncommitted changes before this handoff's writes)
+**Working tree:** clean before this handoff's writes; this handoff and its canonical copy are uncommitted (no commit was requested).
 **No live verification:** `.verify_snapshot/` and `.verify_reports/` absent.
 
 ## Initial task for the next session (CLEAR)
@@ -25,13 +25,19 @@ Read `AGENTS.md` in full, then this file. If the only task supplied is this hand
 
 If a different substantive task is supplied: provision dependencies first, re-run the three guards, check for a live `.verify_snapshot/`, then execute that task. Before experiment or verification work, run `SEED=42 bash scripts/check.sh` (or `make check`) as a prerequisite gate.
 
-## Baseline verified at handoff time (2026-12-27T08-40Z)
+**Loop warning:** this repository has a documented runaway handoff-refresh loop (ledger E652–E822). This file exists only because the user asked for it. Do not create a further handoff, rewrite `ledger/HANDOFF.md`, or add aliases as a substitute for doing the supplied task. If the only task is this handoff, stop after reporting.
 
-- HEAD `5226da4a`, equal to `origin/main`; working tree clean before this handoff's writes.
-- `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
-- `experiments/*.json`, `ledger/golden_baseline.json`, `ledger/data_baseline.json`, pinned `data/` inputs unchanged.
-- Research phase CLOSED (E001–E043); surviving validated strategies in `ledger/RESEARCH_LEDGER.md`. No open research task.
-- The three guards were **not** executed in this session (deps missing). Provision deps, then run them as the prerequisite gate in the next session.
+## Baseline verified at handoff time (2026-12-27T08:44Z)
+
+- HEAD `8a07d587` equals `origin/main`; working tree clean before this handoff's writes.
+- The three pure-SHA-256 guards all pass (no numpy needed):
+  - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
+  - `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
+  - `check_data_coverage.py` → ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED
+- `.verify_snapshot/ACTIVE.json`, `.verify_snapshot/`, and `.verify_reports/` absent (no run in progress).
+- `experiments/*.json`, `ledger/golden_baseline.json`, `ledger/data_baseline.json`, and pinned `data/` inputs unchanged.
+- Research phase CLOSED (E001–E043); surviving validated strategies are in `ledger/RESEARCH_LEDGER.md`. E042 is PARTIAL 4/5 (G2 β-constrained placebo z 2.11 < 3.0; market-neutral-total-portfolio line CLOSED), E042b REJECTED 4/5, E041 REJECTED 3/5. E049/E050 optimizer determinism is closed; E041/E042 ill-conditioned-QP drift is closed under exact KKT active-set enumeration. No open research task.
+- The 2026-12-27T08:40:21Z handoff cited HEAD `5226da4a`; that line is superseded by `8a07d587`.
 
 ## Key invariants
 
@@ -46,14 +52,15 @@ If a different substantive task is supplied: provision dependencies first, re-ru
 ## Key references
 
 - `AGENTS.md` — commands, reproducibility, baseline/guard invariants
-- `ledger/RESEARCH_LEDGER.md` — dispositions and open items
+- `ledger/RESEARCH_LEDGER.md` — dispositions and open items (last entry E822)
+- `ledger/HANDOFF.md` — canonical copy of this handoff
 - `ledger/golden_baseline.json`, `ledger/data_baseline.json` — pinned fingerprints
 - `experiments/*.json` — canonical research artifacts
 - `scripts/check.sh`, `run_all_verification.py`
 
 ## Supersession
 
-This file supersedes prior handoff artifacts operationally (retained for history). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative. This session created this durable handoff only; no code, experiments, ledgers, baselines, or canonical artifacts were modified.
+This file supersedes `handoff_2026-12-27T08-40-21Z_INITIAL_TASK.md` and its copy at `ledger/HANDOFF.md` (both retained for history). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative. This session created this durable handoff only; no code, experiments, ledgers, baselines, or canonical artifacts were modified.
 
 ## Verification commands
 
@@ -67,4 +74,4 @@ SEED=42 python3 run_all_verification.py --restore-only   # recover interrupted r
 
 ## Handoff instruction
 
-Next agentic session: open `AGENTS.md`, then this file. If the only task supplied is this handoff, re-confirm the clean tree and the three guards, report completion, and stop; otherwise act on the user's substantive request.
+Next agentic session: open `AGENTS.md`, then this file. If the only task supplied is this handoff, re-confirm the clean tree, the current HEAD, and the three guards, report completion, and stop; otherwise act on the user's substantive request.
