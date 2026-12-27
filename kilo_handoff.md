@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-27T02-02-44Z
+**Timestamp:** 2026-12-27T02-03-14Z
 **HEAD:** `a33dcbfb` (`chore(kilo): checkpoint agent session`), 1 ahead of `origin/main`
 **Branch:** `main`
 **Working tree at handoff:** clean before this handoff's mirror/alias updates; no live verification (`.verify_snapshot/` and `.verify_reports/` absent). `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged.
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`). No open research task.
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy`, `pandas`, `scipy`, `pyarrow`, `statsmodels`, `yfinance` all MISSING). Run `pip install -r requirements.txt` (or use an isolated venv) before any driver, `check.sh`, or verification run.
 
-> **Supersession / staleness correction:** this file supersedes every older `handoff_*_INITIAL_TASK.md`, `HANDOFF_*`, and `*_INITIAL_TASK*` file. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias. This one re-verifies HEAD as `a33dcbfb` (1 ahead of `origin/main`) and re-syncs the mirrors and generic aliases. It supersedes `handoff_2026-12-27T02-00-28Z_INITIAL_TASK.md`.
+> **Supersession / staleness correction:** this file supersedes every older `handoff_*_INITIAL_TASK.md`, `HANDOFF_*`, and `*_INITIAL_TASK*` file. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias. This one re-verifies HEAD as `a33dcbfb` (1 ahead of `origin/main`) and re-syncs the mirrors and generic aliases. It supersedes `handoff_2026-12-27T02-02-44Z_INITIAL_TASK.md`.
 
 ---
 
@@ -106,7 +106,7 @@ This handoff was written at the user's explicit request. It is intentionally lef
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-27T02-02-44Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-27T02-03-14Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
