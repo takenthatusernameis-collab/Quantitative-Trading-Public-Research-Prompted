@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-28T03-30-38Z
-**HEAD:** `16cc8edb` (`chore(kilo): checkpoint agent session`), == `origin/main`
+**Timestamp:** 2026-12-28T03-33-08Z
+**HEAD:** `936df5fd` (`chore(kilo): checkpoint agent session`), == `origin/main`
 **Branch:** `main`
 **Working tree:** clean before this handoff's files; will be dirty only by this handoff + the two mirrors + repointed generic aliases (no research/verification artifacts)
 **Research phase:** CLOSED (E001–E043). E042 PARTIAL 4/5 and the market-neutral-total-portfolio line is CLOSED; E041 REJECTED 3/5; E049/E050 determinism closed (exact KKT active-set enumeration, 0 differences at the 2026-11-23 measurement).
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Provision a venv before any driver, `check.sh`, or verification run: `python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt`.
 
-This file supersedes `handoff_2026-12-28T03-28-47Z_INITIAL_TASK.md` (and the older `03-26`/`03-25` refreshes it chained). That prior file is stale: it reports HEAD `3a420544`, but HEAD has since been `16cc8edb` (2026-12-28T03:28:56Z) and the working tree is clean. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2026-12-28T03-32-52Z_INITIAL_TASK.md`. HEAD has since advanced `9e07a77c` → `936df5fd` (2026-12-28T03:33:08Z) and the working tree is clean. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -23,7 +23,7 @@ Do not create another handoff, append a ledger research entry, run the verificat
 
 ## LOOP CONTROL — avoid a refresh spiral
 
-This is a handoff request, so one handoff is created now. Do not refresh again merely because a prior handoff exists. Create a new one only when a new substantive task arrives or at the end of substantive work, and only if requested. Do not add new alias names or mirror directories. The repo has a documented runaway refresh history (ledger E652–E822; HEAD `16cc8edb` changed 618 alias symlinks). The aliases are plumbing, not project work — do not "fix" the alias count by deleting handoff history.
+This is a handoff request, so one handoff is created now. Do not refresh again merely because a prior handoff exists. Create a new one only when a new substantive task arrives or at the end of substantive work, and only if requested. Do not add new alias names or mirror directories. The repo has a documented runaway refresh history (ledger E652–E822; HEAD `936df5fd` changed alias symlinks). The aliases are plumbing, not project work — do not "fix" the alias count by deleting handoff history.
 
 ## START HERE — clear initial task for the next session
 
@@ -43,9 +43,9 @@ This is a handoff request, so one handoff is created now. Do not refresh again m
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min, E042 n_sim=50 + 96-config grid). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config that clears gates in the grid requires a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-28T03-30Z)
+## Baseline verified at handoff time (2026-12-28T03-33Z)
 
-- HEAD `16cc8edb` == `origin/main`; working tree clean before this handoff's files.
+- HEAD `936df5fd` == `origin/main`; working tree clean before this handoff's files.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - `scripts/check_golden_baseline.py` → `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT`
 - `scripts/check_goldens_clean.py` → `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD`
@@ -97,7 +97,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-28T03-30-38Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-28T03-33-08Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md` (context: E042 PARTIAL, market-neutral line closed; E652–E822 handoff-refresh loop)
