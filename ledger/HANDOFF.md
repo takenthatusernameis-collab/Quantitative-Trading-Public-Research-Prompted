@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-28T22-41-18Z
-**HEAD:** `e569e50c` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
+**Timestamp:** 2026-12-28T22-42-02Z
+**HEAD:** `c919f1a8` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
 **Branch:** `main`
 **Working tree:** clean at baseline except a deleted untracked `src/__pycache__` pycache; after writing this handoff it is dirty only by the new timestamped file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases. No live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` before any driver or verification run.
 
-This file supersedes `handoff_2026-12-28T22-34-20Z_INITIAL_TASK.md` (root authoritative, HEAD `b16649f0`) and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors of `handoff_2026-12-28T22-36-04Z_INITIAL_TASK.md` (HEAD `e0e6f3ea`). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2026-12-28T22-41-18Z_INITIAL_TASK.md` (HEAD `e569e50c`) and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors of `handoff_2026-12-28T22-41-18Z_INITIAL_TASK.md`. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -38,16 +38,16 @@ Do not create another handoff, append a ledger research entry, run the verificat
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min, E042 n_sim=50 + 96-config grid). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-28T22-41Z)
+## Baseline verified at handoff time (2026-12-28T22-42Z)
 
-- HEAD `e569e50c` == `origin/main`; working tree clean before this handoff (aside from deleted untracked pycache).
+- HEAD `c919f1a8` == `origin/main`; working tree clean before this handoff (aside from deleted untracked pycache).
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - `data/panel.parquet` absent/untracked (carried forward); do not treat as missing tracked input.
 - Guards passed verbatim at the prior checkpoint:
   - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT`
   - `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD`
   - `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED`
-  Re-confirm after HEAD advanced via checkpoint commits `b16649f0` → `e0e6f3ea` → `e569e50c`.
+  Re-confirm after HEAD advanced via checkpoint commits `e569e50c` → `a4dccab2` → `c919f1a8` (intervening commits touched only `ledger/HANDOFF.md`).
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
@@ -90,7 +90,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-28T22-41-18Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-28T22-42-02Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
