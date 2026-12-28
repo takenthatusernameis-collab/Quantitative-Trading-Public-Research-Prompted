@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-28T22-34-57Z
-**HEAD:** `8f09826b` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
+**Timestamp:** 2026-12-28T22-36-04Z
+**HEAD:** `e0e6f3ea` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
 **Branch:** `main`
 **Working tree:** clean at baseline except a deleted untracked `src/__pycache__` pycache; after writing this handoff it is dirty only by the new timestamped file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases. No live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` before any driver or verification run.
 
-This file supersedes `handoff_2026-12-28T22-34-20Z_INITIAL_TASK.md`. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2026-12-28T22-34-57Z_INITIAL_TASK.md`. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -35,10 +35,14 @@ Do not create another handoff, append a ledger research entry, run the verificat
 4. Only on explicit user request: run verification via `SEED=42 python3 run_all_verification.py` (quick ~8 min), `--extended` (~21 min), or `--full` (~15 min). Recover with `--restore-only` if interrupted.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`.
 
-## Baseline verified at handoff time (2026-12-28T22-34Z)
+## Baseline verified at handoff time (2026-12-28T22-36Z)
 
-- HEAD `8f09826b` == `origin/main`; working tree clean before this handoff (aside from deleted untracked pycache).
+- HEAD `e0e6f3ea` == `origin/main`; working tree clean before this handoff (aside from deleted untracked pycache).
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
+- Guards passed verbatim:
+  - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT`
+  - `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD`
+  - `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED`
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
