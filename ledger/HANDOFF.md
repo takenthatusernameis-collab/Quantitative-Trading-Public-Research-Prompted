@@ -1,7 +1,7 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-28T03-35-39Z
-**HEAD:** `9a656f77` (`chore(kilo): checkpoint agent session`), == `origin/main`
+**Timestamp:** 2026-12-28T03-35-56Z
+**HEAD:** `ff1d0f0c` (`chore(kilo): checkpoint agent session`), == `origin/main`
 **Branch:** `main`
 **Working tree:** clean; no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent)
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
@@ -44,8 +44,9 @@ This is a refresh written only because a new handoff request arrived. Do not ref
 
 ## Baseline verified at handoff time (2026-12-28T03-35Z)
 
-- HEAD `9a656f77` == `origin/main`; working tree clean.
+- HEAD `ff1d0f0c` == `origin/main`; working tree clean.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
+- `data/panel.parquet` absent/untracked (carried forward); do not treat as missing tracked input.
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
@@ -88,7 +89,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-28T03-35-39Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-28T03-35-56Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
