@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-28T12-20-07Z
-**HEAD:** `16708646` (`chore(kilo): checkpoint agent session`), == `origin/main`
+**Timestamp:** 2026-12-28T12-20-57Z
+**HEAD:** `a92be645` (`chore(kilo): checkpoint agent session`), == `origin/main`
 **Branch:** `main`
 **Working tree:** clean at baseline; after writing this handoff it is dirty only by the new timestamped file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases. No live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` before any driver or verification run.
 
-This file supersedes `handoff_2026-12-28T12-17-32Z_INITIAL_TASK.md` (and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors of that content). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2026-12-28T12-20-07Z_INITIAL_TASK.md` (and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors of that content). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -44,7 +44,7 @@ This is a refresh written because a new explicit handoff request arrived. Do not
 
 ## Baseline verified at handoff time (2026-12-28T12-20Z)
 
-- HEAD `16708646` == `origin/main`; working tree clean before this handoff.
+- HEAD `a92be645` == `origin/main`; working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - `data/panel.parquet` absent/untracked (carried forward); do not treat as missing tracked input.
 - Guards passed verbatim:
@@ -93,7 +93,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-28T12-20-07Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-28T12-20-57Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
