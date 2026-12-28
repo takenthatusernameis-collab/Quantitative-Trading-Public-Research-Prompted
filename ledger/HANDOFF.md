@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-27T23-57-11Z
-**HEAD:** `3030afd7` (`chore(kilo): checkpoint agent session`), == `origin/main`
+**Timestamp:** 2026-12-28T03-25-36Z
+**HEAD:** `3a420544` (`chore: capture completed workflow run diagnostics`), == `origin/main`
 **Branch:** `main`
 **Working tree:** clean; no live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent)
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` before any driver or verification run.
 
-This file supersedes `handoff_2026-12-27T23-54-17Z_INITIAL_TASK.md` (and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors of that content). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2026-12-27T23-57-11Z_INITIAL_TASK.md` (and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors of that content). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -42,11 +42,18 @@ This is a refresh written only because a new handoff request arrived. Do not ref
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-27T23-56Z)
+## Baseline verified at handoff time (2026-12-28T03-26Z)
 
-- HEAD `3030afd7` == `origin/main`; working tree clean.
+- HEAD `3a420544` == `origin/main`; working tree clean.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
+- `scripts/check_golden_baseline.py` → `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT`
+- `scripts/check_goldens_clean.py` → `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD`
+- `scripts/check_data_coverage.py` → `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED`
 - `data/panel.parquet` absent/untracked (carried forward); do not treat as missing tracked input.
+
+## Scheduled loop status (new since 2026-12-27T23-57Z)
+
+The scheduled Kilo agent-loop workflow run `52189850366` (`.github/workflows/main.yml`, started 2026-12-27T23:43:17Z, completed 2026-12-27T23:57:37Z) finished with conclusion `success`, but its 16 started sessions yielded only 13 completions and 3 failures: the model provider refused requests due to the per-API-key daily limit (`$250.03 of $250.00` used, reset 2026-12-28T00:00Z). One meaningful project-progress checkpoint (`58b706c1`, `chore(kilo): checkpoint agent session`) was committed; the log capture was committed in HEAD `3a420544`. The next session should confirm provider/key health before launching any scheduled loop; this has no effect on repository integrity or the closed research phase. Do not re-open E049/E050 or the research phase because of that provider limit.
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
@@ -89,7 +96,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-27T23-57-11Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-28T03-25-36Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
