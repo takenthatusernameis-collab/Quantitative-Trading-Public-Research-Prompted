@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-28T22-31-00Z
-**HEAD:** `938ed2ab` (`chore: capture completed workflow run diagnostics`), == `origin/main` (0 ahead / 0 behind)
+**Timestamp:** 2026-12-28T22-31-44Z
+**HEAD:** `7acd37d8` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
 **Branch:** `main`
-**Working tree:** clean at baseline; after writing this handoff it is dirty only by the new timestamped file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases. No live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent).
+**Working tree:** clean at baseline apart from a stale `src/__pycache__/*.pyc` deletion; after writing this handoff it is dirty only by the new timestamped file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases. No live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` before any driver or verification run.
 
-This file supersedes `handoff_2026-12-28T12-27-06Z_INITIAL_TASK.md` (and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors of that content). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2026-12-28T22-31-00Z_INITIAL_TASK.md` (and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors of that content). The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -44,10 +44,9 @@ This is a handoff-only refresh written because a new explicit handoff request ar
 
 ## Baseline verified at handoff time (2026-12-28T22-31Z)
 
-- HEAD `938ed2ab` == `origin/main`; working tree clean before this handoff.
+- HEAD `7acd37d8` == `origin/main`; working tree clean before this handoff (apart from `__pycache__` noise).
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
-- `data/panel.parquet` absent/untracked (carried forward); do not treat as missing tracked input.
-- Guards passed verbatim:
+- Guards passed verbatim at prior handoff:
   - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT`
   - `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD`
   - `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED`
@@ -93,7 +92,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-28T22-31-00Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-28T22-31-44Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
