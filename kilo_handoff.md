@@ -1,13 +1,13 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-28T22-34-20Z
-**HEAD:** `b16649f0` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
+**Timestamp:** 2026-12-28T22-34-57Z
+**HEAD:** `8f09826b` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
 **Branch:** `main`
 **Working tree:** clean at baseline except a deleted untracked `src/__pycache__` pycache; after writing this handoff it is dirty only by the new timestamped file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases. No live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` before any driver or verification run.
 
-This file supersedes `handoff_2026-12-28T12-27-06Z_INITIAL_TASK.md`. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2026-12-28T22-34-20Z_INITIAL_TASK.md`. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -37,12 +37,8 @@ Do not create another handoff, append a ledger research entry, run the verificat
 
 ## Baseline verified at handoff time (2026-12-28T22-34Z)
 
-- HEAD `b16649f0` == `origin/main`; working tree clean before this handoff (aside from deleted untracked pycache).
+- HEAD `8f09826b` == `origin/main`; working tree clean before this handoff (aside from deleted untracked pycache).
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
-- Guards passed verbatim:
-  - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT`
-  - `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD`
-  - `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED`
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
