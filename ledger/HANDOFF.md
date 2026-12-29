@@ -1,14 +1,14 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-29T04-25-39Z
-**HEAD:** `63a21705` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
+**Timestamp:** 2026-12-29T04-27-49Z
+**HEAD:** `657ac153` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
 **Branch:** `main`
-**Working tree:** clean at baseline (`git status --short --branch` shows only `## main...origin/main`).
+**Working tree:** clean at baseline before this handoff (`git status --short --branch` shows only `## main...origin/main`).
 No live verification (`.verify_snapshot/` and `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
-**Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` before any driver or verification run.
+**Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` or use an isolated venv before any driver, `check.sh`, or verification run.
 
-This file supersedes `handoff_2026-12-29T04-24-56Z_INITIAL_TASK.md` (HEAD `fba94ae3`) and all prior
+This file supersedes `handoff_2026-12-29T04-25-39Z_INITIAL_TASK.md` (HEAD `63a21705`) and all prior
 timestamped root handoffs. It is also newer than the checkpoint copy
 `.kilo/handoff_2026-12-29T04-22-53Z_INITIAL_TASK.md` and the `.handoff/` tree, which are thin
 derived artifacts — ignore them and treat this file as authoritative. The newest timestamped
@@ -43,15 +43,15 @@ Do not create another handoff, append a ledger research entry, run the verificat
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min, E042 n_sim=50 + 96-config grid). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-29T04-25Z)
+## Baseline verified at handoff time (2026-12-29T04-27Z)
 
-- HEAD `63a21705` == `origin/main`; working tree clean before this handoff.
+- HEAD `657ac153` == `origin/main`; working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - Guards passed verbatim at this checkpoint:
   - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT`
   - `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD`
   - `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED`
-- Note: `data/panel.parquet` may be absent/untracked (carried forward); do not treat as missing tracked input.
+- Note: `data/panel.parquet` is absent and not a tracked input; `check_data_coverage.py` does not require it. Do not treat its absence as a failure.
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
@@ -63,13 +63,13 @@ SEED=42 bash scripts/check.sh
 make check
 ```
 
-This is a prerequisite gate — do not proceed to experiment runs until `check.sh` passes. Note: `check.sh` needs the dependency stack; system Python lacks numpy, so provision it first.
+This is a prerequisite gate — do not proceed to experiment runs until `check.sh` passes. Note: `check.sh` needs the dependency stack; system Python lacks numpy, so provision it first (e.g. `python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt`).
 
 ## Verification Commands
 
 ```bash
-SEED=42 bash scripts/check.sh                 # fast (~seconds): goldens clean, golden baseline, data coverage, optimizer determinism
-SEED=42 python3 run_all_verification.py       # quick (~8 min)
+SEED=42 bash scripts/check.sh                    # fast (~seconds): goldens clean, golden baseline, data coverage, optimizer determinism
+SEED=42 python3 run_all_verification.py           # quick (~8 min)
 SEED=42 python3 run_all_verification.py --extended # ~21 min, 26 drivers, numeric_tol=1e-4
 SEED=42 python3 run_all_verification.py --full      # ~15 min, E042 n_sim=50 + 96-config grid
 SEED=42 python3 run_all_verification.py --restore-only   # recover interrupted run
@@ -89,19 +89,19 @@ SEED=42 python3 run_all_verification.py --restore-only   # recover interrupted r
 
 ## Post-handoff working-tree state
 
-This handoff is intentionally left uncommitted (no commit was requested). The tree is dirty only by the new timestamped handoff file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases; `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged; the three SHA guards pass. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks.
+This handoff is intentionally left uncommitted (no commit was requested). The tree will be dirty only by the new timestamped handoff file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases; `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged; the three SHA guards pass. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks.
 
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-29T04-25-39Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-29T04-27-49Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
 - `ledger/golden_baseline.json`
 - `ledger/data_baseline.json`
 - `scripts/check.sh`
-- `scripts/repoint_handoff.py <new-handoff>` (repoint generic aliases; run from repo root)
+- `scripts/repoint_handoff.py <new-handoff>` (repoint generic aliases; run from repo root; do **not** pass `--help` — it is treated as a filename)
 - `run_all_verification.py`
 - `scripts/check_golden_baseline.py`, `scripts/check_goldens_clean.py`, `scripts/check_data_coverage.py`
 
