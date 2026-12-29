@@ -1,19 +1,14 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-29T13-05-11Z
-**HEAD:** `9db7d9e3` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
+**Timestamp:** 2026-12-29T20-40-24Z
+**HEAD:** `bf03ec6c` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
 **Branch:** `main`
 **Working tree:** clean at baseline before this handoff (`git status --short --branch` shows only `## main...origin/main`).
 No live verification (`.verify_snapshot/` and `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` or use an isolated venv before any driver, `check.sh`, or verification run.
 
-This file supersedes `handoff_2026-12-29T12-59-20Z_INITIAL_TASK.md` (HEAD `410171e0`) and
-`HANDOFF_2026-12-29T13-04-10Z_INITIAL_TASK.md` (HEAD `9db7d9e3`, committed in the checkpoint that
-advanced HEAD), and all prior timestamped root handoffs. The newer timestamped lowercase
-`handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
-(There is also an uppercase `HANDOFF_2026-12-29T13-04-10Z_INITIAL_TASK.md` committed in `9db7d9e3`;
-it is a sibling artifact, not the canonical current handoff.)
+This file supersedes `handoff_2026-12-29T20-40-02Z_INITIAL_TASK.md` (HEAD `aca0d4cc`) and all prior timestamped root handoffs. The newer timestamped lowercase `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -44,11 +39,11 @@ Do not create another handoff, append a ledger research entry, run the verificat
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min, E042 n_sim=50 + 96-config grid). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-29T13-05Z)
+## Baseline verified at handoff time (2026-12-29T20-40Z)
 
-- HEAD `9db7d9e3` == `origin/main` (0/0); working tree clean before this handoff.
+- HEAD `bf03ec6c` == `origin/main` (0/0); working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
-- The three SHA guards pass at 2026-12-29T13-05Z:
+- The three SHA guards pass at 2026-12-29T20-40Z:
   - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT` (exit 0)
   - `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD` (exit 0)
   - `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED` (exit 0)
@@ -94,10 +89,10 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-29T13-05-11Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-29T20-40-24Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
-- `HANDOFF_2026-12-29T13-04-10Z_INITIAL_TASK.md` (older sibling, superseded)
+- `handoff_2026-12-29T20-40-02Z_INITIAL_TASK.md` (older sibling, superseded)
 - `ledger/RESEARCH_LEDGER.md`
 - `ledger/golden_baseline.json`
 - `ledger/data_baseline.json`
