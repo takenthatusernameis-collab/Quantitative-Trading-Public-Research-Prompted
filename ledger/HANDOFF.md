@@ -1,7 +1,7 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-29T04-35-49Z
-**HEAD:** `4885d09d` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
+**Timestamp:** 2026-12-29T04-36-22Z
+**HEAD:** `04648773` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
 **Branch:** `main`
 **Working tree:** clean at baseline before this handoff (`git status --short --branch` shows only `## main...origin/main`).
 No live verification (`.verify_snapshot/` and `.verify_reports/` absent).
@@ -42,9 +42,9 @@ Do not create another handoff, append a ledger research entry, run the verificat
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min, E042 n_sim=50 + 96-config grid). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-29T04:35Z)
+## Baseline verified at handoff time (2026-12-29T04:36Z)
 
-- HEAD `4885d09d` == `origin/main`; working tree clean before this handoff.
+- HEAD `04648773` == `origin/main`; working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - Re-confirm the three SHA guards before any dependent work (system Python lacks numpy; provision a venv first):
   - `python3 scripts/check_golden_baseline.py`
@@ -92,7 +92,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-29T04-35-49Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-29T04-36-22Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
