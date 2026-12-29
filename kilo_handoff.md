@@ -1,6 +1,6 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-29T04-36-22Z
+**Timestamp:** 2026-12-29T04-36-36Z
 **HEAD:** `04648773` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
 **Branch:** `main`
 **Working tree:** clean at baseline before this handoff (`git status --short --branch` shows only `## main...origin/main`).
@@ -8,7 +8,7 @@ No live verification (`.verify_snapshot/` and `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` or use an isolated venv before any driver, `check.sh`, or verification run.
 
-This file supersedes `handoff_2026-12-29T04-33-49Z_INITIAL_TASK.md` (HEAD `dd0ecdf8`) and all prior
+This file supersedes `handoff_2026-12-29T04-36-22Z_INITIAL_TASK.md` (HEAD `04648773`) and all prior
 timestamped root handoffs. It is also newer than any checkpoint copy under `.kilo/` and the `.handoff/`
 tree, which are thin derived artifacts — ignore them and treat this file as authoritative. The newest
 timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
@@ -92,7 +92,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-29T04-36-22Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-29T04-36-36Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
