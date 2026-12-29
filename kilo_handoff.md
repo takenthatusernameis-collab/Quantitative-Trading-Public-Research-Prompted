@@ -1,14 +1,14 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-29T20-47-52Z
-**HEAD:** `e33cb9ef` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
+**Timestamp:** 2026-12-29T20-48-31Z
+**HEAD:** `77ccc3ec` == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
 **Branch:** `main`
 **Working tree:** clean at baseline before this handoff (`git status --short --branch` shows only `## main...origin/main`).
 No live verification (`.verify_snapshot/` and `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` or use an isolated venv before any driver, `check.sh`, or verification run.
 
-This file supersedes `handoff_2026-12-29T20-43-35Z_INITIAL_TASK.md` (HEAD `3ea4ba25`) and all prior timestamped root handoffs. The newer timestamped lowercase `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2026-12-29T20-48-15Z_INITIAL_TASK.md` (HEAD `10c8968f`) and all prior timestamped root handoffs. The newer timestamped lowercase `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -24,7 +24,7 @@ Do not create another handoff, append a ledger research entry, run the verificat
 ## START HERE — clear initial task for the next session
 
 1. Read `AGENTS.md` in full before touching anything. Then read this file (canonical) or `ledger/HANDOFF.md` (mirror). Ignore every other `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file and every stale alias; the newest timestamped file at repo root is authoritative.
-2. Determine whether a substantive task was supplied with this handooff.
+2. Determine whether a substantive task was supplied with this handoff.
    - If the only task is this handoff: re-confirm the clean tree and the three guards, report completion and stop.
    - If a different substantive task was supplied: proceed with that task after the baseline check below.
 3. Baseline check before any dependent work:
@@ -39,14 +39,10 @@ Do not create another handoff, append a ledger research entry, run the verificat
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min, E042 n_sim=50 + 96-config grid). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-29T20-47Z)
+## Baseline verified at handoff time (2026-12-29T20-48Z)
 
-- HEAD `e33cb9ef` == `origin/main` (0/0); working tree clean before this handoff.
+- HEAD `77ccc3ec` == `origin/main` (0/0); working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
-- The three SHA guards pass at 2026-12-29T20-47Z:
-  - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT` (exit 0)
-  - `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD` (exit 0)
-  - `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED` (exit 0)
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
@@ -89,10 +85,10 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-29T20-47-52Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-29T20-48-31Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
-- `handoff_2026-12-29T20-43-35Z_INITIAL_TASK.md` (older sibling, superseded)
+- `handoff_2026-12-29T20-48-15Z_INITIAL_TASK.md` (older sibling, superseded)
 - `ledger/RESEARCH_LEDGER.md`
 - `ledger/golden_baseline.json`
 - `ledger/data_baseline.json`
