@@ -1,14 +1,14 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-29T04-28-33Z
-**HEAD:** `eb784af1` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
+**Timestamp:** 2026-12-29T04-28-58Z
+**HEAD:** `7144e349` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
 **Branch:** `main`
 **Working tree:** clean at baseline before this handoff (`git status --short --branch` shows only `## main...origin/main`).
 No live verification (`.verify_snapshot/` and `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` or use an isolated venv before any driver, `check.sh`, or verification run.
 
-This file supersedes `handoff_2026-12-29T04-25-39Z_INITIAL_TASK.md` (HEAD `63a21705`) and all prior
+This file supersedes `handoff_2026-12-29T04-28-33Z_INITIAL_TASK.md` (HEAD `eb784af1`) and all prior
 timestamped root handoffs. It is also newer than the checkpoint copy
 `.kilo/handoff_2026-12-29T04-22-53Z_INITIAL_TASK.md` and the `.handoff/` tree, which are thin
 derived artifacts — ignore them and treat this file as authoritative. The newest timestamped
@@ -43,9 +43,9 @@ Do not create another handoff, append a ledger research entry, run the verificat
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min, E042 n_sim=50 + 96-config grid). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-29T04-27Z)
+## Baseline verified at handoff time (2026-12-29T04-28Z)
 
-- HEAD `eb784af1` == `origin/main`; working tree clean before this handoff.
+- HEAD `7144e349` == `origin/main`; working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - Guards passed verbatim at this checkpoint:
   - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT`
@@ -94,7 +94,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-29T04-28-33Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-29T04-28-58Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
