@@ -1,13 +1,18 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-28T22-42-02Z
-**HEAD:** `c919f1a8` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
+**Timestamp:** 2026-12-29T04-23-55Z
+**HEAD:** `fba94ae3` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
 **Branch:** `main`
-**Working tree:** clean at baseline except a deleted untracked `src/__pycache__` pycache; after writing this handoff it is dirty only by the new timestamped file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases. No live verification (`.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent).
+**Working tree:** clean at baseline (`git status --short --branch` shows only `## main...origin/main`).
+No live verification (`.verify_snapshot/` and `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` before any driver or verification run.
 
-This file supersedes `handoff_2026-12-28T22-41-18Z_INITIAL_TASK.md` (HEAD `e569e50c`) and the `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors of `handoff_2026-12-28T22-41-18Z_INITIAL_TASK.md`. The newest timestamped `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2026-12-28T22-42-02Z_INITIAL_TASK.md` (HEAD `c919f1a8`) and all prior
+timestamped root handoffs. It is also newer than the checkpoint copy
+`.kilo/handoff_2026-12-29T04-22-53Z_INITIAL_TASK.md`; that checkpoint copy is a thin
+derived artifact — ignore it and treat this file as authoritative. The newest timestamped
+`handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -38,16 +43,15 @@ Do not create another handoff, append a ledger research entry, run the verificat
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min, E042 n_sim=50 + 96-config grid). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-28T22-42Z)
+## Baseline verified at handoff time (2026-12-29T04-24Z)
 
-- HEAD `c919f1a8` == `origin/main`; working tree clean before this handoff (aside from deleted untracked pycache).
+- HEAD `fba94ae3` == `origin/main`; working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
-- `data/panel.parquet` absent/untracked (carried forward); do not treat as missing tracked input.
-- Guards passed verbatim at the prior checkpoint:
+- Guards passed verbatim at this checkpoint:
   - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT`
   - `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD`
   - `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED`
-  Re-confirm after HEAD advanced via checkpoint commits `e569e50c` → `a4dccab2` → `c919f1a8` (intervening commits touched only `ledger/HANDOFF.md`).
+- Note: `data/panel.parquet` may be absent/untracked (carried forward); do not treat as missing tracked input.
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
@@ -81,7 +85,7 @@ SEED=42 python3 run_all_verification.py --restore-only   # recover interrupted r
 6. Closed — do not reopen: E049/E050 optimizer determinism and the E041/E042 ill-conditioned-QP drift (0 differences after the E050 exact active-set solver, commit `72dc947`).
 7. CI: `.github/workflows/verification-gate.yml` cannot be created by agents; a maintainer must create the real workflow from `.github/workflow-templates/verification-gate.yml` via the GitHub UI.
 8. Security: never commit secrets/keys.
-9. Durability: timestamped file at repo root + `ledger/HANDOFF.md` and `kilo_handoff.md` mirrors + repointed generic aliases; no substantive change = no new handoff.
+9. Durability: timestamped file at repo root + `ledger/HANDOFF.md` / `kilo_handoff.md` mirrors + repointed generic aliases; no substantive change = no new handoff.
 
 ## Post-handoff working-tree state
 
@@ -90,7 +94,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-28T22-42-02Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-29T04-23-55Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
