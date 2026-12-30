@@ -1,14 +1,14 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-30T01-41-11Z
-**HEAD:** `d0dacfeb` == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
+**Timestamp:** 2026-12-30T01-43-13Z
+**HEAD:** `83a0cc20` == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
 **Branch:** `main`
 **Working tree:** clean at baseline before this handoff (`git status --short --branch` shows only `## main...origin/main`).
 No live verification (`.verify_snapshot/` and `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` or use an isolated venv before any driver, `check.sh`, or verification run.
 
-This file supersedes `handoff_2026-12-29T20-52-17Z_INITIAL_TASK.md` (HEAD `e3b5304e` at that time) and all prior timestamped root handoffs. Since that handoff, HEAD advanced by `d0dacfeb` ("chore: capture completed workflow run diagnostics", +1 line to `research_state/workflow_run_diagnostics.jsonl`); that commit is diagnostic bookkeeping only and changes no goldens, data, or research result. The newer timestamped lowercase `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2026-12-30T01-41-11Z_INITIAL_TASK.md` (HEAD `d0dacfeb` at that time) and all prior timestamped root handoffs. Since that handoff, HEAD advanced by `83a0cc20` ("chore(kilo): checkpoint agent session", +handoff files only); that commit is checkpoint bookkeeping only and changes no goldens, data, or research result. The newer timestamped lowercase `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -41,11 +41,11 @@ Do not create another handoff, append a ledger research entry, run the verificat
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min, E042 n_sim=50 + 96-config grid). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-30T01-41Z)
+## Baseline verified at handoff time (2026-12-30T01-43Z)
 
-- HEAD `d0dacfeb` == `origin/main` (0/0); working tree clean before this handoff.
+- HEAD `83a0cc20` == `origin/main` (0/0); working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
-- Three guards passed at `d0dacfeb` with `PYTHONDONTWRITEBYTECODE=1`:
+- Three guards passed at `83a0cc20` with `PYTHONDONTWRITEBYTECODE=1`:
   - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
   - `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
   - `check_data_coverage.py` → ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED
@@ -93,10 +93,10 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-30T01-41-11Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-30T01-43-13Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
-- `handoff_2026-12-29T20-52-17Z_INITIAL_TASK.md` (older sibling, superseded)
+- `handoff_2026-12-30T01-41-11Z_INITIAL_TASK.md` (older sibling, superseded)
 - `research_state/workflow_run_diagnostics.jsonl` (diagnostics added by d0dacfeb)
 - `ledger/RESEARCH_LEDGER.md`
 - `ledger/golden_baseline.json`
