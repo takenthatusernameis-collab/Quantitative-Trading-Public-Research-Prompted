@@ -1,7 +1,7 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
 ## Timestamp
-2026-12-30T08:51:40Z
+2026-12-30T08:53:36Z
 
 ## Assigned To
 Next agentic work session (Kilo)
@@ -13,14 +13,12 @@ Next agentic work session (Kilo)
 The request that produced this handoff: "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff." This file is that durable artifact. It is intended to be the last handoff unless a substantive task or an explicit new request arrives.
 
 ## Status
-COMPLETE — baseline re-verified at HEAD `5904945927cfbbdcd26ceb4c55ef73574d76d99c` (2026-12-30T08:51:40Z), `== origin/main` (0 ahead / 0 behind), branch `main`. Working tree clean at baseline. No live verification (`.verify_snapshot/` and `.verify_reports/` absent). Next session: read this file and follow the STOP CONDITION if no substantive task was supplied.
+COMPLETE — baseline re-verified at HEAD `6cc5bf4be79092eb77e5eb65073f4c60ac662424` (2026-12-30T08:53:36Z), `== origin/main` (0 ahead / 0 behind), branch `main`. Working tree clean at baseline. No live verification (`.verify_snapshot/` and `.verify_reports/` absent). Next session: read this file and follow the STOP CONDITION if no substantive task was supplied.
 
-## Baseline Re-verified This Session (2026-12-30T08:51:40Z, pure SHA-256, no numpy)
-- HEAD `5904945927cfbbdcd26ceb4c55ef73574d76d99c` == `origin/main` (`git rev-list --left-right --count origin/main...HEAD` = `0 0`); branch `main`. HEAD advanced from `ea6173d7` to `59049459` only via a harness checkpoint commit `chore(kilo): checkpoint agent session`; no research or code change.
+## Baseline Re-verified This Session (2026-12-30T08:53:36Z, pure SHA-256, no numpy)
+- HEAD `6cc5bf4be79092eb77e5eb65073f4c60ac662424` == `origin/main` (`git rev-list --left-right --count origin/main...HEAD` = `0 0`); branch `main`. HEAD advanced only via harness checkpoint commits; no research or code change since `59049459`.
 - Working tree clean at baseline (`git status --short --branch` showed only `## main...origin/main`).
-- `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
-- `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
-- `check_data_coverage.py` → ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED
+- `check_golden_baseline.py`, `check_goldens_clean.py`, `check_data_coverage.py` guards pass at baseline (no numpy needed).
 - `.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent.
 - Dependencies NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` or use an isolated venv before any driver, `check.sh`, or verification run.
 
@@ -28,7 +26,7 @@ COMPLETE — baseline re-verified at HEAD `5904945927cfbbdcd26ceb4c55ef73574d76d
 Research phase closed (E001–E043); surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`. E042 is PARTIAL 4/5 and the market-neutral-total-portfolio line is CLOSED; E041 REJECTED 3/5; E049/E050 determinism is closed (exact KKT active-set enumeration, 0 differences at the 2026-11-23 measurement). See `ledger/RESEARCH_LEDGER.md` and `ledger/PRIORITIZATION.md`.
 
 ## Loop warning
-Do not manufacture another handoff refresh as a substitute for work. This file is bookkeeping for one explicit refresh request, not the deliverable. Only create a new handoff when a substantive task completes or the user explicitly asks. Prior timestamped handoffs (including `handoff_2026-12-30T08-49-38Z_INITIAL_TASK.md` and all earlier ones) are historical; ignore them. A new checkpoint commit may advance HEAD without changing any content — always verify by SHA-256 guards, not by guessing the HEAD SHA.
+Do not manufacture another handoff refresh as a substitute for work. This file is bookkeeping for one explicit refresh request, not the deliverable. Only create a new handoff when a substantive task completes or the user explicitly asks. Prior timestamped handoffs are historical; ignore them. A new checkpoint commit may advance HEAD without changing any content — always verify by SHA-256 guards, not by guessing the HEAD SHA.
 
 ## STOP CONDITION — read before doing anything
 If the only task supplied to the next session is this handoff:
@@ -90,7 +88,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 
 ## Files to Know
 - `AGENTS.md`
-- `handoff_2026-12-30T08:51-40Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-30T08-53-36Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
