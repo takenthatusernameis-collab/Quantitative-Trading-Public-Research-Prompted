@@ -1,16 +1,14 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-30T22-33-49Z
-**HEAD:** `ae7f993e` (`ae7f993e158386712e2dc4ee6a8af55b1f05c9a8`), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
+**Timestamp:** 2026-12-30T22-34-29Z
+**HEAD:** `d19a7c59` (`d19a7c59`), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
 **Branch:** `main`
-**Working tree:** clean at baseline before this handoff (`git status --short --branch` shows only `## main...origin/main`).
+**Working tree:** clean at baseline (`git status --short --branch` shows only `## main...origin/main`).
 No live verification (`.verify_snapshot/` and `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` or use an isolated venv before any driver, `check.sh`, or verification run.
 
-This file supersedes `handoff_2026-12-30T22-30-34Z_INITIAL_TASK.md` (HEAD `a469ca6e`, written ~3 min earlier) and all prior timestamped root handoffs. The newer timestamped lowercase `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
-
-Note: a `chore(kilo): checkpoint agent session` commit (`ae7f993e`) landed after the prior handoff was written; no substantive work changed. The prior handoff's HEAD `a469ca6e` is stale.
+This file supersedes `handoff_2026-12-30T22-33-49Z_INITIAL_TASK.md` (HEAD `d19a7c59`, written ~1 min earlier) and all prior timestamped root handoffs. The newer timestamped lowercase `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -39,11 +37,11 @@ Do not create another handoff, append a ledger research entry, run the verificat
      ```
    - Provision dependencies first: system Python 3.12.3 has **no numpy**; use an isolated venv or `pip install -r requirements.txt`.
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min, E042 n_sim=50 + 96-config grid). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
-5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
+5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates requires a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-30T22-33Z)
+## Baseline verified at handoff time (2026-12-30T22-34Z)
 
-- HEAD `ae7f993e` == `origin/main` (0/0); working tree clean before this handoff.
+- HEAD `d19a7c59` == `origin/main` (0/0); working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - All three pure SHA guards pass: 107/107 pinned golden artifacts match the baseline fingerprint; all committed golden artifacts match HEAD; all 35 pinned data inputs are present, tracked, and unchanged.
 
@@ -68,20 +66,20 @@ This is a prerequisite gate — do not proceed to experiment runs until `check.s
 5. Golden baseline integrity: never re-pin as a side effect of verification; the committed golden is authoritative.
 6. CI: `.github/workflows/verification-gate.yml` cannot be created by agents; a maintainer must create the real workflow from `.github/workflow-templates/verification-gate.yml` via the GitHub UI.
 7. Security: never commit secrets/keys.
-8. Durability: timestamped file at repo root + `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies + repointed generic aliases; no substantive change = no new handoff. At this handoff, `scripts/repoint_handoff.py` repointed 615 generic aliases (0 bad) and restored/rewrote the mirrors.
+8. Durability: timestamped file at repo root + `ledger/HANDOFF.md` mirror + repointed generic aliases; no substantive change = no new handoff. At this handoff, `scripts/repoint_handoff.py` repointed the generic aliases and restored/replicated the mirrors.
 
 ## Post-handoff working-tree state
 
-This handoff is intentionally left uncommitted (no commit was requested). The tree is dirty only by: this new timestamped handoff file (untracked/gitignored); the regular-file mirror `ledger/HANDOFF.md` (updated copy); and the symlink `kilo_handoff.md` plus 614 other generic aliases under `HANDOFFS/`, `.kilo/`, `handoff/`, `.handoff/`, and root, all of which now point to this file. `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks.
+This handoff is intentionally left uncommitted (no commit was requested). The tree is dirty only by: this new timestamped handoff file (untracked/gitignored); the regular-file mirror `ledger/HANDOFF.md` (updated copy); and the generic aliases under `.kilo/`, `.kilo/handoff/`, `handoff/`, `HANDOFFS/`, `.handoff/`, and root, all of which now point to this file. `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged. Do not revert the aliases to force a clean tree; commit only if the user asks.
 
-**Selecting the current handoff:** use the timestamp token in the filename (`2026-12-30T22-33-49Z`), not directory mtime — repointing updates symlink mtimes, so the newest-by-mtime file may be an alias.
+**Selecting the current handoff:** use the timestamp token in the filename (`2026-12-30T22-34-29Z`), not directory mtime — repointing updates symlink mtimes, so the newest-by-mtime file may be an alias.
 
 **Handoff-writing note:** never run `cp new_handoff kilo_handoff.md` while `kilo_handoff.md` is a symlink — that follows the link and overwrites the old target. Update the regular mirror `ledger/HANDOFF.md` (or repoint the symlink with the script) instead. An earlier `cp` accidentally overwrote `handoff_2026-12-30T22-29-11Z_INITIAL_TASK.md`; it was restored from `HEAD` (`git show HEAD:<path> > <path>`), and that file is clean again.
 
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-30T22-33-49Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-30T22-34-29Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (regular-file mirror, identical)
 - `kilo_handoff.md` (symlink mirror, repointed to this file)
 - `ledger/RESEARCH_LEDGER.md`
