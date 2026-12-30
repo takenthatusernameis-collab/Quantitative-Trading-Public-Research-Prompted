@@ -1,7 +1,7 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-30T16-48-01Z
-**HEAD:** `a9783112`, == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
+**Timestamp:** 2026-12-30T22-29-11Z
+**HEAD:** `c917b8b9`, == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
 **Branch:** `main`
 **Working tree:** clean at baseline before this handoff (`git status --short --branch` shows only `## main...origin/main`).
 No live verification (`.verify_snapshot/` and `.verify_reports/` absent).
@@ -41,7 +41,7 @@ Do not create another handoff, append a ledger research entry, run the verificat
 
 ## Baseline verified at handoff time (2026-12-30T16-48Z)
 
-- HEAD `a9783112` == `origin/main` (0/0); working tree clean before this handoff.
+- HEAD `c917b8b9` == `origin/main` (0/0); working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 
 ## Initial Task for Next Session (if a substantive task is supplied)
@@ -74,7 +74,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-30T16-48-01Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-30T22-29-11Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
