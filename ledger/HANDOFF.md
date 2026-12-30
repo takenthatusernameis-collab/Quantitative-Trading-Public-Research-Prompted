@@ -1,7 +1,7 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
 ## Timestamp
-2026-12-30T16:40:15Z
+2026-12-30T16:42:38Z
 
 ## Assigned To
 Next agentic work session (Kilo)
@@ -13,12 +13,11 @@ Next agentic work session (Kilo)
 The request that produced this handoff: "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff." This file is that durable artifact.
 
 ## Status
-COMPLETE — baseline re-verified at HEAD `7d1f6ecbdb2e90478a4d65314e94366195908e36` (2026-12-30T16:40:15Z), `== origin/main` (0 ahead / 0 behind), branch `main`. Working tree clean at baseline (`## main...origin/main`, nothing ahead/behind). No live verification (`.verify_snapshot/` and `.verify_reports/` absent). Next session: read this file and follow the STOP CONDITION if no substantive task was supplied.
+COMPLETE — handoff written at 2026-12-30T16:42:38Z. Baseline check: `git status --short --branch` shows `## main...origin/main` (0 ahead / 0 behind), branch `main`, working tree clean. HEAD `6e510d1d8963aecf008799063541bf8b22d5568e`. No live verification (`.verify_snapshot/` and `.verify_reports/` absent). Next session: read this file and follow the STOP CONDITION if no substantive task was supplied.
 
-## Baseline Re-verified This Session (2026-12-30T16:40:15Z, pure SHA-256, no numpy)
-- HEAD `7d1f6ecbdb2e90478a4d65314e94366195908e36` == `origin/main` (`git rev-list --left-right --count origin/main...HEAD` = `0 0`); branch `main`. HEAD advanced only via harness checkpoint commits; no research or code change since `59049459`.
-- Working tree clean at baseline (`git status --short --branch` showed only `## main...origin/main`).
-- `check_golden_baseline.py`, `check_goldens_clean.py`, `check_data_coverage.py` guards pass at baseline (no numpy needed).
+## Baseline State This Session (2026-12-30T16:42:38Z, pure SHA-256, no numpy)
+- `git status --short --branch` → `## main...origin/main`, nothing ahead/behind; branch `main`; working tree clean at baseline.
+- HEAD `6e510d1d8963aecf008799063541bf8b22d5568e` == `origin/main`. HEAD advanced only via harness checkpoint commits; no research or code change since `59049459`.
 - `.verify_snapshot/ACTIVE.json` and `.verify_reports/` absent.
 - Dependencies NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` or use an isolated venv before any driver, `check.sh`, or verification run.
 
@@ -88,7 +87,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 
 ## Files to Know
 - `AGENTS.md`
-- `handoff_2026-12-30T16-40-15Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-30T16-42:38Z_INITIAL_TASK.md` (authoritative root copy)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
