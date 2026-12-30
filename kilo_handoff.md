@@ -1,7 +1,7 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
 **Timestamp:** 2026-12-30T01-48-48Z
-**HEAD:** `417d817b` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
+**HEAD:** `309bdcd5` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
 **Branch:** `main`
 **Working tree:** clean at baseline before this handoff (`git status --short --branch` shows only `## main...origin/main`).
 No live verification (`.verify_snapshot/` and `.verify_reports/` absent).
@@ -65,7 +65,7 @@ SEED=42 python3 run_all_verification.py --restore-only   # recover interrupted r
 
 ## Baseline Re-verified This Session (2026-12-30T01:48Z, pure SHA-256, no numpy)
 
-At HEAD `417d817b` with a clean working tree and no live snapshot:
+At HEAD `309bdcd5` with a clean working tree and no live snapshot:
 
 - `check_golden_baseline.py` → ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
 - `check_goldens_clean.py` → ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
