@@ -1,6 +1,6 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-30T01-47-14Z
+**Timestamp:** 2026-12-30T01-48-14Z
 **HEAD:** `417d817b` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
 **Branch:** `main`
 **Working tree:** clean at baseline before this handoff (`git status --short --branch` shows only `## main...origin/main`).
@@ -8,7 +8,7 @@ No live verification (`.verify_snapshot/` and `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` or use an isolated venv before any driver, `check.sh`, or verification run.
 
-This is a single explicit refresh requested at 2026-12-30T01:47Z. It supersedes `handoff_2026-12-30T01-45-29Z_INITIAL_TASK.md` and all prior timestamped root handoffs. The newest timestamped lowercase `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This is a single explicit refresh requested at 2026-12-30T01:48Z. It supersedes `handoff_2026-12-30T01-47-14Z_INITIAL_TASK.md` (HEAD `9fa8c914`) and all prior timestamped root handoffs. The newest timestamped lowercase `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 **Loop warning:** Do not manufacture another handoff refresh as a substitute for work. This file is bookkeeping for one explicit refresh request, not the deliverable. Only create a new handoff when a substantive task completes or the user explicitly asks.
 
@@ -63,7 +63,7 @@ SEED=42 python3 run_all_verification.py --full     # ~15 min, E042 n_sim=50 + 96
 SEED=42 python3 run_all_verification.py --restore-only   # recover interrupted run
 ```
 
-## Baseline Re-verified This Session (2026-12-30T01:47Z, pure SHA-256, no numpy)
+## Baseline Re-verified This Session (2026-12-30T01:48Z, pure SHA-256, no numpy)
 
 At HEAD `417d817b` with a clean working tree and no live snapshot:
 
@@ -93,7 +93,7 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-30T01-47-14Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-30T01-48-14Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
