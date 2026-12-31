@@ -1,7 +1,7 @@
 # Durable Handoff — Initial Task
 
 ## Timestamp
-2026-12-31T23:30:53Z
+2026-12-31T23:32:36Z
 
 ## Context
 Repository: `Quantitative-Trading-Public-Research-Prompted`
@@ -9,12 +9,7 @@ Working directory: `/home/runner/work/Quantitative-Trading-Public-Research-Promp
 
 Research phase complete (E001–E043). Surviving validated strategies documented in `ledger/RESEARCH_LEDGER.md`.
 
-Baseline re-verified immediately before this handoff (2026-12-31T23:30:53Z):
-- `check_golden_baseline.py`: ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
-- `check_goldens_clean.py`: ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
-- `check_data_coverage.py`: ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED
-
-No `.verify_snapshot/` or `.verify_reports/` pending; HEAD `494af0e8` (`chore: capture completed workflow run diagnostics`). This handoff is intentionally left uncommitted with its `ledger/HANDOFF.md` mirror and repointed generic alias symlinks (609 symlinks); no research artifacts, `experiments/`, `src/`, or `scripts/` are modified. This handoff supersedes `handoff_2026-12-31T18-21-09Z_INITIAL_TASK.md`. All older handoff files are retained history — do not re-count, clean up, or "fix" them.
+No `.verify_snapshot/` or `.verify_reports/` pending; HEAD `494af0e8` (`chore: capture completed workflow run diagnostics`). This handoff is intentionally left uncommitted with its `ledger/HANDOFF.md` mirror and repointed generic alias symlinks; no research artifacts, `experiments/`, `src/`, or `scripts/` are modified. This handoff supersedes `handoff_2026-12-31T23-30-53Z_INITIAL_TASK.md`. All older handoff files are retained history — do not re-count, clean up, or "fix" them.
 
 ## Initial task for next session
 If the only task supplied with this handoff is this handoff (no substantive work request):
