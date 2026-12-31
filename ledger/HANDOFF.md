@@ -1,9 +1,11 @@
 # Agentic Work Session Handoff
 
-**Created:** 2026-12-31T18-13-35Z
+**Created:** 2026-12-31T18-14-42Z
 **Branch:** `main`
-**HEAD:** `d1d327ff` (`chore(kilo): checkpoint agent session`)
-**Working tree:** dirty only by this new timestamped handoff, the `ledger/HANDOFF.md` mirror, and repointed generic alias symlinks; no tracked research artifacts changed.
+**HEAD:** `162965c1` (`chore(kilo): checkpoint agent session`)
+**Working tree:** clean before this handoff; this new timestamped handoff is
+the only expected change (uncommitted; the checkpoint controller commits it at
+its next checkpoint). No tracked research artifacts changed.
 **No live verification** (`.verify_snapshot/`, `.verify_reports/` absent).
 
 ## Project state
@@ -13,7 +15,8 @@ futures, macro). **Research phase complete (E001–E043).** Surviving validated
 strategies are documented in `ledger/RESEARCH_LEDGER.md`. Canonical research
 artifacts live under `experiments/*.json`.
 
-Baseline verified at handoff time (2026-12-31T18-13Z), with system Python:
+Baseline re-verified immediately before this handoff (2026-12-31T18-14Z), with
+system Python:
 
 - `check_golden_baseline.py`: ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT
 - `check_goldens_clean.py`: ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD
@@ -118,8 +121,8 @@ new handoff, write one at the end and only then.
 ## Post-handoff working-tree state
 
 This handoff is intentionally left uncommitted (no commit was requested). The
-tree will be dirty only by the new timestamped handoff file, the
-`ledger/HANDOFF.md` mirror, and repointed generic alias symlinks;
+tree will show this new timestamped handoff (plus the `ledger/HANDOFF.md` mirror
+and repointed generic alias symlinks) as the only non-research change;
 `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are
 unchanged; the three SHA guards pass. Do not revert the aliases to force a clean
 tree; commit only if the user explicitly asks. The session checkpoint controller
@@ -128,7 +131,7 @@ commits the handoff automatically at its next checkpoint.
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-31T18-13-35Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-31T18-14-42Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `scripts/repoint_handoff.py <new-handoff>` (repoint generic aliases; run from
   repo root; do not pass `--help` — it is treated as a filename)
