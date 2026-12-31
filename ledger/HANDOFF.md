@@ -1,14 +1,14 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-31T03-08-10Z
-**HEAD:** `586b9aa5` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
+**Timestamp:** 2026-12-31T03-08-32Z
+**HEAD:** `38ad248e` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
 **Branch:** `main`
 **Working tree:** clean before this handoff; after writing it, only this new timestamped handoff file (untracked) and `ledger/HANDOFF.md` (modified mirror) differ. No `experiments/`, `src/`, `scripts/`, or tracked research artifacts changed.
 No live verification (`.verify_snapshot/`, `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` or use an isolated venv before any driver, `check.sh`, or verification run.
 
-This file supersedes `handoff_2026-12-31T03-04-42Z_INITIAL_TASK.md` (HEAD `f8380358`) and all prior timestamped root handoffs. The newest timestamped lowercase `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2026-12-31T03-08-10Z_INITIAL_TASK.md` (HEAD `586b9aa5`) and all prior timestamped root handoffs. The newest timestamped lowercase `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -41,7 +41,7 @@ Do not create another handoff, append a ledger research entry, run the verificat
 
 ## Baseline verified at handoff time (2026-12-31T03-08Z)
 
-- HEAD `586b9aa5` == `origin/main` (0/0); working tree clean before this handoff.
+- HEAD `38ad248e` == `origin/main` (0/0); working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 - The three SHA guards pass at 2026-12-31T03-08Z:
   - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT` (exit 0)
@@ -90,10 +90,10 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-31T03-08-10Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-31T03-08-32Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (symlink mirror, repointed to this file)
-- `handoff_2026-12-31T03-04-42Z_INITIAL_TASK.md` (older sibling, superseded)
+- `handoff_2026-12-31T03-08-10Z_INITIAL_TASK.md` (older sibling, superseded)
 - `ledger/RESEARCH_LEDGER.md`
 - `ledger/golden_baseline.json`
 - `ledger/data_baseline.json`
