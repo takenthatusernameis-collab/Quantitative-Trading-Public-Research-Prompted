@@ -1,14 +1,14 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-31T23-33-38Z
-**HEAD:** `84e9a5c2` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind)
+**Timestamp:** 2026-12-31T23-33-56Z
+**HEAD:** `0391ea03` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
 **Branch:** `main`
 **Working tree:** clean at baseline before this handoff (`git status --short --branch` shows only `## main...origin/main`).
 No live verification (`.verify_snapshot/` and `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` or use an isolated venv before any driver, `check.sh`, or verification run.
 
-This file supersedes all prior timestamped root handoffs. Treat this file as authoritative. The newest timestamped
+This file supersedes `handoff_2026-12-31T23-33-38Z_INITIAL_TASK.md` (HEAD `84e9a5c2`) and all prior timestamped root handoffs. Treat this file as authoritative. The newest timestamped
 `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
@@ -30,7 +30,7 @@ Do not create another handoff, append a ledger research entry, run the verificat
    - If a different substantive task was supplied: proceed with that task after the baseline check below.
 3. Baseline check before any dependent work:
    - Confirm `git status --short --branch` and current HEAD; check `.verify_snapshot/ACTIVE.json` — if present, verify whether its pid is live before starting anything that writes `experiments/`.
-   - Re-run the three pure-SHA-256 guards and record results verbatim:
+   - Re-run the three pure-SHA-256 guards and record results verbatim (no numpy needed):
      ```
      PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_golden_baseline.py
      PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_goldens_clean.py
@@ -42,7 +42,7 @@ Do not create another handoff, append a ledger research entry, run the verificat
 
 ## Baseline verified at handoff time (2026-12-31T23-33Z)
 
-- HEAD `84e9a5c2` == `origin/main`; working tree clean before this handoff.
+- HEAD `0391ea03` == `origin/main` (0/0); working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
 
 ## Initial Task for Next Session (if a substantive task is supplied)
@@ -79,12 +79,12 @@ SEED=42 python3 run_all_verification.py --restore-only   # recover interrupted r
 
 ## Post-handoff working-tree state
 
-This handoff is intentionally left uncommitted (no commit was requested). The tree will be dirty only by the new timestamped handoff file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases; `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks.
+This handoff is intentionally left uncommitted (no commit was requested). The tree will be dirty only by the new timestamped handoff file, the `ledger/HANDOFF.md` / `kilo_handoff.md` mirror copies, and repointed generic aliases; `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged; the three SHA guards pass. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks.
 
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2026-12-31T23-33-38Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2026-12-31T23-33-56Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (mirror, identical)
 - `ledger/RESEARCH_LEDGER.md`
@@ -98,5 +98,3 @@ This handoff is intentionally left uncommitted (no commit was requested). The tr
 ## Handoff instruction
 
 Next agentic session: open `AGENTS.md`, then this file (or `ledger/HANDOFF.md`, identical). If the only task supplied is this handoff, re-confirm the clean tree and the three guards, report completion and stop; otherwise act on the user's substantive request. Update `ledger/HANDOFF.md` with any new open items before ending the session.
-
-(End of file)
