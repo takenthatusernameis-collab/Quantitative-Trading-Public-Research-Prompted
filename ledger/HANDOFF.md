@@ -1,6 +1,6 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2026-12-31T03:03:14Z
+**Timestamp:** 2026-12-31T03-04-42Z
 **HEAD:** `f8380358` (`chore(kilo): checkpoint agent session`), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
 **Branch:** `main`
 **Working tree:** clean at baseline before this handoff (`git status --short --branch` shows only `## main...origin/main`).
@@ -39,11 +39,11 @@ Do not create another handoff, append a ledger research entry, run the verificat
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min, E042 n_sim=50 + 96-config grid). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2026-12-31T03-03Z)
+## Baseline verified at handoff time (2026-12-31T03-04Z)
 
 - HEAD `f8380358` == `origin/main` (0/0); working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
-- The three SHA guards pass at 2026-12-31T03-03Z:
+- The three SHA guards pass at 2026-12-31T03-04Z:
   - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT` (exit 0)
   - `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD` (exit 0)
   - `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED` (exit 0)
