@@ -1,14 +1,14 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2027-01-01T04-03-11Z
-**HEAD:** `d7ee2618` (`chore(kilo): checkpoint agent session`, 2027-01-01T04:02:30Z), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
+**Timestamp:** 2027-01-01T04:04:46Z
+**HEAD:** `ebd7ad13` (`chore(kilo): checkpoint agent session`, 2027-01-01T04:04:xxZ), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
 **Branch:** `main`
 **Working tree:** clean before this handoff; after writing it, only this new timestamped handoff file (untracked), `ledger/HANDOFF.md` (modified mirror), and repointed generic alias symlinks differ. No `experiments/`, `src/`, `scripts/`, or tracked research artifacts changed.
 No live verification (`.verify_snapshot/`, `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` or use an isolated venv before any driver, `check.sh`, or verification run.
 
-This file supersedes `handoff_2027-01-01T04-01-31Z_INITIAL_TASK.md` (HEAD `36fae6dc`, now committed in `d7ee2618`) and, transitively, `handoff_2027-01-01T03-59-32Z_INITIAL_TASK.md` (HEAD `427daccd`) and all prior timestamped root handoffs. The newest timestamped lowercase `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias. The 04:01:31Z handoff exists only as history and must not be treated as the initial task.
+This file supersedes `handoff_2027-01-01T04-03-11Z_INITIAL_TASK.md` (HEAD `d7ee2618`, now committed in `ebd7ad13`) and all prior timestamped root handoffs. The newest timestamped lowercase `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -39,14 +39,11 @@ Do not create another handoff, append a ledger research entry, run the verificat
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min, E042 n_sim=50 + 96-config grid). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2027-01-01T04-03Z)
+## Baseline verified at handoff time (2027-01-01T04:04Z)
 
-- HEAD `d7ee2618` == `origin/main` (0/0); working tree clean before this handoff.
+- HEAD `ebd7ad13` == `origin/main` (0/0); working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
-- The three SHA guards pass at 2027-01-01T04-03Z:
-  - `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT` (exit 0)
-  - `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD` (exit 0)
-  - `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED` (exit 0)
+- The three SHA guards pass at 2027-01-01T04:04Z.
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
@@ -90,10 +87,10 @@ This handoff is intentionally left uncommitted (no commit was requested; the ses
 ## Files to Know
 
 - `AGENTS.md`
-- `handoff_2027-01-01T04-03-11Z_INITIAL_TASK.md` (this file, authoritative)
+- `handoff_2027-01-01T04-04-46Z_INITIAL_TASK.md` (this file, authoritative)
 - `ledger/HANDOFF.md` (mirror, identical)
 - `kilo_handoff.md` (symlink mirror, repointed to this file)
-- `handoff_2027-01-01T04-01-31Z_INITIAL_TASK.md` (previous sibling, superseded, now committed in `d7ee2618`)
+- `handoff_2027-01-01T04-03-11Z_INITIAL_TASK.md` (previous sibling, superseded)
 - `ledger/RESEARCH_LEDGER.md`
 - `ledger/golden_baseline.json`
 - `ledger/data_baseline.json`
