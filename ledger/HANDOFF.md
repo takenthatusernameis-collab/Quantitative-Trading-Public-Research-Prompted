@@ -1,10 +1,12 @@
-# Agentic Work Session Handoff — 2027-01-01T04-07-03Z
+# Agentic Work Session Handoff — 2027-01-01T12-35-33Z
 
-**Timestamp**: 2027-01-01T04-07-03Z
+**Timestamp**: 2027-01-01T12-35-33Z
 **Request**: "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Working Directory**: /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 **Project**: Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
 **Research phase**: COMPLETE (E001–E043). Surviving validated strategies in `ledger/RESEARCH_LEDGER.md`.
+
+**Refresh type**: Handoff-only refresh. No substantive task was supplied and no experiments or code changes were made. This file supersedes `handoff_2027-01-01T04-07-03Z_INITIAL_TASK.md`; that file remains as history. The baseline and stop condition are unchanged.
 
 ---
 
@@ -34,11 +36,14 @@ Do not create another handoff, append a ledger research entry, run the verificat
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min), `--extended` (~21 min), or `--full`. If interrupted, recover with `SEED=42 python3 run_all_verification.py --restore-only`. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`. Sensitivity grids are reported, not gated.
 
-## Baseline verified at handoff time (2027-01-01T04:07Z)
+## Baseline verified at handoff time (2027-01-01T12:35Z)
 
-- HEAD `9011a16d` (`9011a16d2bba18e1f4175f0c0b4d1a92b1440cef`, "chore(kilo): checkpoint agent session") == `origin/main`; working tree clean before this handoff.
+- HEAD `a77ecc7a6eb31c1b23677596bb2c186be9a61cbd` == `origin/main`; working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
-- Dependencies NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`); an isolated venv/`pip install -r requirements.txt` is required before any driver or verification run.
+- `check_golden_baseline.py` → `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT` (exit 0).
+- `check_goldens_clean.py` → `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD` (exit 0).
+- `check_data_coverage.py` → `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED` (exit 0).
+- System Python 3.12.3 has no `numpy` (`ModuleNotFoundError`); an isolated venv/`pip install -r requirements.txt` is required before any driver or verification run.
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
@@ -72,10 +77,11 @@ SEED=42 python3 run_all_verification.py --restore-only   # recover interrupted r
 6. Closed — do not reopen: E049/E050 optimizer determinism and the E041/E042 ill-conditioned-QP drift.
 7. CI: `.github/workflows/verification-gate.yml` cannot be created by agents; a maintainer must create it from `.github/workflow-templates/verification-gate.yml` via the GitHub UI.
 8. Security: never commit secrets/keys.
+9. Handoff discipline: the newest timestamped file at repo root is authoritative; do not chase the refresh spiral. Write a new handoff only for a new substantive task or at the end of substantive work, and only if requested.
 
 ## Post-handoff working-tree state
 
-This handoff is intentionally left uncommitted (no commit was requested). The tree is dirty only by the new timestamped handoff file (untracked). `experiments/`, `src/`, `scripts/`, and all tracked research artifacts are unchanged. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks.
+This handoff is intentionally left uncommitted (no commit was requested). The tree is dirty only by the new timestamped handoff file (untracked), the updated `ledger/HANDOFF.md` copy, and repointed generic aliases. Do not revert the aliases to force a clean tree; commit only if the user explicitly asks.
 
 ## Loop warning — avoid a refresh spiral
 
@@ -93,6 +99,7 @@ There are thousands of historical handoff files and many aliases. This file is t
 - `scripts/check_golden_baseline.py`
 - `scripts/check_goldens_clean.py`
 - `scripts/check_data_coverage.py`
+- `scripts/repoint_handoff.py` (repaints stable aliases to the newest handoff)
 
 ## Handoff instruction
 
