@@ -1,12 +1,12 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp:** 2027-01-01T20-33-23Z
+**Timestamp:** 2027-01-01T20-34-50Z
 **Requested:** "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 **Project:** Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
 **Research phase:** COMPLETE (E001–E043). Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
 
-This file is the authoritative initial-task message for the next session. It supersedes `handoff_2027-01-01T20-30-59Z_INITIAL_TASK.md` (and every earlier `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file) as the newest timestamped artifact. Do not use any other handoff file.
+This file is the authoritative initial-task message for the next session. It supersedes `handoff_2027-01-01T20-33-23Z_INITIAL_TASK.md` (and every earlier `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file) as the newest timestamped artifact. Do not use any other handoff file.
 
 ---
 
@@ -44,10 +44,10 @@ This stop condition is deliberate: it closes the refresh spiral. This is the fin
 
 ---
 
-## Baseline verified at handoff time (2027-01-01T20-33-23Z)
+## Baseline verified at handoff time (2027-01-01T20-34-50Z)
 
-- HEAD `8e4b6d4ebb2b0a70045f95b9ffedaef20c6cbe52` (`chore: capture completed workflow run diagnostics`, 2027-01-01T20:27:26Z) == `origin/main`; branch `main` in sync (0 ahead / 0 behind).
-- Working tree clean (`git status --short --branch` → `## main...origin/main`, no changes).
+- HEAD `89333f12` (`chore(kilo): checkpoint agent session`) == `origin/main`; branch `main` in sync (0 ahead / 0 behind).
+- Working tree clean at baseline time (`git status --short --branch` → `## main...origin/main`, no changes); this handoff then added an untracked root file and the modified tracked `ledger/HANDOFF.md` copy, and repointed the stable generic aliases (expected `M`/`??` entries, no experiment or ledger/research modifications).
 - `.verify_snapshot/` and `.verify_reports/` absent (no verification run in progress).
 - `check_golden_baseline.py` → `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT` (exit 0).
 - `check_goldens_clean.py` → `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD` (exit 0).
