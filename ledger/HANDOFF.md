@@ -1,14 +1,14 @@
 # Durable Handoff — Initial Task for Next Agentic Work Session
 
-**Timestamp:** 2027-01-01T04:04:46Z
-**HEAD:** `ebd7ad13` (`chore(kilo): checkpoint agent session`, 2027-01-01T04:04:xxZ), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
+**Timestamp:** 2027-01-01T04:05:13Z
+**HEAD:** `ab4b387c` (`chore(kilo): checkpoint agent session`, 2027-01-01T04:04:xxZ), == `origin/main` (0 ahead / 0 behind via `git rev-list --left-right --count origin/main...HEAD`)
 **Branch:** `main`
 **Working tree:** clean before this handoff; after writing it, only this new timestamped handoff file (untracked), `ledger/HANDOFF.md` (modified mirror), and repointed generic alias symlinks differ. No `experiments/`, `src/`, `scripts/`, or tracked research artifacts changed.
 No live verification (`.verify_snapshot/`, `.verify_reports/` absent).
 **Research phase:** CLOSED (E001–E043; surviving validated strategies in `ledger/RESEARCH_LEDGER.md`)
 **Dependencies:** NOT importable in system Python 3.12.3 (`numpy` → `ModuleNotFoundError`). Run `pip install -r requirements.txt` or use an isolated venv before any driver, `check.sh`, or verification run.
 
-This file supersedes `handoff_2027-01-01T04-03-11Z_INITIAL_TASK.md` (HEAD `d7ee2618`, now committed in `ebd7ad13`) and all prior timestamped root handoffs. The newest timestamped lowercase `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
+This file supersedes `handoff_2027-01-01T04-03-11Z_INITIAL_TASK.md` (HEAD `d7ee2618`, now committed in `ab4b387c`) and all prior timestamped root handoffs. The newest timestamped lowercase `handoff_*_INITIAL_TASK.md` at repo root is authoritative; ignore every other file and stale alias.
 
 ---
 
@@ -39,11 +39,11 @@ Do not create another handoff, append a ledger research entry, run the verificat
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min quick), `--extended` (~21 min, 26 drivers), or `--full` (~15 min, E042 n_sim=50 + 96-config grid). Recover with `SEED=42 python3 run_all_verification.py --restore-only` if interrupted. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`; sensitivity grids are "reported, not gated"; a config clearing grid gates needs a dedicated pre-registered confirmatory run with a full placebo before promotion.
 
-## Baseline verified at handoff time (2027-01-01T04:04Z)
+## Baseline verified at handoff time (2027-01-01T04:05Z)
 
-- HEAD `ebd7ad13` == `origin/main` (0/0); working tree clean before this handoff.
+- HEAD `ab4b387c` == `origin/main` (0/0); working tree clean before this handoff.
 - `.verify_snapshot/` and `.verify_reports/` absent (no run in progress).
-- The three SHA guards pass at 2027-01-01T04:04Z.
+- The three SHA guards pass at 2027-01-01T04:05Z.
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
