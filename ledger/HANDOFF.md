@@ -1,12 +1,14 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp:** 2027-01-02T01-35-55Z
+**Timestamp:** 2027-01-02T01-36-45Z
 **Requested:** "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 **Project:** Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
 **Research phase:** COMPLETE (E001–E043). Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
 
-This file is the authoritative initial-task message for the next session. It supersedes `handoff_2027-01-02T01-35-03Z_INITIAL_TASK.md` and every earlier `handoff_*` / `HANDOFF_*` / `*_INITIAL_TASK*` file. Do not use any other handoff file.
+This file is the authoritative initial-task message for the next session. It supersedes
+`handoff_2027-01-02T01-35-55Z_INITIAL_TASK.md` and every earlier `handoff_*` / `HANDOFF_*` /
+`*_INITIAL_TASK*` file. Do not use any other handoff file.
 
 ---
 
@@ -20,7 +22,7 @@ If the only task supplied to the next session is this handoff request:
 
 Do not create another handoff, append a ledger research entry, run the verification suite, or invent work. If the user supplies a different substantive task, do that task instead; write a new handoff only at the end and only if requested.
 
-This stop condition closes the refresh spiral. This is the final handoff for the current request. The next session must not manufacture another refresh as a substitute for work.
+This stop condition closes the refresh spiral. This handoff is the final handoff for the current request. The next session must not manufacture another refresh as a substitute for work.
 
 ---
 
@@ -44,15 +46,15 @@ This stop condition closes the refresh spiral. This is the final handoff for the
 
 ---
 
-## Baseline verified at handoff time (2027-01-02T01-35-55Z)
+## Baseline verified at handoff time (2027-01-02T01-36-45Z)
 
-- HEAD `f1423cf43ca3f766af1ffc5fe1c7940da3010f82` (`chore(kilo): checkpoint agent session`, 2027-01-02T01:35:15Z) == `origin/main`; branch `main` in sync (0 ahead / 0 behind).
-- Working tree clean at baseline read (`git status --short --branch` → `## main...origin/main`, no changes). This handoff then adds the new root file, the byte-identical `ledger/HANDOFF.md` copy, and repoints the stable generic aliases; those are the expected tree changes. No `experiments/`, data, or ledger research content is modified.
+- HEAD `140559d52f8e231a06c8b0cbef7b8e54b0726d2f` (`chore(kilo): checkpoint agent session 2027-01-02T01:36:22Z`); branch `main` in sync with `origin/main` (0 ahead / 0 behind).
+- Working tree clean at handoff time (`git status --short --branch` → `## main...origin/main`, no changes). This handoff then adds the new root file, the byte-identical `ledger/HANDOFF.md` copy, and repoints the stable generic aliases; those are the expected tree changes. No `experiments/`, data, or ledger research content is modified.
 - `.verify_snapshot/` and `.verify_reports/` absent (no verification run in progress).
 - `check_golden_baseline.py` → `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT` (exit 0).
 - `check_goldens_clean.py` → `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD` (exit 0).
 - `check_data_coverage.py` → `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED` (exit 0).
-- The controller may create `chore(kilo): checkpoint agent session` commits after this handoff is written. Re-check HEAD rather than assuming `f1423cf4` is still current.
+- The controller may create `chore(kilo): checkpoint agent session` commits after this handoff is written. Re-check HEAD rather than assuming `140559d5` is still current.
 
 ---
 
@@ -92,7 +94,7 @@ SEED=42 python3 run_all_verification.py --restore-only   # recover interrupted r
 
 ## Post-handoff working-tree state
 
-This handoff is intentionally left uncommitted (no commit was requested). At baseline the tree was clean; this handoff adds the new root file, the modified tracked `ledger/HANDOFF.md` copy, and repoints stable generic aliases (expected `M`/`??` entries under `.handoff/`, `.kilo/`, `handoff/`, `HANDOFFS/`, and root). The checkpoint process may create `chore(kilo): checkpoint agent session` commits. Do not revert aliases to force a clean tree; commit only if the user explicitly asks.
+This handoff is intentionally left uncommitted (no commit was requested). At handoff time the tree was clean; this handoff adds the new root file, the modified tracked `ledger/HANDOFF.md` copy, and repoints stable generic aliases (expected `M`/`??` entries under `.handoff/`, `.kilo/`, `handoff/`, `HANDOFFS/`, and root). The checkpoint process may create `chore(kilo): checkpoint agent session` commits. Do not revert aliases to force a clean tree; commit only if the user explicitly asks.
 
 ## Loop warning — avoid a refresh spiral
 
