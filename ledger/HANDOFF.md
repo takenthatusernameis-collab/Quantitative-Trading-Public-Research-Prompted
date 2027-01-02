@@ -1,13 +1,13 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp:** 2027-01-02T15-45-29Z
+**Timestamp:** 2027-01-02T15-46-45Z
 **Requested:** "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 **Project:** Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
 **Research phase:** COMPLETE (E001–E043). Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
 
 This file is the authoritative initial-task message for the next session. It supersedes
-`handoff_2027-01-02T15-44-38Z_INITIAL_TASK.md` and every earlier `handoff_*` / `HANDOFF_*` /
+`handoff_2027-01-02T15-45-29Z_INITIAL_TASK.md` and every earlier `handoff_*` / `HANDOFF_*` /
 `*_INITIAL_TASK*` file. Do not use any other handoff file.
 
 ---
@@ -40,11 +40,12 @@ This stop condition closes the refresh spiral. This handoff is the final handoff
      PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_goldens_clean.py
      PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_data_coverage.py
      ```
-   - Provision dependencies in an isolated venv before any driver or verification run: system Python 3.12.3 has **no numpy** (`ModuleNotFoundError: No module named 'numpy'`), so `pip install -r requirements.txt` is required first.
+     These were re-run and passed on 2027-01-02T15-46-45Z.
+   - Provision dependencies in an isolated venv before any driver or verification run: system Python 3.12.3 has **no numpy** (`ModuleNotFoundError: No module named 'numpy'`), so `pip install -r requirements.txt` is required first. The venv at `/tmp/kilo-venv` already has them installed.
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min), `--extended` (~21 min), or `--full`. If interrupted, recover with `SEED=42 python3 run_all_verification.py --restore-only`. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`. Sensitivity grids are "reported, not gated."
 
-## Baseline verified at handoff time (2027-01-02T15-45-29Z)
+## Baseline verified at handoff time (2027-01-02T15-46-45Z)
 
 - HEAD `17f2db0378dae85959939cbc13ac9b8272146a8a` (`chore(kilo): checkpoint agent session`); branch `main` in sync with `origin/main` (0 ahead / 0 behind).
 - `.verify_snapshot/` absent (no verification run in progress).
@@ -55,7 +56,7 @@ This stop condition closes the refresh spiral. This handoff is the final handoff
 - Tracked `__pycache__/*.pyc` entries appear as `M` in `git status` from runtime bytecode refreshes; they are not source or research artifacts and do not affect the guards. Do not revert them or re-pin goldens/data in response.
 - The controller may create `chore(kilo): checkpoint agent session` commits after this handoff is written. Re-check HEAD rather than assuming the hash above is still current.
 
-### Fast check verified in isolated venv (2027-01-02T15-43-18Z)
+### Fast check verified in isolated venv (2027-01-02T15-43-18Z, re-verified guards 15-46-45Z)
 
 With dependencies installed in `/tmp/kilo-venv` (`python3 -m venv /tmp/kilo-venv && /tmp/kilo-venv/bin/pip install -r requirements.txt`), `PATH=/tmp/kilo-venv/bin:$PATH SEED=42 bash scripts/check.sh` exited **0** and printed `All checks passed`. The `FAIL ... experiments/d.json`, `b.json`, `x.json`, ... and `data/panel.parquet` lines in that output are intentional negative-test fixtures (malformed artifacts / simulated missing-cache and interrupted-snapshot cases), not repo damage: the real tree stayed clean and all three guards still pass. Do not run `git checkout -- experiments/` or re-pin anything in response to those lines. System Python alone cannot run `check.sh` (no pandas/numpy); use the venv.
 
