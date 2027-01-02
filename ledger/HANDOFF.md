@@ -1,13 +1,13 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp:** 2027-01-02T01-41-21Z
+**Timestamp:** 2027-01-02T08-24-31Z
 **Requested:** "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 **Project:** Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
 **Research phase:** COMPLETE (E001–E043). Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
 
 This file is the authoritative initial-task message for the next session. It supersedes
-`handoff_2027-01-02T01-39-06Z_INITIAL_TASK.md` and every earlier `handoff_*` / `HANDOFF_*` /
+`handoff_2027-01-02T01-41-21Z_INITIAL_TASK.md` and every earlier `handoff_*` / `HANDOFF_*` /
 `*_INITIAL_TASK*` file. Do not use any other handoff file.
 
 ---
@@ -46,7 +46,7 @@ This stop condition closes the refresh spiral. This handoff is the final handoff
 
 ---
 
-## Baseline verified at handoff time (2027-01-02T01-41-21Z)
+## Baseline verified at handoff time (2027-01-02T08-24-31Z)
 
 - HEAD `8aaf959817e5809c90106d0ee96e853da65d4afc` (`chore(kilo): checkpoint agent session`); branch `main` in sync with `origin/main` (0 ahead / 0 behind).
 - Working tree clean at handoff time (`git status --short --branch` → `## main...origin/main`, no changes). This handoff then adds the new root file, the byte-identical `ledger/HANDOFF.md` copy, and repoints the stable generic aliases; those are the expected tree changes. No `experiments/`, data, or ledger research content is modified.
