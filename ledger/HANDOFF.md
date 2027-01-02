@@ -1,13 +1,13 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp:** 2027-01-02T15-39-07Z
+**Timestamp:** 2027-01-02T15-40-44Z
 **Requested:** "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 **Project:** Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
 **Research phase:** COMPLETE (E001–E043). Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
 
 This file is the authoritative initial-task message for the next session. It supersedes
-`handoff_2027-01-02T01-39-06Z_INITIAL_TASK.md` and every earlier `handoff_*` / `HANDOFF_*` /
+`handoff_2027-01-02T15-39-07Z_INITIAL_TASK.md` and every earlier `handoff_*` / `HANDOFF_*` /
 `*_INITIAL_TASK*` file. Do not use any other handoff file.
 
 ---
@@ -44,19 +44,19 @@ This stop condition closes the refresh spiral. This handoff is the final handoff
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min), `--extended` (~21 min), or `--full`. If interrupted, recover with `SEED=42 python3 run_all_verification.py --restore-only`. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`. Sensitivity grids are "reported, not gated."
 
----
+## Baseline verified at handoff time (2027-01-02T15-40-44Z)
 
-## Baseline verified at handoff time (2027-01-02T15-39-07Z)
-
-- HEAD `6f3eb518e47a310eef199d00544979739d5833ee` (`chore(kilo): checkpoint agent session`); branch `main` in sync with `origin/main` (0 ahead / 0 behind).
-- Working tree clean at handoff time (`git status --short --branch` → `## main...origin/main`, no changes). This handoff then adds the new root file, the byte-identical `ledger/HANDOFF.md` copy, and repoints the stable generic aliases; those are the expected tree changes. No `experiments/`, data, or ledger research content is modified.
+- HEAD `260ce0d3c79ad577d21ffa56559bedaa6a50881c` (`chore(kilo): checkpoint agent session`); branch `main` in sync with `origin/main` (0 ahead / 0 behind).
+- Working tree clean before this handoff (`git status --short --branch` → `## main...origin/main`, no changes). This handoff then adds the new root file, the byte-identical `ledger/HANDOFF.md` copy, and repoints the stable generic aliases; those are the expected tree changes. No `experiments/`, data, or ledger research content is modified.
 - `.verify_snapshot/` and `.verify_reports/` absent (no verification run in progress).
 - `check_golden_baseline.py` → `ALL 107 PINNED GOLDEN ARTIFACTS MATCH THE BASELINE FINGERPRINT` (exit 0).
 - `check_goldens_clean.py` → `ALL COMMITTED GOLDEN ARTIFACTS MATCH HEAD` (exit 0).
 - `check_data_coverage.py` → `ALL 35 PINNED DATA INPUTS ARE PRESENT, TRACKED AND UNCHANGED` (exit 0).
 - The controller may create `chore(kilo): checkpoint agent session` commits after this handoff is written. Re-check HEAD rather than assuming the hash above is still current.
 
----
+### Fast check verified in isolated venv (2027-01-02T15-43-18Z)
+
+With dependencies installed in `/tmp/kilo-venv` (`python3 -m venv /tmp/kilo-venv && /tmp/kilo-venv/bin/pip install -r requirements.txt`), `PATH=/tmp/kilo-venv/bin:$PATH SEED=42 bash scripts/check.sh` exited **0** and printed `All checks passed`. The `FAIL ... experiments/d.json`, `b.json`, `x.json`, ... and `data/panel.parquet` lines in that output are intentional negative-test fixtures (malformed artifacts / simulated missing-cache and interrupted-snapshot cases), not repo damage: the real tree stayed clean and all three guards still pass. Do not run `git checkout -- experiments/` or re-pin anything in response to those lines. System Python alone cannot run `check.sh` (no pandas/numpy); use the venv.
 
 ## Initial Task for Next Session (if a substantive task is supplied)
 
