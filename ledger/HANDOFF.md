@@ -1,13 +1,13 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp:** 2027-01-02T15-48-18Z
+**Timestamp:** 2027-01-02T15-50-03Z
 **Requested:** "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 **Project:** Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
 **Research phase:** COMPLETE (E001–E043). Surviving validated strategies are documented in `ledger/RESEARCH_LEDGER.md`.
 
 This file is the authoritative initial-task message for the next session. It supersedes
-`handoff_2027-01-02T15-48-00Z_INITIAL_TASK.md` and every earlier `handoff_*` / `HANDOFF_*` /
+`handoff_2027-01-02T15-48-18Z_INITIAL_TASK.md` and every earlier `handoff_*` / `HANDOFF_*` /
 `*_INITIAL_TASK*` file. Do not use any other handoff file.
 
 ---
@@ -44,7 +44,7 @@ This stop condition closes the refresh spiral. This handoff is the final handoff
 4. Only on explicit user request for verification: `SEED=42 python3 run_all_verification.py` (~8 min), `--extended` (~21 min), or `--full`. If interrupted, recover with `SEED=42 python3 run_all_verification.py --restore-only`. Never leave a run half-finished; never commit its output.
 5. Only on explicit user request for new research: pre-register first per `AGENTS.md`. Sensitivity grids are "reported, not gated."
 
-## Baseline verified at handoff time (2027-01-02T15-48-18Z)
+## Baseline verified at handoff time (2027-01-02T15-50-03Z)
 
 - HEAD `260ce0d3c79ad577d21ffa56559bedaa6a50881c` (`chore(kilo): checkpoint agent session`); branch `main` in sync with `origin/main` (0 ahead / 0 behind).
 - Working tree clean before this handoff (`git status --short --branch` → `## main...origin/main`, no changes). This handoff then adds the new root file, the byte-identical `ledger/HANDOFF.md` copy, and repoints the stable generic aliases; those are the expected tree changes. No `experiments/`, data, or ledger research content is modified.
@@ -126,4 +126,4 @@ Only applicable if this handoff is superseded by a genuinely new substantive tas
 5. Report and stop unless the user supplied a different substantive task.
 
 (End of file)
-", filePath="/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted/handoff_2027-01-02T15-48-18Z_INITIAL_TASK.md")
+", filePath="/home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted/handoff_2027-01-02T15-50-03Z_INITIAL_TASK.md")
