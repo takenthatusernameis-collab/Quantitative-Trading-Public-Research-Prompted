@@ -1,6 +1,6 @@
 # INITIAL TASK — Durable Handoff for the Next Agentic Work Session
 
-**Timestamp:** 2027-01-02T01-33-28Z
+**Timestamp:** 2027-01-02T01-33-55Z
 **Requested:** "Leave a timestamped clear initial task message for the next agentic work session in a durable handoff !"
 **Working Directory:** /home/runner/work/Quantitative-Trading-Public-Research-Prompted/Quantitative-Trading-Public-Research-Prompted
 **Project:** Quantitative Trading Public Research (2014–2026 US equities, futures, macro)
@@ -44,7 +44,7 @@ This stop condition is deliberate: it closes the refresh spiral. This is the fin
 
 ---
 
-## Baseline verified at handoff time (2027-01-02T01-33-28Z)
+## Baseline verified at handoff time (2027-01-02T01-33-55Z)
 
 - HEAD `89333f12` (`chore(kilo): checkpoint agent session`) == `origin/main`; branch `main` in sync (0 ahead / 0 behind).
 - Working tree clean at baseline time (`git status --short --branch` → `## main...origin/main`, no changes); this handoff then added an untracked root file and the modified tracked `ledger/HANDOFF.md` copy, and repointed the stable generic aliases (expected `M`/`??` entries, no experiment or ledger/research modifications).
